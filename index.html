@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Zeekr 7X — Mini App v7 (Полный дамп)</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg: #0c0e12;
+    --panel: #151921;
+    --panel-2: #1c212c;
+    --border: rgba(255,255,255,0.08);
+    --text: #f3f4f6;
+    --muted: #8b95a5;
+    --warm: #e59a54;
+    --warm-bg: rgba(229,154,84,0.16);
+    --cool: #4fa8f5;
+    --cool-bg: rgba(79,168,245,0.16);
+    --mass: #a78bfa;
+    --mass-bg: rgba(167,139,250,0.16);
+    --ok: #34d399;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+    padding: 10px 10px 136px; max-width: 520px; margin-inline: auto;
+  }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px;
+    background: var(--panel); border: 1px solid var(--border); font-size: 11px; font-weight: 600;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+  .hint { font-size: 11px; color: var(--muted); margin: 0 2px 8px; line-height: 1.35; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 10px; }
+  .grid-main { display: grid; grid-template-columns: 74px 1fr 74px; gap: 8px; align-items: stretch; }
+  .col { display: flex; flex-direction: column; gap: 8px; }
+  .tile {
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 14px; padding: 9px 6px;
+    color: var(--text); cursor: pointer; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 4px; text-align: center; min-height: 76px; position: relative;
+  }
+  .tile:active { transform: scale(0.97); }
+  .tile .led { position: absolute; top: 7px; right: 7px; width: 6px; height: 6px; border-radius: 50%; background: #5b6270; }
+  .tile.on-warm { background: var(--warm-bg); border-color: rgba(229,154,84,0.55); }
+  .tile.on-warm .led { background: var(--warm); }
+  .tile.on-cool { background: var(--cool-bg); border-color: rgba(79,168,245,0.55); }
+  .tile.on-cool .led { background: var(--cool); }
+  .tile.on-mass { background: var(--mass-bg); border-color: rgba(167,139,250,0.55); }
+  .tile.on-mass .led { background: var(--mass); }
+  .tile .lbl { font-size: 11px; font-weight: 600; }
+  .tile .sub { font-size: 10px; color: var(--muted); }
+  .temp-box {
+    background: linear-gradient(180deg, rgba(229,154,84,0.22), rgba(229,154,84,0.06));
+    border: 1px solid rgba(229,154,84,0.35); border-radius: 14px;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 6px; flex: 1;
+  }
+  .temp-btn {
+    width: 100%; padding: 8px 0; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--panel-2); color: var(--text); font-size: 18px; font-weight: 700; cursor: pointer;
+  }
+  .temp-val { font-size: 20px; font-weight: 700; margin: 4px 0 0; }
+  .temp-step { font-size: 10px; color: var(--warm); margin-bottom: 4px; }
+  .car-stage {
+    position: relative; background: #07080b; border: 1px solid var(--border); border-radius: 16px;
+    padding: 10px 6px; min-height: 356px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .mode-badge {
+    position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+    padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    background: var(--warm-bg); border: 1px solid rgba(229,154,84,0.55); color: var(--warm); cursor: pointer; z-index: 3; white-space: nowrap;
+  }
+  .mode-badge.cool { background: var(--cool-bg); border-color: rgba(79,168,245,0.55); color: var(--cool); }
+  .mode-badge.mass { background: var(--mass-bg); border-color: rgba(167,139,250,0.55); color: var(--mass); }
+  .hotspot {
+    position: absolute; transform: translate(-50%, -50%);
+    background: rgba(21,25,33,0.92); border: 1px solid rgba(255,255,255,0.18);
+    color: var(--text); border-radius: 11px; padding: 6px 8px; font-size: 10px; font-weight: 700;
+    cursor: pointer; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 48px;
+  }
+  .hotspot.active-warm { border-color: var(--warm); background: rgba(68,42,20,0.92); color: #ffd4a6; }
+  .hotspot.active-cool { border-color: var(--cool); background: rgba(18,46,72,0.92); color: #b8e0ff; }
+  .hotspot.active-mass { border-color: var(--mass); background: rgba(45,30,78,0.92); color: #ddd6fe; }
+  .bars { display: flex; gap: 3px; }
+  .bar { width: 8px; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.2); }
+  .active-warm .bar.on { background: var(--warm); }
+  .active-cool .bar.on { background: var(--cool); }
+  .active-mass .bar.on { background: var(--mass); }
+  .presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+  .preset {
+    border-radius: 12px; padding: 9px 4px; border: 1px solid var(--border);
+    background: var(--panel-2); color: var(--text); cursor: pointer; text-align: center; font-size: 11px; font-weight: 700;
+  }
+  .preset span { display: block; font-size: 9px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+  .preset.winter { border-color: rgba(229,154,84,0.45); background: rgba(229,154,84,0.10); }
+  .preset.summer { border-color: rgba(79,168,245,0.45); background: rgba(79,168,245,0.10); }
+  .tab-view { display: none; }
+  .tab-view.active { display: block; }
+  .row-inline { display: flex; gap: 6px; margin-top: 8px; align-items: center; flex-wrap: wrap; }
+  .chip {
+    padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--panel-2); color: var(--text); font-size: 11px; font-weight: 600; cursor: pointer;
+  }
+  .chip.active { border-color: var(--warm); color: var(--warm); background: var(--warm-bg); }
+  .list-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .list-tile { min-height: 64px; align-items: flex-start; padding: 11px; text-align: left; }
+  .search-box {
+    width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--panel-2); color: var(--text); font-size: 13px; margin-bottom: 8px;
+  }
+  .dump-item {
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 9px 10px; margin-bottom: 6px;
+  }
+  .dump-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .dump-name { font-size: 11px; font-weight: 700; word-break: break-all; }
+  .dump-hex { font-size: 10px; color: var(--warm); font-family: monospace; white-space: nowrap; }
+  .dump-src { font-size: 9px; color: var(--muted); }
+  .dump-actions { display: flex; gap: 6px; margin-top: 6px; align-items: center; flex-wrap: wrap; }
+  .mini-btn {
+    padding: 5px 9px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--panel); color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .mini-btn.on { border-color: rgba(52,211,153,0.45); color: var(--ok); }
+  .mini-btn.off { border-color: rgba(248,113,113,0.4); color: #fca5a5; }
+  .apply-bar {
+    position: fixed; bottom: 64px; left: 0; right: 0; max-width: 520px; margin: 0 auto;
+    padding: 6px 10px; z-index: 15;
+    background: linear-gradient(180deg, rgba(12,14,18,0), rgba(12,14,18,0.96) 35%);
+  }
+  .apply-btn {
+    width: 100%; padding: 13px 12px; border-radius: 14px; border: 0;
+    background: linear-gradient(90deg, #e59a54, #d97706); color: #111;
+    font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .apply-btn.idle { background: var(--panel-2); color: var(--muted); border: 1px solid var(--border); }
+  .nav {
+    position: fixed; bottom: 0; left: 0; right: 0; max-width: 520px; margin: 0 auto;
+    background: rgba(16,19,26,0.96); border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 6px 12px; gap: 4px;
+    backdrop-filter: blur(10px);
+  }
+  .nav button {
+    background: transparent; border: 0; color: var(--muted); border-radius: 12px;
+    padding: 6px 2px; font-size: 10px; font-weight: 600; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+  }
+  .nav button.active { background: var(--warm-bg); color: var(--warm); }
+  .toast {
+    position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+    background: #1f2937; border: 1px solid var(--border); color: #fff;
+    padding: 8px 14px; border-radius: 999px; font-size: 12px; z-index: 20;
+    opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="toast" id="toast">Готово</div>
+
+<div class="topbar">
+  <div class="pill">ZEEKR 7X · OS 6.3.3</div>
+  <div class="pill"><span class="dot"></span><span id="connLabel">Вшито 336 ID</span></div>
+</div>
+
+<!-- TAB: КЛИМАТ -->
+<div class="tab-view active" id="tab-climate">
+  <p class="hint">Выбирайте любые кнопки сразу — окно не закрывается. Потом нажмите <b>«Отправить на Zeekr 7X»</b> внизу. Зона t: <b id="tzLabel">Обе</b></p>
+  <div class="card">
+    <div class="grid-main">
+      <div class="col">
+        <button class="tile" id="btnClimate" onclick="toggleClimate()"><span class="led"></span><span>⏻</span><span class="lbl">Климат</span><span class="sub" id="subClimate">ВЫКЛ</span></button>
+        <div class="temp-box">
+          <button class="temp-btn" onclick="changeTemp(0.5)">+</button>
+          <div class="temp-val" id="tempVal">22.0°</div>
+          <div class="temp-step">±0.5°</div>
+          <button class="temp-btn" onclick="changeTemp(-0.5)">−</button>
+        </div>
+        <button class="tile" id="btnWin" onclick="toggleWindows()"><span class="led"></span><span>🪟</span><span class="lbl">Окна</span><span class="sub" id="subWin">Закрыты</span></button>
+      </div>
+      <div class="car-stage">
+        <div class="mode-badge" id="seatModeBadge" onclick="cycleSeatMode()">Кресла: Подогрев</div>
+        <svg viewBox="0 0 180 320" width="100%" height="100%" style="max-height:335px">
+          <defs><linearGradient id="bodyG" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1b2029"/><stop offset="50%" stop-color="#2c3340"/><stop offset="100%" stop-color="#1b2029"/></linearGradient></defs>
+          <rect x="6" y="96" width="18" height="10" rx="4" fill="#2c3340" stroke="#475569" stroke-width="1"/>
+          <rect x="156" y="96" width="18" height="10" rx="4" fill="#2c3340" stroke="#475569" stroke-width="1"/>
+          <rect x="22" y="14" width="136" height="292" rx="44" fill="url(#bodyG)" stroke="#475569" stroke-width="1.5"/>
+          <rect x="34" y="64" width="112" height="214" rx="26" fill="#0d1016" stroke="#334155" stroke-width="1.2"/>
+          <rect x="40" y="92" width="100" height="20" rx="8" fill="#1e2430"/>
+          <rect x="74" y="98" width="32" height="7" rx="2" fill="#334155"/>
+          <rect x="81" y="120" width="18" height="66" rx="6" fill="#1e2430"/>
+          <rect x="42" y="126" width="34" height="46" rx="10" fill="#1e2430" stroke="#334155"/>
+          <rect x="104" y="126" width="34" height="46" rx="10" fill="#1e2430" stroke="#334155"/>
+          <rect x="42" y="198" width="96" height="48" rx="12" fill="#1e2430" stroke="#334155"/>
+        </svg>
+        <button class="hotspot" id="hsFrontDef" style="top:24%;left:50%" onclick="toggleFrontDefrost()"><span>♨ Лобов.</span></button>
+        <button class="hotspot" id="hsWheel" style="top:36%;left:32%" onclick="cycleWheel()"><span>🛞</span><span class="bars" id="barsWheel"></span></button>
+        <button class="hotspot" id="hsFL" style="top:50%;left:32%" onclick="cycleSeat('driver')"><span>Вод.</span><span class="bars" id="barsFL"></span></button>
+        <button class="hotspot" id="hsFR" style="top:50%;left:68%" onclick="cycleSeat('passenger')"><span>Пас.</span><span class="bars" id="barsFR"></span></button>
+        <div class="hotspot" style="top:61%;left:50%;pointer-events:none;border-color:rgba(229,154,84,0.45)"><span id="tempCenter">22.0°</span></div>
+        <button class="hotspot" id="hsRL" style="top:73%;left:32%" onclick="cycleSeat('rear_left')"><span>З.Л.</span><span class="bars" id="barsRL"></span></button>
+        <button class="hotspot" id="hsRR" style="top:73%;left:68%" onclick="cycleSeat('rear_right')"><span>З.П.</span><span class="bars" id="barsRR"></span></button>
+        <button class="hotspot" id="hsRearDef" style="top:88%;left:50%" onclick="toggleRearDefrost()"><span>♨ Зерк./Зад</span></button>
+      </div>
+      <div class="col">
+        <button class="tile" id="btnSeats" onclick="cycleSeatMode()"><span class="led"></span><span>💺</span><span class="lbl">Кресла</span><span class="sub" id="subSeats">Подогрев</span></button>
+        <button class="tile" id="btnWheel" onclick="cycleWheel()"><span class="led"></span><span>🛞</span><span class="lbl">Руль</span><span class="sub" id="subWheel">Выкл</span></button>
+        <button class="tile" id="btnGlass" onclick="toggleRearDefrost()"><span class="led"></span><span>♨</span><span class="lbl">Стёкла</span><span class="sub" id="subGlass">Выкл</span></button>
+        <button class="tile" id="btnRearClim" onclick="toggleRearClimate()"><span class="led"></span><span>❄</span><span class="lbl">Задн. клим.</span><span class="sub" id="subRear">Выкл</span></button>
+      </div>
+    </div>
+    <div class="row-inline">
+      <button class="chip active" id="tzBoth" onclick="setTempZone('both')">Обе</button>
+      <button class="chip" id="tzDriver" onclick="setTempZone('driver')">Водитель</button>
+      <button class="chip" id="tzPass" onclick="setTempZone('passenger')">Пассажир</button>
+    </div>
+    <div class="presets">
+      <button class="preset winter" onclick="applyPresetNow('winter')">Зима 23°<span>Руль 3 · Кресла 3</span></button>
+      <button class="preset" onclick="applyPresetNow('comfort')">Комфорт 21.5°<span>Руль 1 · Кресла 1</span></button>
+      <button class="preset summer" onclick="applyPresetNow('summer')">Лето 18°<span>Охлажд. + Вент.</span></button>
+      <button class="preset" onclick="applyPresetNow('off')">Выключить<span>Остановить всё</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- TAB: БЫСТРЫЕ / АВТО -->
+<div class="tab-view" id="tab-car">
+  <div class="card">
+    <div class="list-grid">
+      <button class="tile list-tile" onclick="queueRaw('HVAC_FUNC_POWER', '0x10010100', '0x0', 1)"><span class="lbl">Климат ВКЛ</span><span class="sub">0x10010100</span></button>
+      <button class="tile list-tile" onclick="queueRaw('HVAC_FUNC_PRE_CLIMATISATION', '0x100a0100', '0x0', 1)"><span class="lbl">Пред-климат (Страж)</span><span class="sub">0x100a0100</span></button>
+      <button class="tile list-tile" onclick="queueRaw('SETTING_FUNC_HVAC_PWR_MOD_INACTV_AND_HV_REQ', '0x20317700', '0x0', 1)"><span class="lbl">HV/HVAC Wake Req</span><span class="sub">0x20317700</span></button>
+      <button class="tile list-tile" onclick="queueRaw('HVAC_FUNC_POWER_VR', '0x10011100', '0x0', 1)"><span class="lbl">Климат VR ВКЛ</span><span class="sub">0x10011100</span></button>
+      <button class="tile list-tile" onclick="queueRaw('HVAC_FUNC_AUTO', '0x10010200', '0x0', 1)"><span class="lbl">AUTO ВКЛ</span><span class="sub">0x10010200</span></button>
+      <button class="tile list-tile" onclick="queueRaw('HVAC_FUNC_AC', '0x10010300', '0x0', 1)"><span class="lbl">A/C ВКЛ</span><span class="sub">0x10010300</span></button>
+      <button class="tile list-tile" onclick="queueRaw('HVAC_FUNC_RAPID_RISE_REQ', '0x10150200', '0x0', 1)"><span class="lbl">🔥 Быстр. прогрев</span><span class="sub">0x10150200</span></button>
+      <button class="tile list-tile" onclick="queueRaw('HVAC_FUNC_RAPID_COOLG_REQ', '0x10150300', '0x0', 1)"><span class="lbl">🧊 Быстр. охлажд.</span><span class="sub">0x10150300</span></button>
+      <button class="tile list-tile" onclick="queueRaw('SETTING_FUNC_ONE_KEY_CLOSE_ALL_POWER_DOOR', '0x2031ac00', '0x0', 1)"><span class="lbl">🚪 Закрыть все двери</span><span class="sub">0x2031ac00</span></button>
+      <button class="tile list-tile" onclick="queueRaw('SETTING_FUNC_WINDOW_VENTILATE', '0x20080600', '0x0', 1)"><span class="lbl">🪟 Проветр. окон</span><span class="sub">0x20080600</span></button>
+      <button class="tile list-tile" onclick="queueRaw('SETTING_FUNC_BATTERY_PREHEATING_SWITCH', '0x20314100', '0x0', 1)"><span class="lbl">🔋 Прогрев батареи</span><span class="sub">0x20314100</span></button>
+      <button class="tile list-tile" onclick="queueRaw('SETTING_FUNC_MIRROR_AUTO_DEFROST_SWITCH', '0x2031f600', '0x0', 1)"><span class="lbl">🪞 Авто-зеркала ВКЛ</span><span class="sub">0x2031f600</span></button>
+      <button class="tile list-tile" onclick="queueRaw('HVAC_FUNC_AIR_FRAGRANCE', '0x100b0100', '0x0', 1)"><span class="lbl">🌸 Аромат ВКЛ</span><span class="sub">0x100b0100</span></button>
+      <button class="tile list-tile" onclick="queueRaw('HVAC_FUNC_G_CLEAN', '0x10100400', '0x0', 1)"><span class="lbl">🍃 G-Clean ВКЛ</span><span class="sub">0x10100400</span></button>
+      <button class="tile list-tile" onclick="queueRaw('HVAC_FUNC_OVERHEAT_PROTECTION', '0x10080400', '0x0', 1)"><span class="lbl">🌡 Защита перегрева</span><span class="sub">0x10080400</span></button>
+      <button class="tile list-tile" onclick="queueRaw('SETTING_FUNC_STRANAGER_MOD_ACTV', '0x20281200', '0x0', 1)"><span class="lbl">🛡 Режим постор.</span><span class="sub">0x20281200</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- TAB: ПОЛНЫЙ ДАМП (ВСЕ ID) -->
+<div class="tab-view" id="tab-dump">
+  <div class="card">
+    <input class="search-box" id="dumpSearch" placeholder="Поиск по имени или 0x... (например: SEAT, DEFROST, FRAGRANCE, BATTERY)" oninput="renderDump()" />
+    <div class="row-inline" style="margin:0 0 8px">
+      <button class="chip active" onclick="setDumpFilter('ALL', this)">Все (336)</button>
+      <button class="chip" onclick="setDumpFilter('IHvac', this)">IHvac (210)</button>
+      <button class="chip" onclick="setDumpFilter('IVehicle', this)">IVehicle (126)</button>
+      <button class="chip" onclick="setDumpFilter('SEAT', this)">Сиденья</button>
+      <button class="chip" onclick="setDumpFilter('DEFROST', this)">Стёкла/Зерк.</button>
+      <button class="chip" onclick="setDumpFilter('BATTERY', this)">Батарея</button>
+    </div>
+    <div class="row-inline" style="margin:0 0 8px">
+      <span style="font-size:11px;color:var(--muted)">Зона для raw:</span>
+      <button class="chip active" onclick="setRawZone('0x0', this)">0x0</button>
+      <button class="chip" onclick="setRawZone('0x1', this)">0x1 (Вод.)</button>
+      <button class="chip" onclick="setRawZone('0x4', this)">0x4 (Пас.)</button>
+      <button class="chip" onclick="setRawZone('0x10', this)">0x10</button>
+      <button class="chip" onclick="setRawZone('0x40', this)">0x40</button>
+    </div>
+    <div id="dumpCount" class="hint"></div>
+    <div id="dumpList"></div>
+  </div>
+</div>
+
+<!-- TAB: ОХРАНА -->
+<div class="tab-view" id="tab-guard">
+  <div class="card">
+    <div class="list-grid">
+      <button class="tile list-tile" onclick="sendNow({cmd:'wake_climate'}, 'Тест HV/Sentry')"><span class="lbl">⚡ Тест пробуждения</span><span class="sub">HV+PRE+PWR+VR</span></button>
+      <button class="tile list-tile" onclick="sendNow({cmd:'zones'}, 'Запрос зон')"><span class="lbl">🧭 Дамп зон</span><span class="sub">/zones</span></button>
+      <button class="tile list-tile" onclick="sendNow({cmd:'ping'}, 'Ping ГУ')"><span class="lbl">📡 Ping ГУ</span><span class="sub">/ping</span></button>
+      <button class="tile list-tile" onclick="applyPresetNow('off')"><span class="lbl">🛑 Выкл. всё</span><span class="sub">Сброс вентил. + PWR</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- TAB: СЕРВИС -->
+<div class="tab-view" id="tab-more">
+  <div class="card">
+    <p class="hint">В этот Mini App напрямую вшиты все <b>336</b> констант из вашего дампа Zeekr 7X OS 6.3.3 (210 из <code>IHvac</code> и 126 из <code>IVehicle</code>). Нажмите вкладку <b>«Все ID»</b>, найдите любую команду и отправьте её в машину (или накопите несколько в очереди).</p>
+    <div class="row-inline">
+      <button class="chip" onclick="sendNow({cmd:'dump_count'}, 'Проверка')">Проверить число ID в APK</button>
+    </div>
+  </div>
+</div>
+
+<div class="apply-bar">
+  <button class="apply-btn idle" id="applyBtn" onclick="flushQueue()">Выберите команды и нажмите сюда</button>
+</div>
+
+<div class="nav">
+  <button class="active" onclick="openTab('climate', this)"><span>🌡</span>Климат</button>
+  <button onclick="openTab('car', this)"><span>⚡</span>Быстро</button>
+  <button onclick="openTab('dump', this)"><span>📋</span>Все ID</button>
+  <button onclick="openTab('guard', this)"><span>🛡</span>Тесты</button>
+  <button onclick="openTab('more', this)"><span>ℹ</span>Инфо</button>
+</div>
+
+<script>
+  const DUMP = [{"name": "AIR_FRAGRANCE_JASMINE", "hex": "0x100b0206", "src": "IHvac"}, {"name": "AIR_FRAGRANCE_LAVENDER", "hex": "0x100b0203", "src": "IHvac"}, {"name": "AIR_FRAGRANCE_LEVEL_1", "hex": "0x100b0301", "src": "IHvac"}, {"name": "AIR_FRAGRANCE_LEVEL_2", "hex": "0x100b0302", "src": "IHvac"}, {"name": "AIR_FRAGRANCE_LEVEL_3", "hex": "0x100b0303", "src": "IHvac"}, {"name": "AIR_FRAGRANCE_LEVEL_OFF", "hex": "0x0", "src": "IHvac"}, {"name": "AIR_FRAGRANCE_LILY", "hex": "0x100b0202", "src": "IHvac"}, {"name": "AIR_FRAGRANCE_LONGJING", "hex": "0x100b0204", "src": "IHvac"}, {"name": "AIR_FRAGRANCE_OFF", "hex": "0x0", "src": "IHvac"}, {"name": "AIR_FRAGRANCE_ROSE", "hex": "0x100b0201", "src": "IHvac"}, {"name": "AIR_FRAGRANCE_SANDALWOOD", "hex": "0x100b0205", "src": "IHvac"}, {"name": "AUTO_SEAT_HEATING_LEVEL_1", "hex": "0x10050501", "src": "IHvac"}, {"name": "AUTO_SEAT_HEATING_LEVEL_2", "hex": "0x10050502", "src": "IHvac"}, {"name": "AUTO_SEAT_HEATING_LEVEL_3", "hex": "0x10050503", "src": "IHvac"}, {"name": "AUTO_SEAT_HEATING_OFF", "hex": "0x0", "src": "IHvac"}, {"name": "AUTO_SEAT_HEATING_TIME_1", "hex": "0x10050601", "src": "IHvac"}, {"name": "AUTO_SEAT_HEATING_TIME_2", "hex": "0x10050602", "src": "IHvac"}, {"name": "AUTO_SEAT_HEATING_TIME_3", "hex": "0x10050603", "src": "IHvac"}, {"name": "AUTO_SEAT_HEATING_TIME_OFF", "hex": "0x0", "src": "IHvac"}, {"name": "AUTO_SEAT_MASSAGE_LEVEL_1", "hex": "0x10050801", "src": "IHvac"}, {"name": "AUTO_SEAT_MASSAGE_LEVEL_2", "hex": "0x10050802", "src": "IHvac"}, {"name": "AUTO_SEAT_MASSAGE_LEVEL_3", "hex": "0x10050803", "src": "IHvac"}, {"name": "AUTO_SEAT_MASSAGE_OFF", "hex": "0x0", "src": "IHvac"}, {"name": "AUTO_SEAT_MASSAGE_TIME_1", "hex": "0x10050901", "src": "IHvac"}, {"name": "AUTO_SEAT_MASSAGE_TIME_2", "hex": "0x10050902", "src": "IHvac"}, {"name": "AUTO_SEAT_MASSAGE_TIME_3", "hex": "0x10050903", "src": "IHvac"}, {"name": "AUTO_SEAT_MASSAGE_TIME_OFF", "hex": "0x0", "src": "IHvac"}, {"name": "AUTO_SEAT_VENTILATION_LEVEL_1", "hex": "0x10050301", "src": "IHvac"}, {"name": "AUTO_SEAT_VENTILATION_LEVEL_2", "hex": "0x10050302", "src": "IHvac"}, {"name": "AUTO_SEAT_VENTILATION_LEVEL_3", "hex": "0x10050303", "src": "IHvac"}, {"name": "AUTO_SEAT_VENTILATION_OFF", "hex": "0x0", "src": "IHvac"}, {"name": "AUTO_SEAT_VENTILATION_TIME_1", "hex": "0x10050401", "src": "IHvac"}, {"name": "AUTO_SEAT_VENTILATION_TIME_2", "hex": "0x10050402", "src": "IHvac"}, {"name": "AUTO_SEAT_VENTILATION_TIME_3", "hex": "0x10050403", "src": "IHvac"}, {"name": "AUTO_SEAT_VENTILATION_TIME_OFF", "hex": "0x0", "src": "IHvac"}, {"name": "AUTO_STEERING_WHEEL_HEAT_HIGH", "hex": "0x10090203", "src": "IHvac"}, {"name": "AUTO_STEERING_WHEEL_HEAT_LOW", "hex": "0x10090201", "src": "IHvac"}, {"name": "AUTO_STEERING_WHEEL_HEAT_MID", "hex": "0x10090202", "src": "IHvac"}, {"name": "AUTO_STEERING_WHEEL_HEAT_OFF", "hex": "0x0", "src": "IHvac"}, {"name": "AUTO_STEERING_WHEEL_HEAT_TIME_1", "hex": "0x10090301", "src": "IHvac"}, {"name": "AUTO_STEERING_WHEEL_HEAT_TIME_2", "hex": "0x10090302", "src": "IHvac"}, {"name": "AUTO_STEERING_WHEEL_HEAT_TIME_3", "hex": "0x10090303", "src": "IHvac"}, {"name": "AUTO_STEERING_WHEEL_HEAT_TIME_OFF", "hex": "0x0", "src": "IHvac"}, {"name": "BLOWING_MODE_FACE", "hex": "0x10070101", "src": "IHvac"}, {"name": "BLOWING_MODE_FACE_AND_FRONT_WINDOW", "hex": "0x10070105", "src": "IHvac"}, {"name": "BLOWING_MODE_FACE_AND_LEG", "hex": "0x10070103", "src": "IHvac"}, {"name": "CLIMATE_ZONE_DUAL", "hex": "0x10010502", "src": "IHvac"}, {"name": "CLIMATE_ZONE_FOUR", "hex": "0x10010504", "src": "IHvac"}, {"name": "CLIMATE_ZONE_SINGLE", "hex": "0x10010501", "src": "IHvac"}, {"name": "CLIMATE_ZONE_TRIPLE", "hex": "0x10010503", "src": "IHvac"}, {"name": "DISPLAY_WINDOW_TAB_LEFT_TEMP", "hex": "0x10100302", "src": "IHvac"}, {"name": "DISPLAY_WINDOW_TAB_RIGHT_TEMP", "hex": "0x10100303", "src": "IHvac"}, {"name": "DISPLAY_WINDOW_TAB_SEAT", "hex": "0x10100305", "src": "IHvac"}, {"name": "HVAC_FUNC_AACFLT_AVL_PERC", "hex": "0x10150f0a", "src": "IHvac"}, {"name": "HVAC_FUNC_AAC_FANINTERR_DATA", "hex": "0x10152100", "src": "IHvac"}, {"name": "HVAC_FUNC_AAC_FLT_RST_WARN", "hex": "0x10150f12", "src": "IHvac"}, {"name": "HVAC_FUNC_AAC_PM25_DIR_STATUS", "hex": "0x10150f11", "src": "IHvac"}, {"name": "HVAC_FUNC_AC", "hex": "0x10010300", "src": "IHvac"}, {"name": "HVAC_FUNC_AC_MAX", "hex": "0x10010400", "src": "IHvac"}, {"name": "HVAC_FUNC_AIRVENT_SWITCH", "hex": "0x10120400", "src": "IHvac"}, {"name": "HVAC_FUNC_AIR_FRAGRANCE", "hex": "0x100b0100", "src": "IHvac"}, {"name": "HVAC_FUNC_AIR_FRAGRANCE_LEVEL", "hex": "0x100b0300", "src": "IHvac"}, {"name": "HVAC_FUNC_AIR_FRAGRANCE_TYPE", "hex": "0x100b0200", "src": "IHvac"}, {"name": "HVAC_FUNC_AIR_FRAG_CH_AVL_TIME_RES", "hex": "0x10150c00", "src": "IHvac"}, {"name": "HVAC_FUNC_AQS_SWITCH", "hex": "0x10080200", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO", "hex": "0x10010200", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTOMATIC_VENTILATION_DRY", "hex": "0x10100500", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_ACTV_ACC_ON_OFF", "hex": "0x10150b00", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_BLOWING_MODE", "hex": "0x10070700", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_CLOSE_WINDOW_REMIND", "hex": "0x100f0100", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_CLOSE_WINDOW_REMIND_CONFIRM", "hex": "0x100f0300", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_CLOSE_WINDOW_REMIND_REQUEST", "hex": "0x100f0200", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_CZIS", "hex": "0x10100600", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_DEFROST_CONFIRM", "hex": "0x10040700", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_DEFROST_FRONT", "hex": "0x10040500", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_DEFROST_REAR", "hex": "0x10040400", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_DEFROST_REQUEST", "hex": "0x10040600", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_DEHUMIDIFICATION", "hex": "0x10080300", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_DEHUMIDIFICATION_CONFIRM", "hex": "0x100d0200", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_DEHUMIDIFICATION_REQUEST", "hex": "0x100d0100", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_FAN_SETTING", "hex": "0x10020200", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_ION", "hex": "0x100c0100", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_ION_CONFIRM", "hex": "0x100c0300", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_ION_REQUEST", "hex": "0x100c0200", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_SEAT_HEATING", "hex": "0x10050500", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_SEAT_HEATING_TIME", "hex": "0x10050600", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_SEAT_MASSAGE", "hex": "0x10050800", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_SEAT_MASSAGE_TIME", "hex": "0x10050900", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_SEAT_VENTILATION", "hex": "0x10050300", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_SEAT_VENTILATION_TIME", "hex": "0x10050400", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_SECOND_ROW_CLIMATE", "hex": "0x10100100", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_STEERING_WHEEL_HEAT", "hex": "0x10090200", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_STEERING_WHEEL_HEAT_SWITCH", "hex": "0x10090400", "src": "IHvac"}, {"name": "HVAC_FUNC_AUTO_STEERING_WHEEL_HEAT_TIME", "hex": "0x10090300", "src": "IHvac"}, {"name": "HVAC_FUNC_BIO_CHE_MICAL_MODE", "hex": "0x10150f00", "src": "IHvac"}, {"name": "HVAC_FUNC_BLOWING_MODE", "hex": "0x10070100", "src": "IHvac"}, {"name": "HVAC_FUNC_BLOWING_TEMP_COLOR", "hex": "0x10070600", "src": "IHvac"}, {"name": "HVAC_FUNC_CBN_OVERHEAT_PROTN", "hex": "0x20313e00", "src": "IHvac"}, {"name": "HVAC_FUNC_CHILD_SLEEP_ACTN_DETN_SWITCH", "hex": "0x10150d00", "src": "IHvac"}, {"name": "HVAC_FUNC_CIRCULATION", "hex": "0x10030100", "src": "IHvac"}, {"name": "HVAC_FUNC_CIRCULATION_LONG_TOUCH", "hex": "0x10030300", "src": "IHvac"}, {"name": "HVAC_FUNC_CIRCULATION_TIMER", "hex": "0x10030200", "src": "IHvac"}, {"name": "HVAC_FUNC_CLEAN_DISP_ACTV_REQ", "hex": "0x10150800", "src": "IHvac"}, {"name": "HVAC_FUNC_CLEAN_UNPLE_SMELL", "hex": "0x10150400", "src": "IHvac"}, {"name": "HVAC_FUNC_CLIMATE_HARDKEY_SOUND", "hex": "0x10100800", "src": "IHvac"}, {"name": "HVAC_FUNC_CLIMATE_LOCK", "hex": "0x10100200", "src": "IHvac"}, {"name": "HVAC_FUNC_CLIMATE_SETTING_EVAPORATOR_DRY", "hex": "0x10152200", "src": "IHvac"}, {"name": "HVAC_FUNC_CLIMATE_SETTING_NATURAL_WIND", "hex": "0x10152500", "src": "IHvac"}, {"name": "HVAC_FUNC_CLIMATE_ZONE", "hex": "0x10010500", "src": "IHvac"}, {"name": "HVAC_FUNC_CLIMA_ELEC_AIR_ADPV_STS", "hex": "0x10150500", "src": "IHvac"}, {"name": "HVAC_FUNC_CLIMA_VISY_VGA_SWING_2D", "hex": "0x10152400", "src": "IHvac"}, {"name": "HVAC_FUNC_CO2_HIGHER_CONFIRM", "hex": "0x100e0300", "src": "IHvac"}, {"name": "HVAC_FUNC_CO2_HIGHER_REQUEST", "hex": "0x100e0200", "src": "IHvac"}, {"name": "HVAC_FUNC_CO2_SWITCH", "hex": "0x100e0100", "src": "IHvac"}, {"name": "HVAC_FUNC_CUSTOMIZE_AIR_SEAT_VENTN_SWITCH", "hex": "0x10150e00", "src": "IHvac"}, {"name": "HVAC_FUNC_DEFROST_FRONT", "hex": "0x10040100", "src": "IHvac"}, {"name": "HVAC_FUNC_DEFROST_FRONT_MAX", "hex": "0x10040200", "src": "IHvac"}, {"name": "HVAC_FUNC_DEFROST_REAR", "hex": "0x10040300", "src": "IHvac"}, {"name": "HVAC_FUNC_DIRECTION_MODE", "hex": "0x10070300", "src": "IHvac"}, {"name": "HVAC_FUNC_DISPLAY_WINDOW_TAB", "hex": "0x10100300", "src": "IHvac"}, {"name": "HVAC_FUNC_ECO_SWITCH", "hex": "0x10080100", "src": "IHvac"}, {"name": "HVAC_FUNC_ELEC_AIR_DIR_CRTL_X_REQ", "hex": "0x10150f04", "src": "IHvac"}, {"name": "HVAC_FUNC_ELEC_AIR_DIR_CRTL_X_RES", "hex": "0x10150f07", "src": "IHvac"}, {"name": "HVAC_FUNC_ELEC_AIR_DIR_CRTL_Y_REQ", "hex": "0x10150f05", "src": "IHvac"}, {"name": "HVAC_FUNC_ELEC_AIR_DIR_CRTL_Y_RES", "hex": "0x10150f08", "src": "IHvac"}, {"name": "HVAC_FUNC_ELEC_AIR_DIR_CRTL_Z_REQ", "hex": "0x10150f06", "src": "IHvac"}, {"name": "HVAC_FUNC_ELEC_AIR_DIR_CRTL_Z_RES", "hex": "0x10150f09", "src": "IHvac"}, {"name": "HVAC_FUNC_ELEC_AIR_DIR_POS", "hex": "0x10120500", "src": "IHvac"}, {"name": "HVAC_FUNC_FAN_SPEED", "hex": "0x10020100", "src": "IHvac"}, {"name": "HVAC_FUNC_FAN_SPEED_MODE", "hex": "0x10152000", "src": "IHvac"}, {"name": "HVAC_FUNC_FILSTSRSTREQ_DATA", "hex": "0x10150f03", "src": "IHvac"}, {"name": "HVAC_FUNC_FRONT_HVAC_BLOWER_STS", "hex": "0x10150f13", "src": "IHvac"}, {"name": "HVAC_FUNC_G_CLEAN", "hex": "0x10100400", "src": "IHvac"}, {"name": "HVAC_FUNC_IG_CS_SWITCH", "hex": "0x10150900", "src": "IHvac"}, {"name": "HVAC_FUNC_INTELLIGENT_RECOMMENDATION", "hex": "0x10120100", "src": "IHvac"}, {"name": "HVAC_FUNC_IONS_SWITCH", "hex": "0x10080500", "src": "IHvac"}, {"name": "HVAC_FUNC_OVERHEAT_PROTECTION", "hex": "0x10080400", "src": "IHvac"}, {"name": "HVAC_FUNC_POST_CLIMATISATION", "hex": "0x100a0200", "src": "IHvac"}, {"name": "HVAC_FUNC_POWER", "hex": "0x10010100", "src": "IHvac"}, {"name": "HVAC_FUNC_POWER_VR", "hex": "0x10011100", "src": "IHvac"}, {"name": "HVAC_FUNC_PRE_CLIMATISATION", "hex": "0x100a0100", "src": "IHvac"}, {"name": "HVAC_FUNC_RAPID_COOLG_REQ", "hex": "0x10150300", "src": "IHvac"}, {"name": "HVAC_FUNC_RAPID_RISE_REQ", "hex": "0x10150200", "src": "IHvac"}, {"name": "HVAC_FUNC_REFRESH_SET_SWITCH", "hex": "0x10150a00", "src": "IHvac"}, {"name": "HVAC_FUNC_SEAT_AIRVENT_SWITCH", "hex": "0x10120300", "src": "IHvac"}, {"name": "HVAC_FUNC_SEAT_BACK_HEATING", "hex": "0x10150f17", "src": "IHvac"}, {"name": "HVAC_FUNC_SEAT_BACK_VENTILATION", "hex": "0x10150f15", "src": "IHvac"}, {"name": "HVAC_FUNC_SEAT_CUSH_HEATING", "hex": "0x10150f16", "src": "IHvac"}, {"name": "HVAC_FUNC_SEAT_CUSH_VENTILATION", "hex": "0x10150f14", "src": "IHvac"}, {"name": "HVAC_FUNC_SEAT_HEATING", "hex": "0x10050200", "src": "IHvac"}, {"name": "HVAC_FUNC_SEAT_MASSAGE", "hex": "0x10050700", "src": "IHvac"}, {"name": "HVAC_FUNC_SEAT_MASSAGE_PROGRAM", "hex": "0x10050b00", "src": "IHvac"}, {"name": "HVAC_FUNC_SEAT_MASSAGE_SWITCH", "hex": "0x10050a00", "src": "IHvac"}, {"name": "HVAC_FUNC_SEAT_VENTILATION", "hex": "0x10050100", "src": "IHvac"}, {"name": "HVAC_FUNC_SEC_AIRVENT_SWITCH", "hex": "0x10150600", "src": "IHvac"}, {"name": "HVAC_FUNC_SMART_OFF_SWITCH", "hex": "0x10150700", "src": "IHvac"}, {"name": "HVAC_FUNC_STEERING_WHEEL_HEAT", "hex": "0x10090100", "src": "IHvac"}, {"name": "HVAC_FUNC_SWEEPING_HORIZONTAL_POS", "hex": "0x10070400", "src": "IHvac"}, {"name": "HVAC_FUNC_SWEEPING_HORIZONTAL_POS_RES", "hex": "0x10150f01", "src": "IHvac"}, {"name": "HVAC_FUNC_SWEEPING_MODE", "hex": "0x10070200", "src": "IHvac"}, {"name": "HVAC_FUNC_SWEEPING_VERTICAL_POS", "hex": "0x10070500", "src": "IHvac"}, {"name": "HVAC_FUNC_SWEEPING_VERTICAL_POS_RES", "hex": "0x10150f02", "src": "IHvac"}, {"name": "HVAC_FUNC_TEMP", "hex": "0x10060100", "src": "IHvac"}, {"name": "HVAC_FUNC_TEMP_DUAL", "hex": "0x10060500", "src": "IHvac"}, {"name": "HVAC_FUNC_TEMP_LOW_HIGH", "hex": "0x10150100", "src": "IHvac"}, {"name": "HVAC_FUNC_TEMP_MAX", "hex": "0x10060200", "src": "IHvac"}, {"name": "HVAC_FUNC_TEMP_MIN", "hex": "0x10060300", "src": "IHvac"}, {"name": "HVAC_FUNC_TEMP_OPTIMIZE", "hex": "0x10120200", "src": "IHvac"}, {"name": "HVAC_FUNC_TEMP_STEP", "hex": "0x10060400", "src": "IHvac"}, {"name": "HVAC_FUNC_TEMP_UNIT", "hex": "0x10060600", "src": "IHvac"}, {"name": "HVAC_FUNC_THRD_ELEC_AIR_DIR_CRTL_X_REQ", "hex": "0x10150f0d", "src": "IHvac"}, {"name": "HVAC_FUNC_THRD_ELEC_AIR_DIR_CRTL_X_RES", "hex": "0x10150f0f", "src": "IHvac"}, {"name": "HVAC_FUNC_THRD_ELEC_AIR_DIR_CRTL_Z_REQ", "hex": "0x10150f0e", "src": "IHvac"}, {"name": "HVAC_FUNC_THRD_ELEC_AIR_DIR_CRTL_Z_RES", "hex": "0x10150f10", "src": "IHvac"}, {"name": "HVAC_FUNC_VENTILATION_ONTIME", "hex": "0x10100700", "src": "IHvac"}, {"name": "HVAC_FUNC_VGA_SWING_HORIZONTAL_STATUS", "hex": "0x10150f0b", "src": "IHvac"}, {"name": "HVAC_FUNC_VGA_SWING_VERTICAL_STATUS", "hex": "0x10150f0c", "src": "IHvac"}, {"name": "SEAT_HEATING_LEVEL_1", "hex": "0x10050201", "src": "IHvac"}, {"name": "SEAT_HEATING_LEVEL_2", "hex": "0x10050202", "src": "IHvac"}, {"name": "SEAT_HEATING_LEVEL_3", "hex": "0x10050203", "src": "IHvac"}, {"name": "SEAT_HEATING_LEVEL_AUTO", "hex": "0x1005020f", "src": "IHvac"}, {"name": "SEAT_HEATING_OFF", "hex": "0x0", "src": "IHvac"}, {"name": "SEAT_MASSAGE_LEVEL_1", "hex": "0x10050701", "src": "IHvac"}, {"name": "SEAT_MASSAGE_LEVEL_2", "hex": "0x10050702", "src": "IHvac"}, {"name": "SEAT_MASSAGE_LEVEL_3", "hex": "0x10050703", "src": "IHvac"}, {"name": "SEAT_MASSAGE_LEVEL_AUTO", "hex": "0x1005070f", "src": "IHvac"}, {"name": "SEAT_MASSAGE_OFF", "hex": "0x0", "src": "IHvac"}, {"name": "SEAT_MASSAGE_PROGRAM_1", "hex": "0x10050b01", "src": "IHvac"}, {"name": "SEAT_MASSAGE_PROGRAM_2", "hex": "0x10050b02", "src": "IHvac"}, {"name": "SEAT_MASSAGE_PROGRAM_3", "hex": "0x10050b03", "src": "IHvac"}, {"name": "SEAT_MASSAGE_PROGRAM_4", "hex": "0x10050b04", "src": "IHvac"}, {"name": "SEAT_MASSAGE_PROGRAM_5", "hex": "0x10050b05", "src": "IHvac"}, {"name": "SEAT_MASSAGE_PROGRAM_6", "hex": "0x10050b06", "src": "IHvac"}, {"name": "SEAT_MASSAGE_PROGRAM_7", "hex": "0x10050b07", "src": "IHvac"}, {"name": "SEAT_MASSAGE_PROGRAM_8", "hex": "0x10050b08", "src": "IHvac"}, {"name": "SEAT_MASSAGE_PROGRAM_9", "hex": "0x10050b09", "src": "IHvac"}, {"name": "SEAT_MASSAGE_PROGRAM_A", "hex": "0x10050b0a", "src": "IHvac"}, {"name": "SEAT_MASSAGE_PROGRAM_OFF", "hex": "0x0", "src": "IHvac"}, {"name": "SEAT_VENTILATION_LEVEL_1", "hex": "0x10050101", "src": "IHvac"}, {"name": "SEAT_VENTILATION_LEVEL_2", "hex": "0x10050102", "src": "IHvac"}, {"name": "SEAT_VENTILATION_LEVEL_3", "hex": "0x10050103", "src": "IHvac"}, {"name": "SEAT_VENTILATION_LEVEL_AUTO", "hex": "0x1005010f", "src": "IHvac"}, {"name": "SEAT_VENTILATION_OFF", "hex": "0x0", "src": "IHvac"}, {"name": "STEERING_WHEEL_HEAT_AUTO", "hex": "0x1009010f", "src": "IHvac"}, {"name": "STEERING_WHEEL_HEAT_HIGH", "hex": "0x10090103", "src": "IHvac"}, {"name": "STEERING_WHEEL_HEAT_LOW", "hex": "0x10090101", "src": "IHvac"}, {"name": "STEERING_WHEEL_HEAT_MID", "hex": "0x10090102", "src": "IHvac"}, {"name": "STEERING_WHEEL_HEAT_OFF", "hex": "0x0", "src": "IHvac"}, {"name": "TEMPERATURE_UNIT_C", "hex": "0x10060601", "src": "IHvac"}, {"name": "TEMPERATURE_UNIT_F", "hex": "0x10060602", "src": "IHvac"}, {"name": "LAMP_HIGHBEAM_ACTIVE_VALUE_FAST", "hex": "0x20040203", "src": "IVehicle"}, {"name": "LAMP_HIGHBEAM_ACTIVE_VALUE_NORMAL", "hex": "0x20040202", "src": "IVehicle"}, {"name": "LAMP_HIGHBEAM_ACTIVE_VALUE_SLOW", "hex": "0x20040201", "src": "IVehicle"}, {"name": "ROTATED_WHEELS_WARNING_INFO_LEFTWARD", "hex": "0x201d0301", "src": "IVehicle"}, {"name": "ROTATED_WHEELS_WARNING_INFO_NONE", "hex": "0x0", "src": "IVehicle"}, {"name": "ROTATED_WHEELS_WARNING_INFO_RIGHTWARD", "hex": "0x201d0302", "src": "IVehicle"}, {"name": "SETTING_DISABLE_AIR_CONDITIONG_AC_REQ", "hex": "0x20326900", "src": "IVehicle"}, {"name": "SETTING_FUNC_ACCHRG_LID_INHB_STS", "hex": "0x20310600", "src": "IVehicle"}, {"name": "SETTING_FUNC_ACTV_REAR_AIR_DIFFUSER", "hex": "0x20317000", "src": "IVehicle"}, {"name": "SETTING_FUNC_AMBIENCE_LIGHT_BOTZONES", "hex": "0x200a0300", "src": "IVehicle"}, {"name": "SETTING_FUNC_AMBIENCE_LIGHT_INTERACTIVE_EFFECT", "hex": "0x200a0800", "src": "IVehicle"}, {"name": "SETTING_FUNC_AMBIENCE_LIGHT_MAINZONES", "hex": "0x200a0500", "src": "IVehicle"}, {"name": "SETTING_FUNC_AMBIENCE_LIGHT_TOPZONES", "hex": "0x200a0400", "src": "IVehicle"}, {"name": "SETTING_FUNC_ARMREST_SCREEN_BRIGHTNESS_TEMP", "hex": "0x20324600", "src": "IVehicle"}, {"name": "SETTING_FUNC_AUDIBLE_LOCKING_FEEDBACK", "hex": "0x20100300", "src": "IVehicle"}, {"name": "SETTING_FUNC_AUT_ACTV_PRKG", "hex": "0x20280e00", "src": "IVehicle"}, {"name": "SETTING_FUNC_AUT_PRE_BRK_ACTV", "hex": "0x20230800", "src": "IVehicle"}, {"name": "SETTING_FUNC_BATTERY_PREHEATING_BUTTON", "hex": "0x20314200", "src": "IVehicle"}, {"name": "SETTING_FUNC_BATTERY_PREHEATING_STATUS", "hex": "0x20318b00", "src": "IVehicle"}, {"name": "SETTING_FUNC_BATTERY_PREHEATING_SWITCH", "hex": "0x20314100", "src": "IVehicle"}, {"name": "SETTING_FUNC_BATTERY_TEMP_MIN", "hex": "0x20320500", "src": "IVehicle"}, {"name": "SETTING_FUNC_BATTERY_TEMP_MIN_LEVEL", "hex": "0x20324300", "src": "IVehicle"}, {"name": "SETTING_FUNC_CBN_OVERHEAT_PROTN", "hex": "0x20313e00", "src": "IVehicle"}, {"name": "SETTING_FUNC_CCMAIRCLNGSTS", "hex": "0x20316300", "src": "IVehicle"}, {"name": "SETTING_FUNC_CEILING_SCREEN_ACTIVE_AVOIDANCE", "hex": "0x2032b600", "src": "IVehicle"}, {"name": "SETTING_FUNC_CEILING_SCREEN_TEMPORARY_CLOSURE", "hex": "0x2032b700", "src": "IVehicle"}, {"name": "SETTING_FUNC_CEM_CAMPING_MODE_ONE_KEY_VENTILATION_REQ", "hex": "0x20327a00", "src": "IVehicle"}, {"name": "SETTING_FUNC_CEM_SD_BRIGHTNESS_TEMP", "hex": "0x20324200", "src": "IVehicle"}, {"name": "SETTING_FUNC_CEM_TRACE_LESS_MODE_SWT", "hex": "0x20326800", "src": "IVehicle"}, {"name": "SETTING_FUNC_CEM_VTM_COOL_REQ", "hex": "0x20322600", "src": "IVehicle"}, {"name": "SETTING_FUNC_CEM_VTM_HEAT_REQ", "hex": "0x20322700", "src": "IVehicle"}, {"name": "SETTING_FUNC_CHILDEN_DANGEROUS_DACTN_DETN", "hex": "0x20230400", "src": "IVehicle"}, {"name": "SETTING_FUNC_CONFIG_TIME_ZONE_OFFSET", "hex": "0x2032ba00", "src": "IVehicle"}, {"name": "SETTING_FUNC_CSD_AUTO_COLOR_TEMPTURE_SWITCH", "hex": "0x20317200", "src": "IVehicle"}, {"name": "SETTING_FUNC_CSD_BUTTON_BACKLIGHT_ADJUST", "hex": "0x20317500", "src": "IVehicle"}, {"name": "SETTING_FUNC_CSD_THEATRE_MODE_SWT", "hex": "0x2032bc00", "src": "IVehicle"}, {"name": "SETTING_FUNC_DCDC_ACTVD", "hex": "0x20240b00", "src": "IVehicle"}, {"name": "SETTING_FUNC_DIAGNOSTIC_EVENT", "hex": "0x20290200", "src": "IVehicle"}, {"name": "SETTING_FUNC_DISLDG_GATE_CAPACITANCE", "hex": "0x20310400", "src": "IVehicle"}, {"name": "SETTING_FUNC_DMS_DETECTION_DISTRACT_SWITCH", "hex": "0x20326a00", "src": "IVehicle"}, {"name": "SETTING_FUNC_DMS_DISTRACT_FATI_SWITCH", "hex": "0x20315400", "src": "IVehicle"}, {"name": "SETTING_FUNC_DOOR_OPEN_WARN_ACTIVE", "hex": "0x20120100", "src": "IVehicle"}, {"name": "SETTING_FUNC_DRIV_CCSM_ACCELE_RATE_ABILITY_KET_STS", "hex": "0x20327d00", "src": "IVehicle"}, {"name": "SETTING_FUNC_ELE_SEATBELT_COMFORT", "hex": "0x20070f00", "src": "IVehicle"}, {"name": "SETTING_FUNC_FACE_DELETE_GDPR_INDICATE_ABILITY", "hex": "0x20323b00", "src": "IVehicle"}, {"name": "SETTING_FUNC_FACE_DELETE_RESET_ABILITY", "hex": "0x20323a00", "src": "IVehicle"}, {"name": "SETTING_FUNC_FACE_PROFILE_EU_PRIVATE_SET_ABILITY", "hex": "0x20323d00", "src": "IVehicle"}, {"name": "SETTING_FUNC_FACE_PROFILE_GDPR_INFO_MANAGE_ABILITY", "hex": "0x20323c00", "src": "IVehicle"}, {"name": "SETTING_FUNC_FACE_RECONG_GDPR_SWT_SHOW_ABILITY", "hex": "0x20323700", "src": "IVehicle"}, {"name": "SETTING_FUNC_FACE_RECONG_REGISTRATION_ABILITY", "hex": "0x20323600", "src": "IVehicle"}, {"name": "SETTING_FUNC_FACE_RECONG_SET_ABILITY", "hex": "0x20323400", "src": "IVehicle"}, {"name": "SETTING_FUNC_FACE_RECONG_START_ORDER_ABILITY", "hex": "0x20323300", "src": "IVehicle"}, {"name": "SETTING_FUNC_FACE_RECONG_UPDATE_ABILITY", "hex": "0x20323500", "src": "IVehicle"}, {"name": "SETTING_FUNC_FACE_REGISTRATION_ABILITY", "hex": "0x20323800", "src": "IVehicle"}, {"name": "SETTING_FUNC_FACE_REGISTRATION_IN_DHU_ABILITY", "hex": "0x20323900", "src": "IVehicle"}, {"name": "SETTING_FUNC_FACIAL_RECOGNITION", "hex": "0x201c0200", "src": "IVehicle"}, {"name": "SETTING_FUNC_FRNT_WIPR_AUTO_DEFROST_SWITCH", "hex": "0x2032af00", "src": "IVehicle"}, {"name": "SETTING_FUNC_HANDRAIL_PLACES", "hex": "0x20220300", "src": "IVehicle"}, {"name": "SETTING_FUNC_HUD_ACTIVE", "hex": "0x20110100", "src": "IVehicle"}, {"name": "SETTING_FUNC_HVAC_PWR_MOD_INACTV_AND_HV_REQ", "hex": "0x20317700", "src": "IVehicle"}, {"name": "SETTING_FUNC_LAMP_APPROACH_LIGHT", "hex": "0x20040900", "src": "IVehicle"}, {"name": "SETTING_FUNC_LAMP_HIGHBEAM_ACTIVE", "hex": "0x20040200", "src": "IVehicle"}, {"name": "SETTING_FUNC_LDAC_SOFT_BTN", "hex": "0x20230100", "src": "IVehicle"}, {"name": "SETTING_FUNC_LOCK_REAR_SEAT_DISPLAY", "hex": "0x201c0100", "src": "IVehicle"}, {"name": "SETTING_FUNC_MIRROR_AUTO_DEFROST_SWITCH", "hex": "0x2031f600", "src": "IVehicle"}, {"name": "SETTING_FUNC_OMS_CHILD_CARE_LEAVE_SEAT_STATUS", "hex": "0x20328e00", "src": "IVehicle"}, {"name": "SETTING_FUNC_OMS_FACE_COORDS", "hex": "0x2032de00", "src": "IVehicle"}, {"name": "SETTING_FUNC_OMS_INTELLIGENT_REAR_HVAC_SWITCH", "hex": "0x20315300", "src": "IVehicle"}, {"name": "SETTING_FUNC_ONE_KEY_CLOSE_ALL_POWER_DOOR", "hex": "0x2031ac00", "src": "IVehicle"}, {"name": "SETTING_FUNC_PARK_ASSIST_SYS_ACTIVATED", "hex": "0x200d0100", "src": "IVehicle"}, {"name": "SETTING_FUNC_PASS_AIRB_FAULT_STATUS", "hex": "0x20240700", "src": "IVehicle"}, {"name": "SETTING_FUNC_PASS_AIRB_ONOFF", "hex": "0x20240600", "src": "IVehicle"}, {"name": "SETTING_FUNC_PASS_AIR_BEXECUTE_STS", "hex": "0x20327900", "src": "IVehicle"}, {"name": "SETTING_FUNC_PAS_ALRM_DEACTVN", "hex": "0x20230b00", "src": "IVehicle"}, {"name": "SETTING_FUNC_POWERDOWN_RST_REQ", "hex": "0x2031e400", "src": "IVehicle"}, {"name": "SETTING_FUNC_POWEROFF_NOTIFY", "hex": "0x2031e300", "src": "IVehicle"}, {"name": "SETTING_FUNC_POWER_MODE_STATE", "hex": "0x2032a800", "src": "IVehicle"}, {"name": "SETTING_FUNC_POWER_OFF_REMINDER", "hex": "0x20317600", "src": "IVehicle"}, {"name": "SETTING_FUNC_POWER_REBOOT_REASON", "hex": "0x20327b00", "src": "IVehicle"}, {"name": "SETTING_FUNC_POWER_SAVING_MODE", "hex": "0x20313700", "src": "IVehicle"}, {"name": "SETTING_FUNC_POWER_WINDOW_DISABLE", "hex": "0x20314d00", "src": "IVehicle"}, {"name": "SETTING_FUNC_PWR_MOD_INACTV", "hex": "0x20310200", "src": "IVehicle"}, {"name": "SETTING_FUNC_RAIN_DETNTEMP_SWITCH", "hex": "0x2032c100", "src": "IVehicle"}, {"name": "SETTING_FUNC_RMS_ACTIVE", "hex": "0x20130100", "src": "IVehicle"}, {"name": "SETTING_FUNC_ROTATED_WHEELS_WARNING", "hex": "0x201d0200", "src": "IVehicle"}, {"name": "SETTING_FUNC_ROTATED_WHEELS_WARNING_INFO", "hex": "0x201d0300", "src": "IVehicle"}, {"name": "SETTING_FUNC_ROTATE_CSD_PLAY_PREVENTION_STS", "hex": "0x20329a00", "src": "IVehicle"}, {"name": "SETTING_FUNC_SCREEN_DIS_POWER_EVENT", "hex": "0x20316800", "src": "IVehicle"}, {"name": "SETTING_FUNC_SCREEN_HUD_POWER_EVENT", "hex": "0x20316900", "src": "IVehicle"}, {"name": "SETTING_FUNC_SCREEN_POWER_EVENT", "hex": "0x20290300", "src": "IVehicle"}, {"name": "SETTING_FUNC_SEAT_PASS_BCK_TAB_FLD_FLT_STS", "hex": "0x20324c00", "src": "IVehicle"}, {"name": "SETTING_FUNC_SEAT_PASS_BCK_TAB_FLD_STS", "hex": "0x20324d00", "src": "IVehicle"}, {"name": "SETTING_FUNC_SEAT_PASS_BCK_TAB_SWT_REQ", "hex": "0x20324e00", "src": "IVehicle"}, {"name": "SETTING_FUNC_SMOKING_VENTN", "hex": "0x20230300", "src": "IVehicle"}, {"name": "SETTING_FUNC_STEERING_ASSISTANCE_LEVEL", "hex": "0x20070800", "src": "IVehicle"}, {"name": "SETTING_FUNC_STEER_WHL_BOTTOM_KEY_EVENT", "hex": "0x20319000", "src": "IVehicle"}, {"name": "SETTING_FUNC_STEER_WHL_BTN_PSD", "hex": "0x20311000", "src": "IVehicle"}, {"name": "SETTING_FUNC_STEER_WHL_LE_KEY_EVENT", "hex": "0x20319100", "src": "IVehicle"}, {"name": "SETTING_FUNC_STEER_WHL_RI_KEY_EVENT", "hex": "0x20319200", "src": "IVehicle"}, {"name": "SETTING_FUNC_STEER_WHL_ROLL_KEY_EVENT", "hex": "0x20319300", "src": "IVehicle"}, {"name": "SETTING_FUNC_STEER_WHL_ROLL_KEY_POSN", "hex": "0x20319400", "src": "IVehicle"}, {"name": "SETTING_FUNC_STEER_WHL_TOP_KEY_EVENT", "hex": "0x20318f00", "src": "IVehicle"}, {"name": "SETTING_FUNC_STRANAGER_MOD_ACTV", "hex": "0x20281200", "src": "IVehicle"}, {"name": "SETTING_FUNC_SUNROOF_COLOR_DIF_ZONE_ADJ_REQ", "hex": "0x20315e00", "src": "IVehicle"}, {"name": "SETTING_FUNC_SUNROOF_DIFF_ZONE_AUTO_MODE_REQ", "hex": "0x20315f00", "src": "IVehicle"}, {"name": "SETTING_FUNC_SUSPENSION_DEACTIVATION_DAMPENING", "hex": "0x20190200", "src": "IVehicle"}, {"name": "SETTING_FUNC_TANK_ACT_ROT_ANG_STS", "hex": "0x20328f00", "src": "IVehicle"}, {"name": "SETTING_FUNC_TRFCLI_BRK_ACTV", "hex": "0x20230600", "src": "IVehicle"}, {"name": "SETTING_FUNC_TRLR_LAMP_ACTVT_CHECK_STATUS", "hex": "0x20320a00", "src": "IVehicle"}, {"name": "SETTING_FUNC_TV_AUT_COLOR_TEMP", "hex": "0x20319a00", "src": "IVehicle"}, {"name": "SETTING_FUNC_TV_AUT_COLOR_TEMP_SWITCH", "hex": "0x20319900", "src": "IVehicle"}, {"name": "SETTING_FUNC_TV_POWER", "hex": "0x2031ae00", "src": "IVehicle"}, {"name": "SETTING_FUNC_VISIBLE_LOCKING_FEEDBACK", "hex": "0x20100100", "src": "IVehicle"}, {"name": "SETTING_FUNC_VISIBLE_UNLOCKING_FEEDBACK", "hex": "0x20100200", "src": "IVehicle"}, {"name": "SETTING_FUNC_VOICE_PARKING_SPACE_RES", "hex": "0x20321f00", "src": "IVehicle"}, {"name": "SETTING_FUNC_VOICE_SELECT_PARKING_SPACE_REQ", "hex": "0x20322000", "src": "IVehicle"}, {"name": "SETTING_FUNC_VOICE_START_PARKING_SPACE_REQ", "hex": "0x20322100", "src": "IVehicle"}, {"name": "SETTING_FUNC_VTM_TEMP_FD_STS", "hex": "0x20327e00", "src": "IVehicle"}, {"name": "SETTING_FUNC_WINDOW_VENTILATE", "hex": "0x20080600", "src": "IVehicle"}, {"name": "SETTING_OMS_PA_LDAC_SET_RES", "hex": "0x20325a00", "src": "IVehicle"}, {"name": "SPEED_CONTROL_MODE_ACC", "hex": "0x20030602", "src": "IVehicle"}, {"name": "STEERING_ASSISTANCE_LEVEL_HIGH", "hex": "0x20070801", "src": "IVehicle"}, {"name": "STEERING_ASSISTANCE_LEVEL_LOW", "hex": "0x20070803", "src": "IVehicle"}, {"name": "STEERING_ASSISTANCE_LEVEL_MEDIUM", "hex": "0x20070802", "src": "IVehicle"}, {"name": "STEERING_ASSISTANCE_LEVEL_OFF", "hex": "0x0", "src": "IVehicle"}, {"name": "ZEEKR_FUNC_RSDACTILLU_REQ", "hex": "0x2031f400", "src": "IVehicle"}];
+  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  if (tg) {
+    tg.ready();
+    tg.expand();
+  }
+
+  const state = {
+    climate: false, tempZone: 'both', tempDriver: 22.0, tempPass: 22.0,
+    winVent: false, frontDef: false, rearDef: false, rearClimate: false,
+    wheel: 0, seatMode: 'heat',
+    seats: {
+      heat: { driver: 0, passenger: 0, rear_left: 0, rear_right: 0 },
+      vent: { driver: 0, passenger: 0, rear_left: 0, rear_right: 0 },
+      massage: { driver: 0, passenger: 0, rear_left: 0, rear_right: 0 }
+    },
+    dumpFilter: 'ALL',
+    rawZone: '0x0'
+  };
+  const pending = new Map();
+
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 1600);
+  }
+  function queueAction(key, payload, label) {
+    pending.set(key, payload);
+    if (label) toast('В очереди: ' + label);
+    updateApplyBtn();
+  }
+  function queueRaw(name, funcHex, zoneHex, val) {
+    queueAction('raw_' + name + '_' + zoneHex, { cmd: 'raw', name, func: funcHex, zone: zoneHex, value: val }, name + '=' + val);
+  }
+  function updateApplyBtn() {
+    const btn = document.getElementById('applyBtn');
+    const n = pending.size;
+    if (n === 0) { btn.className = 'apply-btn idle'; btn.textContent = 'Выберите команды и нажмите сюда'; }
+    else { btn.className = 'apply-btn'; btn.textContent = `Отправить на Zeekr 7X (${n})`; }
+  }
+  function sendNow(payload, label) {
+    if (label) toast(label);
+    const json = JSON.stringify(payload);
+    if (tg && typeof tg.sendData === 'function') {
+      try { tg.sendData(json); } catch (e) { console.log(e); }
+    } else {
+      console.log('DEMO ->', json);
+    }
+  }
+  function flushQueue() {
+    if (pending.size === 0) { toast('Сначала выберите команды'); return; }
+    const actions = Array.from(pending.values());
+    pending.clear(); updateApplyBtn();
+    sendNow({ cmd: 'batch', actions }, `Отправка ${actions.length} команд...`);
+  }
+  function drawBars(id, lvl) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = [1,2,3].map(i => `<i class="bar ${i<=lvl?'on':''}"></i>`).join('');
+  }
+  function render() {
+    document.getElementById('btnClimate').classList.toggle('on-warm', state.climate);
+    document.getElementById('subClimate').textContent = state.climate ? 'ВКЛ' : 'ВЫКЛ';
+    const shownTemp = state.tempZone === 'passenger' ? state.tempPass : state.tempDriver;
+    document.getElementById('tempVal').textContent = shownTemp.toFixed(1) + '°';
+    document.getElementById('tempCenter').textContent = shownTemp.toFixed(1) + '°';
+    document.getElementById('tzLabel').textContent = state.tempZone === 'both' ? 'Обе' : state.tempZone === 'driver' ? 'Водитель' : 'Пассажир';
+    document.getElementById('btnWin').classList.toggle('on-cool', state.winVent);
+    document.getElementById('subWin').textContent = state.winVent ? 'Щель' : 'Закрыты';
+    document.getElementById('hsFrontDef').classList.toggle('active-warm', state.frontDef);
+    document.getElementById('hsRearDef').classList.toggle('active-warm', state.rearDef);
+    document.getElementById('btnGlass').classList.toggle('on-warm', state.rearDef || state.frontDef);
+    document.getElementById('subGlass').textContent = (state.rearDef || state.frontDef) ? 'ВКЛ' : 'Выкл';
+    document.getElementById('btnRearClim').classList.toggle('on-cool', state.rearClimate);
+    document.getElementById('subRear').textContent = state.rearClimate ? 'ВКЛ' : 'Выкл';
+    document.getElementById('hsWheel').classList.toggle('active-warm', state.wheel > 0);
+    document.getElementById('btnWheel').classList.toggle('on-warm', state.wheel > 0);
+    document.getElementById('subWheel').textContent = state.wheel > 0 ? 'Ур. ' + state.wheel : 'Выкл';
+    drawBars('barsWheel', state.wheel);
+    const badge = document.getElementById('seatModeBadge');
+    const sBtn = document.getElementById('btnSeats');
+    const modeMap = {
+      heat: ['Кресла: Подогрев','Подогрев','active-warm','on-warm',''],
+      vent: ['Кресла: Вентиляция','Вентил.','active-cool','on-cool','cool'],
+      massage: ['Кресла: Массаж','Массаж','active-mass','on-mass','mass']
+    };
+    const [bTxt, sTxt, hCls, tCls, mCls] = modeMap[state.seatMode];
+    badge.textContent = bTxt; badge.className = 'mode-badge ' + mCls;
+    sBtn.className = 'tile ' + tCls; document.getElementById('subSeats').textContent = sTxt;
+    for (const [key, id, bId] of [['driver','hsFL','barsFL'],['passenger','hsFR','barsFR'],['rear_left','hsRL','barsRL'],['rear_right','hsRR','barsRR']]) {
+      const lvl = state.seats[state.seatMode][key];
+      const el = document.getElementById(id);
+      el.classList.remove('active-warm','active-cool','active-mass');
+      if (lvl > 0) el.classList.add(hCls);
+      drawBars(bId, lvl);
+    }
+  }
+  function toggleClimate() { state.climate = !state.climate; render(); queueAction('climate', { cmd: 'climate', value: state.climate ? 1 : 0 }, state.climate ? 'Климат ВКЛ' : 'Климат ВЫКЛ'); }
+  function setTempZone(z) {
+    state.tempZone = z;
+    document.getElementById('tzBoth').classList.toggle('active', z==='both');
+    document.getElementById('tzDriver').classList.toggle('active', z==='driver');
+    document.getElementById('tzPass').classList.toggle('active', z==='passenger');
+    render();
+  }
+  function changeTemp(delta) {
+    let val;
+    if (state.tempZone === 'passenger') { state.tempPass = Math.max(15, Math.min(32, +(state.tempPass + delta).toFixed(1))); val = state.tempPass; }
+    else if (state.tempZone === 'driver') { state.tempDriver = Math.max(15, Math.min(32, +(state.tempDriver + delta).toFixed(1))); val = state.tempDriver; }
+    else { state.tempDriver = Math.max(15, Math.min(32, +(state.tempDriver + delta).toFixed(1))); state.tempPass = state.tempDriver; val = state.tempDriver; }
+    render();
+    queueAction('temp_' + state.tempZone, { cmd: 'temp', target: state.tempZone, value: val }, `t = ${val.toFixed(1)}°C`);
+  }
+  function toggleWindows() { state.winVent = !state.winVent; render(); queueAction('window_vent', { cmd: 'window_vent', value: state.winVent ? 1 : 0 }, state.winVent ? 'Окна: щель' : 'Окна: закрыть'); }
+  function toggleFrontDefrost() { state.frontDef = !state.frontDef; render(); queueAction('front_defrost', { cmd: 'front_defrost', value: state.frontDef ? 1 : 0 }, state.frontDef ? 'Лобовое ВКЛ' : 'Лобовое ВЫКЛ'); }
+  function toggleRearDefrost() { state.rearDef = !state.rearDef; render(); queueAction('rear_defrost', { cmd: 'rear_defrost', value: state.rearDef ? 1 : 0 }, state.rearDef ? 'Зеркала/Зад ВКЛ' : 'Зеркала/Зад ВЫКЛ'); }
+  function toggleRearClimate() { state.rearClimate = !state.rearClimate; render(); queueAction('rear_climate', { cmd: 'rear_climate', value: state.rearClimate ? 1 : 0 }, state.rearClimate ? 'Задн. клим. ВКЛ' : 'Задн. клим. ВЫКЛ'); }
+  function cycleWheel() { state.wheel = (state.wheel + 1) % 4; render(); queueAction('wheel', { cmd: 'wheel_heat', level: state.wheel }, `Руль: ${state.wheel}`); }
+  function cycleSeatMode() { const o = ['heat','vent','massage']; state.seatMode = o[(o.indexOf(state.seatMode)+1)%o.length]; render(); }
+  function cycleSeat(k) {
+    const m = state.seatMode; const next = (state.seats[m][k] + 1) % 4;
+    state.seats[m][k] = next; render();
+    const map = { heat:'seat_heat', vent:'seat_vent', massage:'seat_massage' };
+    queueAction(`${m}_${k}`, { cmd: map[m], seat: k, level: next }, `${k} ${m} → ${next}`);
+  }
+  function applyPresetNow(name) { pending.clear(); updateApplyBtn(); sendNow({ cmd:'preset', name }, `Пресет: ${name}`); }
+
+  function setDumpFilter(f, btn) {
+    state.dumpFilter = f;
+    btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    renderDump();
+  }
+  function setRawZone(z, btn) {
+    state.rawZone = z;
+    btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  function renderDump() {
+    const q = (document.getElementById('dumpSearch').value || '').trim().toUpperCase();
+    const filtered = DUMP.filter(it => {
+      if (state.dumpFilter === 'IHvac' && it.src !== 'IHvac') return false;
+      if (state.dumpFilter === 'IVehicle' && it.src !== 'IVehicle') return false;
+      if (state.dumpFilter === 'SEAT' && !it.name.includes('SEAT')) return false;
+      if (state.dumpFilter === 'DEFROST' && !it.name.includes('DEFROST') && !it.name.includes('MIRROR')) return false;
+      if (state.dumpFilter === 'BATTERY' && !it.name.includes('BATTERY')) return false;
+      if (q && !it.name.toUpperCase().includes(q) && !it.hex.toUpperCase().includes(q)) return false;
+      return true;
+    });
+    document.getElementById('dumpCount').textContent = `Найдено: ${filtered.length} из ${DUMP.length}`;
+    document.getElementById('dumpList').innerHTML = filtered.map(it => `
+      <div class="dump-item">
+        <div class="dump-head">
+          <div class="dump-name">${it.name}</div>
+          <div class="dump-hex">${it.hex}</div>
+        </div>
+        <div class="dump-src">${it.src}</div>
+        <div class="dump-actions">
+          <button class="mini-btn on" onclick="queueRaw('${it.name}','${it.hex}',state.rawZone,1)">ВКЛ (1)</button>
+          <button class="mini-btn off" onclick="queueRaw('${it.name}','${it.hex}',state.rawZone,0)">ВЫКЛ (0)</button>
+          <button class="mini-btn" onclick="customRaw('${it.name}','${it.hex}')">Своё знач.</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  function customRaw(name, hex) {
+    const v = prompt(`Значение для ${name} (${hex})\nНапример: 1, 0, 22.0 или 0x10050202`, '1');
+    if (v === null || v.trim() === '') return;
+    const trimmed = v.trim();
+    const isFloat = trimmed.includes('.') && !trimmed.toLowerCase().startsWith('0x');
+    queueAction('raw_' + name + '_' + state.rawZone, {
+      cmd: 'raw', name, func: hex, zone: state.rawZone, value: trimmed, type: isFloat ? 'float' : 'int'
+    }, `${name}=${trimmed}`);
+  }
+  function openTab(name, btn) {
+    document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (name === 'dump') renderDump();
+  }
+
+  render();
+  renderDump();
+</script>
+</body>
+</html>
