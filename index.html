@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Zeekr 7X — Mini App</title>
+<title>Zeekr 7X — Mini App v6</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   :root {
@@ -28,13 +28,13 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
     color: var(--text);
-    padding: 10px 10px 76px;
+    padding: 10px 10px 136px;
     max-width: 480px;
     margin-inline: auto;
   }
   .topbar {
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .pill {
     display: inline-flex; align-items: center; gap: 6px;
@@ -43,7 +43,7 @@
     font-size: 12px; font-weight: 600;
   }
   .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
-  .hint { font-size: 11px; color: var(--muted); margin: 0 2px 8px; }
+  .hint { font-size: 11px; color: var(--muted); margin: 0 2px 8px; line-height: 1.35; }
 
   .card {
     background: var(--panel); border: 1px solid var(--border);
@@ -93,7 +93,7 @@
 
   .car-stage {
     position: relative; background: #07080b; border: 1px solid var(--border);
-    border-radius: 16px; padding: 10px 6px; min-height: 360px;
+    border-radius: 16px; padding: 10px 6px; min-height: 356px;
     display: flex; align-items: center; justify-content: center; overflow: hidden;
   }
   .mode-badge {
@@ -138,6 +138,21 @@
   .list-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .list-tile { min-height: 68px; align-items: flex-start; padding: 12px; text-align: left; }
 
+  .apply-bar {
+    position: fixed; bottom: 64px; left: 0; right: 0; max-width: 480px; margin: 0 auto;
+    padding: 6px 10px; z-index: 15;
+    background: linear-gradient(180deg, rgba(12,14,18,0), rgba(12,14,18,0.96) 35%);
+  }
+  .apply-btn {
+    width: 100%; padding: 13px 12px; border-radius: 14px; border: 0;
+    background: linear-gradient(90deg, #e59a54, #d97706); color: #111;
+    font-size: 14px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(229,154,84,0.28);
+  }
+  .apply-btn.idle {
+    background: var(--panel-2); color: var(--muted); border: 1px solid var(--border); box-shadow: none;
+  }
+
   .nav {
     position: fixed; bottom: 0; left: 0; right: 0; max-width: 480px; margin: 0 auto;
     background: rgba(16,19,26,0.96); border-top: 1px solid var(--border);
@@ -158,11 +173,6 @@
     opacity: 0; pointer-events: none; transition: opacity .2s;
   }
   .toast.show { opacity: 1; }
-  .send-btn {
-    width: 100%; margin-top: 10px; padding: 11px; border-radius: 12px; border: 0;
-    background: linear-gradient(90deg, #e59a54, #d97706); color: #111;
-    font-size: 13px; font-weight: 700; cursor: pointer;
-  }
   .row-inline { display: flex; gap: 6px; margin-top: 8px; align-items: center; }
   .chip {
     flex: 1; padding: 7px; border-radius: 10px; border: 1px solid var(--border);
@@ -177,16 +187,15 @@
 
 <div class="topbar">
   <div class="pill">ZEEKR 7X · OS 6.3.3</div>
-  <div class="pill"><span class="dot"></span><span id="connLabel">Telegram Ready</span></div>
+  <div class="pill"><span class="dot"></span><span id="connLabel">v6 Ready</span></div>
 </div>
 
 <!-- TAB: КЛИМАТ -->
 <div class="tab-view active" id="tab-climate">
-  <p class="hint">Нажимайте на руль, кресла, лобовое или заднее стекло. Выбрана зона температуры: <b id="tzLabel">Обе</b></p>
+  <p class="hint">Выбирайте любые кнопки сразу — окно не закроется. Потом нажмите <b>«Отправить на Zeekr 7X»</b> внизу. Зона t: <b id="tzLabel">Обе</b></p>
 
   <div class="card">
     <div class="grid-main">
-      <!-- Левая колонка -->
       <div class="col">
         <button class="tile" id="btnClimate" onclick="toggleClimate()">
           <span class="led"></span>
@@ -210,11 +219,9 @@
         </button>
       </div>
 
-      <!-- Центр: схема салона 7X -->
       <div class="car-stage">
         <div class="mode-badge" id="seatModeBadge" onclick="cycleSeatMode()">Кресла: Подогрев</div>
 
-        <!-- SVG силуэт Zeekr 7X сверху -->
         <svg viewBox="0 0 180 320" width="100%" height="100%" style="max-height:335px">
           <defs>
             <linearGradient id="bodyG" x1="0" y1="0" x2="1" y2="0">
@@ -223,37 +230,27 @@
               <stop offset="100%" stop-color="#1b2029"/>
             </linearGradient>
           </defs>
-          <!-- Зеркала -->
           <rect x="6" y="96" width="18" height="10" rx="4" fill="#2c3340" stroke="#475569" stroke-width="1"/>
           <rect x="156" y="96" width="18" height="10" rx="4" fill="#2c3340" stroke="#475569" stroke-width="1"/>
-          <!-- Кузов -->
           <rect x="22" y="14" width="136" height="292" rx="44" fill="url(#bodyG)" stroke="#475569" stroke-width="1.5"/>
-          <!-- Крыша / салон -->
           <rect x="34" y="64" width="112" height="214" rx="26" fill="#0d1016" stroke="#334155" stroke-width="1.2"/>
-          <!-- Торпедо -->
           <rect x="40" y="92" width="100" height="20" rx="8" fill="#1e2430"/>
           <rect x="74" y="98" width="32" height="7" rx="2" fill="#334155"/>
-          <!-- Консоль -->
           <rect x="81" y="120" width="18" height="66" rx="6" fill="#1e2430"/>
-          <!-- Сиденья передние -->
           <rect x="42" y="126" width="34" height="46" rx="10" fill="#1e2430" stroke="#334155"/>
           <rect x="104" y="126" width="34" height="46" rx="10" fill="#1e2430" stroke="#334155"/>
-          <!-- Задний диван -->
           <rect x="42" y="198" width="96" height="48" rx="12" fill="#1e2430" stroke="#334155"/>
         </svg>
 
-        <!-- Лобовое -->
         <button class="hotspot" id="hsFrontDef" style="top:24%;left:50%" onclick="toggleFrontDefrost()">
           <span>♨ Лобов.</span>
         </button>
 
-        <!-- Руль -->
         <button class="hotspot" id="hsWheel" style="top:36%;left:32%" onclick="cycleWheel()">
           <span>🛞</span>
           <span class="bars" id="barsWheel"></span>
         </button>
 
-        <!-- Передние кресла -->
         <button class="hotspot" id="hsFL" style="top:50%;left:32%" onclick="cycleSeat('driver')">
           <span>Вод.</span>
           <span class="bars" id="barsFL"></span>
@@ -263,12 +260,10 @@
           <span class="bars" id="barsFR"></span>
         </button>
 
-        <!-- Температура в центре -->
         <div class="hotspot" style="top:61%;left:50%;pointer-events:none;border-color:rgba(229,154,84,0.45)">
           <span id="tempCenter">22.0°</span>
         </div>
 
-        <!-- Задние кресла -->
         <button class="hotspot" id="hsRL" style="top:73%;left:32%" onclick="cycleSeat('rear_left')">
           <span>З.Л.</span>
           <span class="bars" id="barsRL"></span>
@@ -278,13 +273,11 @@
           <span class="bars" id="barsRR"></span>
         </button>
 
-        <!-- Заднее стекло + зеркала -->
         <button class="hotspot" id="hsRearDef" style="top:88%;left:50%" onclick="toggleRearDefrost()">
           <span>♨ Зерк./Зад</span>
         </button>
       </div>
 
-      <!-- Правая колонка -->
       <div class="col">
         <button class="tile" id="btnSeats" onclick="cycleSeatMode()">
           <span class="led"></span>
@@ -313,19 +306,17 @@
       </div>
     </div>
 
-    <!-- Выбор зоны температуры -->
     <div class="row-inline">
       <button class="chip active" id="tzBoth" onclick="setTempZone('both')">Обе</button>
       <button class="chip" id="tzDriver" onclick="setTempZone('driver')">Водитель</button>
       <button class="chip" id="tzPass" onclick="setTempZone('passenger')">Пассажир</button>
     </div>
 
-    <!-- Пресеты -->
     <div class="presets">
-      <button class="preset winter" onclick="applyPreset('winter')">Зима 23°<span>Руль 3 · Кресла 3</span></button>
-      <button class="preset" onclick="applyPreset('comfort')">Комфорт 21.5°<span>Руль 1 · Кресла 1</span></button>
-      <button class="preset summer" onclick="applyPreset('summer')">Лето 18°<span>Охлажд. + Вент.</span></button>
-      <button class="preset" onclick="applyPreset('off')">Выключить<span>Остановить всё</span></button>
+      <button class="preset winter" onclick="applyPresetNow('winter')">Зима 23°<span>Руль 3 · Кресла 3</span></button>
+      <button class="preset" onclick="applyPresetNow('comfort')">Комфорт 21.5°<span>Руль 1 · Кресла 1</span></button>
+      <button class="preset summer" onclick="applyPresetNow('summer')">Лето 18°<span>Охлажд. + Вент.</span></button>
+      <button class="preset" onclick="applyPresetNow('off')">Выключить<span>Остановить всё</span></button>
     </div>
   </div>
 </div>
@@ -334,22 +325,22 @@
 <div class="tab-view" id="tab-car">
   <div class="card">
     <div class="list-grid">
-      <button class="tile list-tile" onclick="send({cmd:'close_all_doors', value:1}, 'Закрытие всех дверей')">
+      <button class="tile list-tile" onclick="queueAction('close_all_doors', {cmd:'close_all_doors', value:1}, 'Закрыть все двери')">
         <span class="lbl">🚪 Все двери</span><span class="sub">0x2031ac00</span>
       </button>
-      <button class="tile list-tile" onclick="send({cmd:'window_vent', value:1}, 'Проветривание окон')">
+      <button class="tile list-tile" onclick="queueAction('window_vent', {cmd:'window_vent', value:1}, 'Проветривание окон')">
         <span class="lbl">🪟 Проветривание</span><span class="sub">0x20080600</span>
       </button>
-      <button class="tile list-tile" onclick="send({cmd:'mirror_auto_defrost', value:1}, 'Авто-обогрев зеркал ВКЛ')">
+      <button class="tile list-tile" onclick="queueAction('mirror_auto', {cmd:'mirror_auto_defrost', value:1}, 'Авто-зеркала ВКЛ')">
         <span class="lbl">🪞 Авто-зеркала ВКЛ</span><span class="sub">0x2031f600</span>
       </button>
-      <button class="tile list-tile" onclick="send({cmd:'mirror_auto_defrost', value:0}, 'Авто-обогрев зеркал ВЫКЛ')">
+      <button class="tile list-tile" onclick="queueAction('mirror_auto', {cmd:'mirror_auto_defrost', value:0}, 'Авто-зеркала ВЫКЛ')">
         <span class="lbl">🪞 Авто-зеркала ВЫКЛ</span><span class="sub">0x2031f600</span>
       </button>
-      <button class="tile list-tile" onclick="send({cmd:'rear_pwr', value:1}, 'Задний климат (POWER) ВКЛ')">
+      <button class="tile list-tile" onclick="queueAction('rear_pwr', {cmd:'rear_pwr', value:1}, 'Задн. клим. POWER ВКЛ')">
         <span class="lbl">❄ 2-й ряд POWER ВКЛ</span><span class="sub">0x10010100</span>
       </button>
-      <button class="tile list-tile" onclick="send({cmd:'rear_oms', value:1}, 'Умный задн. климат ВКЛ')">
+      <button class="tile list-tile" onclick="queueAction('rear_oms', {cmd:'rear_oms', value:1}, 'OMS задн. климат ВКЛ')">
         <span class="lbl">🤖 OMS задн. климат</span><span class="sub">0x20315300</span>
       </button>
     </div>
@@ -360,16 +351,16 @@
 <div class="tab-view" id="tab-energy">
   <div class="card">
     <div class="list-grid">
-      <button class="tile list-tile" onclick="send({cmd:'battery_preheat', value:1}, 'Прогрев батареи ВКЛ')">
+      <button class="tile list-tile" onclick="queueAction('bat_preheat', {cmd:'battery_preheat', value:1}, 'Прогрев батареи ВКЛ')">
         <span class="lbl">🔋 Прогрев батареи ВКЛ</span><span class="sub">0x20314100</span>
       </button>
-      <button class="tile list-tile" onclick="send({cmd:'battery_preheat', value:0}, 'Прогрев батареи ВЫКЛ')">
+      <button class="tile list-tile" onclick="queueAction('bat_preheat', {cmd:'battery_preheat', value:0}, 'Прогрев батареи ВЫКЛ')">
         <span class="lbl">🔋 Прогрев батареи ВЫКЛ</span><span class="sub">0x20314100</span>
       </button>
-      <button class="tile list-tile" onclick="send({cmd:'rapid_heat', value:1}, 'Быстрый прогрев салона')">
+      <button class="tile list-tile" onclick="queueAction('rapid_heat', {cmd:'rapid_heat', value:1}, 'Быстрый прогрев')">
         <span class="lbl">🔥 Быстрый прогрев</span><span class="sub">0x10150200</span>
       </button>
-      <button class="tile list-tile" onclick="send({cmd:'rapid_cool', value:1}, 'Быстрое охлаждение')">
+      <button class="tile list-tile" onclick="queueAction('rapid_cool', {cmd:'rapid_cool', value:1}, 'Быстрое охлаждение')">
         <span class="lbl">🧊 Быстрое охлажд.</span><span class="sub">0x10150300</span>
       </button>
     </div>
@@ -380,16 +371,16 @@
 <div class="tab-view" id="tab-guard">
   <div class="card">
     <div class="list-grid">
-      <button class="tile list-tile" onclick="send({cmd:'overheat_prot', value:1}, 'Защита от перегрева ВКЛ')">
+      <button class="tile list-tile" onclick="queueAction('overheat', {cmd:'overheat_prot', value:1}, 'Защита перегрева ВКЛ')">
         <span class="lbl">🌡 Перегрев салона ВКЛ</span><span class="sub">0x10080400</span>
       </button>
-      <button class="tile list-tile" onclick="send({cmd:'overheat_prot', value:0}, 'Защита от перегрева ВЫКЛ')">
+      <button class="tile list-tile" onclick="queueAction('overheat', {cmd:'overheat_prot', value:0}, 'Защита перегрева ВЫКЛ')">
         <span class="lbl">🌡 Перегрев салона ВЫКЛ</span><span class="sub">0x10080400</span>
       </button>
-      <button class="tile list-tile" onclick="send({cmd:'stranger_mode', value:1}, 'Режим охраны ВКЛ')">
+      <button class="tile list-tile" onclick="queueAction('stranger', {cmd:'stranger_mode', value:1}, 'Режим постороннего ВКЛ')">
         <span class="lbl">🛡 Режим постороннего</span><span class="sub">0x20281200</span>
       </button>
-      <button class="tile list-tile" onclick="send({cmd:'visible_lock', value:1}, 'Световой сигнал ВКЛ')">
+      <button class="tile list-tile" onclick="queueAction('visible_lock', {cmd:'visible_lock', value:1}, 'Свет при закрытии ВКЛ')">
         <span class="lbl">💡 Свет при закрытии</span><span class="sub">0x20100100</span>
       </button>
     </div>
@@ -400,30 +391,37 @@
 <div class="tab-view" id="tab-more">
   <div class="card">
     <div class="list-grid">
-      <button class="tile list-tile" onclick="send({cmd:'auto', value:1}, 'AUTO климат ВКЛ')">
+      <button class="tile list-tile" onclick="queueAction('auto', {cmd:'auto', value:1}, 'AUTO ВКЛ')">
         <span class="lbl">🅰 AUTO ВКЛ</span><span class="sub">0x10010200</span>
       </button>
-      <button class="tile list-tile" onclick="send({cmd:'ac', value:1}, 'A/C ВКЛ')">
+      <button class="tile list-tile" onclick="queueAction('ac', {cmd:'ac', value:1}, 'A/C ВКЛ')">
         <span class="lbl">❄ A/C ВКЛ</span><span class="sub">0x10010300</span>
       </button>
-      <button class="tile list-tile" onclick="send({cmd:'fragrance', value:1}, 'Ароматизатор ВКЛ')">
+      <button class="tile list-tile" onclick="queueAction('fragrance', {cmd:'fragrance', value:1}, 'Ароматизатор ВКЛ')">
         <span class="lbl">🌸 Ароматизатор ВКЛ</span><span class="sub">0x100b0100</span>
       </button>
-      <button class="tile list-tile" onclick="send({cmd:'fragrance', value:0}, 'Ароматизатор ВЫКЛ')">
+      <button class="tile list-tile" onclick="queueAction('fragrance', {cmd:'fragrance', value:0}, 'Ароматизатор ВЫКЛ')">
         <span class="lbl">🌸 Ароматизатор ВЫКЛ</span><span class="sub">0x100b0100</span>
       </button>
-      <button class="tile list-tile" onclick="send({cmd:'g_clean', value:1}, 'Очистка воздуха G-Clean')">
+      <button class="tile list-tile" onclick="queueAction('g_clean', {cmd:'g_clean', value:1}, 'G-Clean ВКЛ')">
         <span class="lbl">🍃 G-Clean ВКЛ</span><span class="sub">0x10100400</span>
       </button>
-      <button class="tile list-tile" onclick="send({cmd:'zones'}, 'Запрос зон ECARX')">
+      <button class="tile list-tile" onclick="sendNow({cmd:'zones'}, 'Запрос зон')">
         <span class="lbl">🧭 Проверить зоны</span><span class="sub">/zones</span>
       </button>
     </div>
-    <button class="send-btn" onclick="send({cmd:'ping'}, 'Проверка связи с ГУ')">Проверить связь с ГУ (Ping)</button>
+    <div class="row-inline" style="margin-top:10px">
+      <button class="chip" onclick="sendNow({cmd:'ping'}, 'Ping')">Ping ГУ</button>
+      <button class="chip" onclick="sendNow({cmd:'wake_climate'}, 'Тест HV/Sentry')">Тест пробуждения (Страж)</button>
+    </div>
   </div>
 </div>
 
-<!-- Нижняя навигация -->
+<!-- Нижняя панель отправки очереди команд -->
+<div class="apply-bar">
+  <button class="apply-btn idle" id="applyBtn" onclick="flushQueue()">Выберите команды и нажмите сюда</button>
+</div>
+
 <div class="nav">
   <button onclick="openTab('car', this)"><span>🚗</span>Авто</button>
   <button class="active" onclick="openTab('climate', this)"><span>🌡</span>Климат</button>
@@ -437,7 +435,7 @@
   if (tg) {
     tg.ready();
     tg.expand();
-    document.getElementById('connLabel').textContent = 'Telegram';
+    document.getElementById('connLabel').textContent = 'Telegram v6';
   }
 
   const state = {
@@ -450,7 +448,7 @@
     rearDef: false,
     rearClimate: false,
     wheel: 0,
-    seatMode: 'heat', // heat | vent | massage
+    seatMode: 'heat',
     seats: {
       heat: { driver: 0, passenger: 0, rear_left: 0, rear_right: 0 },
       vent: { driver: 0, passenger: 0, rear_left: 0, rear_right: 0 },
@@ -458,26 +456,54 @@
     }
   };
 
+  // Очередь последних изменений по ключу (чтобы Telegram не закрывал Mini App после каждого тапа!)
+  const pending = new Map();
+
   function toast(msg) {
     const el = document.getElementById('toast');
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(el._t);
-    el._t = setTimeout(() => el.classList.remove('show'), 1800);
+    el._t = setTimeout(() => el.classList.remove('show'), 1600);
   }
 
-  function send(payload, label) {
+  function queueAction(key, payload, label) {
+    pending.set(key, payload);
+    if (label) toast('В очереди: ' + label);
+    updateApplyBtn();
+  }
+
+  function updateApplyBtn() {
+    const btn = document.getElementById('applyBtn');
+    const n = pending.size;
+    if (n === 0) {
+      btn.className = 'apply-btn idle';
+      btn.textContent = 'Выберите команды и нажмите сюда';
+    } else {
+      btn.className = 'apply-btn';
+      btn.textContent = `Отправить на Zeekr 7X (${n})`;
+    }
+  }
+
+  function sendNow(payload, label) {
     if (label) toast(label);
     const json = JSON.stringify(payload);
     if (tg && typeof tg.sendData === 'function') {
-      try {
-        tg.sendData(json);
-      } catch (e) {
-        console.log('sendData error', e);
-      }
+      try { tg.sendData(json); } catch (e) { console.log(e); }
     } else {
       console.log('DEMO ->', json);
     }
+  }
+
+  function flushQueue() {
+    if (pending.size === 0) {
+      toast('Сначала нажмите на нужные функции');
+      return;
+    }
+    const actions = Array.from(pending.values());
+    pending.clear();
+    updateApplyBtn();
+    sendNow({ cmd: 'batch', actions }, `Отправка ${actions.length} команд...`);
   }
 
   function drawBars(id, lvl) {
@@ -487,8 +513,7 @@
   }
 
   function render() {
-    const btnC = document.getElementById('btnClimate');
-    btnC.classList.toggle('on-warm', state.climate);
+    document.getElementById('btnClimate').classList.toggle('on-warm', state.climate);
     document.getElementById('subClimate').textContent = state.climate ? 'ВКЛ' : 'ВЫКЛ';
 
     const shownTemp = state.tempZone === 'passenger' ? state.tempPass : state.tempDriver;
@@ -508,8 +533,7 @@
     document.getElementById('btnRearClim').classList.toggle('on-cool', state.rearClimate);
     document.getElementById('subRear').textContent = state.rearClimate ? 'ВКЛ' : 'Выкл';
 
-    const wEl = document.getElementById('hsWheel');
-    wEl.classList.toggle('active-warm', state.wheel > 0);
+    document.getElementById('hsWheel').classList.toggle('active-warm', state.wheel > 0);
     document.getElementById('btnWheel').classList.toggle('on-warm', state.wheel > 0);
     document.getElementById('subWheel').textContent = state.wheel > 0 ? 'Ур. ' + state.wheel : 'Выкл';
     drawBars('barsWheel', state.wheel);
@@ -527,16 +551,10 @@
     sBtn.className = 'tile ' + tCls;
     document.getElementById('subSeats').textContent = sTxt;
 
-    const mapSeats = [
-      ['driver', 'hsFL', 'barsFL'],
-      ['passenger', 'hsFR', 'barsFR'],
-      ['rear_left', 'hsRL', 'barsRL'],
-      ['rear_right', 'hsRR', 'barsRR']
-    ];
-    for (const [key, id, bId] of mapSeats) {
+    for (const [key, id, bId] of [['driver','hsFL','barsFL'],['passenger','hsFR','barsFR'],['rear_left','hsRL','barsRL'],['rear_right','hsRR','barsRR']]) {
       const lvl = state.seats[state.seatMode][key];
       const el = document.getElementById(id);
-      el.classList.remove('active-warm', 'active-cool', 'active-mass');
+      el.classList.remove('active-warm','active-cool','active-mass');
       if (lvl > 0) el.classList.add(hCls);
       drawBars(bId, lvl);
     }
@@ -545,7 +563,7 @@
   function toggleClimate() {
     state.climate = !state.climate;
     render();
-    send({ cmd: 'climate', value: state.climate ? 1 : 0 }, state.climate ? 'Климат ВКЛ' : 'Климат ВЫКЛ');
+    queueAction('climate', { cmd: 'climate', value: state.climate ? 1 : 0 }, state.climate ? 'Климат ВКЛ' : 'Климат ВЫКЛ');
   }
   function setTempZone(z) {
     state.tempZone = z;
@@ -568,32 +586,32 @@
       val = state.tempDriver;
     }
     render();
-    send({ cmd: 'temp', target: state.tempZone, value: val }, `Температура ${val.toFixed(1)}°C`);
+    queueAction('temp_' + state.tempZone, { cmd: 'temp', target: state.tempZone, value: val }, `t = ${val.toFixed(1)}°C`);
   }
   function toggleWindows() {
     state.winVent = !state.winVent;
     render();
-    send({ cmd: 'window_vent', value: state.winVent ? 1 : 0 }, state.winVent ? 'Окна: проветривание' : 'Окна: закрыть');
+    queueAction('window_vent', { cmd: 'window_vent', value: state.winVent ? 1 : 0 }, state.winVent ? 'Окна: щель' : 'Окна: закрыть');
   }
   function toggleFrontDefrost() {
     state.frontDef = !state.frontDef;
     render();
-    send({ cmd: 'front_defrost', value: state.frontDef ? 1 : 0 }, state.frontDef ? 'Лобовое ВКЛ' : 'Лобовое ВЫКЛ');
+    queueAction('front_defrost', { cmd: 'front_defrost', value: state.frontDef ? 1 : 0 }, state.frontDef ? 'Лобовое ВКЛ' : 'Лобовое ВЫКЛ');
   }
   function toggleRearDefrost() {
     state.rearDef = !state.rearDef;
     render();
-    send({ cmd: 'rear_defrost', value: state.rearDef ? 1 : 0 }, state.rearDef ? 'Зеркала и зад. стекло ВКЛ' : 'Зеркала и зад. стекло ВЫКЛ');
+    queueAction('rear_defrost', { cmd: 'rear_defrost', value: state.rearDef ? 1 : 0 }, state.rearDef ? 'Зеркала/Зад ВКЛ' : 'Зеркала/Зад ВЫКЛ');
   }
   function toggleRearClimate() {
     state.rearClimate = !state.rearClimate;
     render();
-    send({ cmd: 'rear_climate', value: state.rearClimate ? 1 : 0 }, state.rearClimate ? 'Задний климат ВКЛ' : 'Задний климат ВЫКЛ');
+    queueAction('rear_climate', { cmd: 'rear_climate', value: state.rearClimate ? 1 : 0 }, state.rearClimate ? 'Задн. клим. ВКЛ' : 'Задн. клим. ВЫКЛ');
   }
   function cycleWheel() {
     state.wheel = (state.wheel + 1) % 4;
     render();
-    send({ cmd: 'wheel_heat', level: state.wheel }, `Руль: ${state.wheel === 0 ? 'ВЫКЛ' : 'ур. ' + state.wheel}`);
+    queueAction('wheel', { cmd: 'wheel_heat', level: state.wheel }, `Руль: ${state.wheel}`);
   }
   function cycleSeatMode() {
     const order = ['heat', 'vent', 'massage'];
@@ -606,28 +624,12 @@
     state.seats[m][seatKey] = next;
     render();
     const cmdMap = { heat: 'seat_heat', vent: 'seat_vent', massage: 'seat_massage' };
-    send({ cmd: cmdMap[m], seat: seatKey, level: next }, `${seatKey}: ${m} → ${next}`);
+    queueAction(`${m}_${seatKey}`, { cmd: cmdMap[m], seat: seatKey, level: next }, `${seatKey} ${m} → ${next}`);
   }
-  function applyPreset(name) {
-    if (name === 'winter') {
-      state.climate = true; state.tempDriver = 23; state.tempPass = 23; state.wheel = 3; state.rearDef = true;
-      state.seatMode = 'heat'; state.seats.heat.driver = 3; state.seats.heat.passenger = 3;
-      toast('Пресет: Зима 23°');
-    } else if (name === 'comfort') {
-      state.climate = true; state.tempDriver = 21.5; state.tempPass = 21.5; state.wheel = 1;
-      state.seatMode = 'heat'; state.seats.heat.driver = 1; state.seats.heat.passenger = 1;
-      toast('Пресет: Комфорт 21.5°');
-    } else if (name === 'summer') {
-      state.climate = true; state.tempDriver = 18; state.tempPass = 18; state.wheel = 0; state.rearDef = false;
-      state.seatMode = 'vent'; state.seats.vent.driver = 3; state.seats.vent.passenger = 3;
-      toast('Пресет: Лето 18°');
-    } else {
-      state.climate = false; state.wheel = 0; state.frontDef = false; state.rearDef = false; state.rearClimate = false;
-      ['heat','vent','massage'].forEach(m => ['driver','passenger','rear_left','rear_right'].forEach(k => state.seats[m][k] = 0));
-      toast('Всё выключено');
-    }
-    render();
-    send({ cmd: 'preset', name });
+  function applyPresetNow(name) {
+    pending.clear();
+    updateApplyBtn();
+    sendNow({ cmd: 'preset', name }, `Пресет: ${name}`);
   }
   function openTab(name, btn) {
     document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
