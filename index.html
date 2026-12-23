@@ -19,11 +19,18 @@
     --red: #ef4444;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 12px 12px 24px; }
-  .header { display: flex; justify-content: space-between; align-items: center; padding: 4px 2px 12px; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 12px 12px 34px; }
+  .header { display: flex; justify-content: space-between; align-items: center; padding: 4px 2px 12px; gap: 8px; }
   .brand { font-size: 17px; font-weight: 800; letter-spacing: .06em; }
   .sub { font-size: 11px; color: var(--muted); }
-  .pill { font-size: 11px; font-weight: 700; color: var(--accent); background: #0a2438; border: 1px solid #164b6c; padding: 5px 10px; border-radius: 999px; }
+  .hdr-right { display: flex; align-items: center; gap: 6px; }
+  .pill { font-size: 11px; font-weight: 700; color: var(--accent); background: #0a2438; border: 1px solid #164b6c; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+  .pill.direct { color: #a7f3d0; background: #082b20; border-color: var(--green); }
+  .gear-btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    border-radius: 10px; padding: 6px 9px; font-size: 15px; cursor: pointer; line-height: 1;
+  }
+  .gear-btn:active { border-color: var(--accent); }
   .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; }
   .tab { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--muted); background: var(--card); border: 1px solid var(--border); padding: 8px 12px; border-radius: 12px; cursor: pointer; }
   .tab.active { color: #e0f2fe; background: #0c2b44; border-color: var(--accent); }
@@ -45,13 +52,32 @@
   button.btn.red { background: #2c0f14; border-color: var(--red); color: #fecaca; }
   .temp-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .temp-val { font-size: 32px; font-weight: 800; color: var(--accent); min-width: 92px; text-align: center; }
-  .queue-bar {
-    position: fixed; left: 0; right: 0; bottom: 0; background: rgba(7,11,18,.96);
-    border-top: 1px solid var(--border); padding: 10px 12px 14px; display: flex; gap: 8px; align-items: center;
+  input.inp {
+    width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card2); color: #fff; font-size: 13px; margin-bottom: 8px;
   }
-  .q-info { flex: 1; font-size: 12px; color: var(--muted); }
-  .q-send { background: var(--accent); color: #05111c; border: none; border-radius: 12px; padding: 12px 16px; font-weight: 800; font-size: 13px; cursor: pointer; }
-  .q-clr { background: var(--card2); color: var(--muted); border: 1px solid var(--border); border-radius: 12px; padding: 12px 10px; font-weight: 700; font-size: 12px; cursor: pointer; }
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,.72); display: none;
+    align-items: center; justify-content: center; padding: 16px; z-index: 50;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 16px;
+  }
+  .modal h3 { margin: 0 0 6px; font-size: 16px; }
+  .modal p { margin: 0 0 12px; font-size: 12px; color: var(--muted); line-height: 1.4; }
+  /* Toast */
+  .toast {
+    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+    background: #0b261d; color: #a7f3d0; border: 1px solid var(--green);
+    padding: 10px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    opacity: 0; pointer-events: none; transition: opacity .2s ease; z-index: 80;
+    max-width: 92vw; text-align: center;
+  }
+  .toast.err { background: #2c0f14; color: #fecaca; border-color: var(--red); }
+  .toast.show { opacity: 1; }
 </style>
 </head>
 <body>
@@ -60,7 +86,10 @@
       <div class="brand">ZEEKR 7X • v10</div>
       <div class="sub">SA8295 • OS 6.3.3 • AdaptAPI Verified</div>
     </div>
-    <div class="pill" id="modePill">Мгновенно</div>
+    <div class="hdr-right">
+      <div class="pill" id="modePill">Мгновенно</div>
+      <button class="gear-btn" onclick="openSettings()" title="Настройки Bot API">⚙</button>
+    </div>
   </div>
 
   <div class="tabs">
@@ -76,12 +105,12 @@
     <div class="card">
       <div class="card-title">Быстрые пресеты</div>
       <div class="grid2">
-        <button class="btn amber" onclick="q({cmd:'preset',name:'winter'})">❄️ Зима 23°</button>
-        <button class="btn green" onclick="q({cmd:'preset',name:'comfort'})">🌿 Комфорт 21.5°</button>
-        <button class="btn accent" onclick="q({cmd:'preset',name:'cool'})">🧊 Охлаждение 19°</button>
-        <button class="btn" onclick="q({cmd:'preset',name:'defrost'})">💨 Оттайка стёкол</button>
-        <button class="btn amber" onclick="q({cmd:'preset',name:'turbo_heat'})">🔥 Быстрый прогрев</button>
-        <button class="btn accent" onclick="q({cmd:'preset',name:'turbo_cool'})">⚡ Быстрый холод</button>
+        <button class="btn amber" onclick="q({cmd:'preset',name:'winter'},'Зима 23°')">❄️ Зима 23°</button>
+        <button class="btn green" onclick="q({cmd:'preset',name:'comfort'},'Комфорт 21.5°')">🌿 Комфорт 21.5°</button>
+        <button class="btn accent" onclick="q({cmd:'preset',name:'cool'},'Охлаждение 19°')">🧊 Охлаждение 19°</button>
+        <button class="btn" onclick="q({cmd:'preset',name:'defrost'},'Оттайка стёкол')">💨 Оттайка стёкол</button>
+        <button class="btn amber" onclick="q({cmd:'preset',name:'turbo_heat'},'Быстрый прогрев')">🔥 Быстрый прогрев</button>
+        <button class="btn accent" onclick="q({cmd:'preset',name:'turbo_cool'},'Быстрый холод')">⚡ Быстрый холод</button>
       </div>
     </div>
 
@@ -92,26 +121,26 @@
         <div class="temp-val" id="tempVal">22.0°</div>
         <button class="btn" style="width:60px" onclick="stepTemp(0.5)">+</button>
       </div>
-      <button class="btn accent" style="width:100%" onclick="sendNow({cmd:'temp',value:curTemp,target:'both'})">Установить температуру</button>
+      <button class="btn accent" style="width:100%" onclick="sendNow({cmd:'temp',value:curTemp,target:'both'}, curTemp.toFixed(1)+'°')">Установить температуру</button>
     </div>
 
     <div class="card">
       <div class="card-title">Питание и воздух</div>
       <div class="grid2" style="margin-bottom:8px">
-        <button class="btn green" onclick="q({cmd:'wake'})">▶ Включить климат</button>
-        <button class="btn red" onclick="q({cmd:'off'})">■ Выключить всё</button>
+        <button class="btn green" onclick="q({cmd:'wake'},'Климат ВКЛ')">▶ Включить климат</button>
+        <button class="btn red" onclick="q({cmd:'off'},'Выключить всё')">■ Выключить всё</button>
       </div>
       <div class="grid4">
-        <button class="btn" onclick="q({cmd:'fan',level:1})">V1</button>
-        <button class="btn" onclick="q({cmd:'fan',level:3})">V3</button>
-        <button class="btn" onclick="q({cmd:'fan',level:5})">V5</button>
-        <button class="btn" onclick="q({cmd:'fan',level:7})">V7</button>
+        <button class="btn" onclick="q({cmd:'fan',level:1},'Вент. 1')">V1</button>
+        <button class="btn" onclick="q({cmd:'fan',level:3},'Вент. 3')">V3</button>
+        <button class="btn" onclick="q({cmd:'fan',level:5},'Вент. 5')">V5</button>
+        <button class="btn" onclick="q({cmd:'fan',level:7},'Вент. 7')">V7</button>
       </div>
       <div class="grid2" style="margin-top:8px">
-        <button class="btn" onclick="q({cmd:'fragrance',level:1})">Аромат ВКЛ</button>
-        <button class="btn" onclick="q({cmd:'g_clean',level:1})">G-Clean ВКЛ</button>
-        <button class="btn" onclick="q({cmd:'ions',level:1})">Ионы ВКЛ</button>
-        <button class="btn" onclick="q({cmd:'overheat',level:1})">Защита от перегрева</button>
+        <button class="btn" onclick="q({cmd:'fragrance',level:1},'Аромат ВКЛ')">Аромат ВКЛ</button>
+        <button class="btn" onclick="q({cmd:'g_clean',level:1},'G-Clean ВКЛ')">G-Clean ВКЛ</button>
+        <button class="btn" onclick="q({cmd:'ions',level:1},'Ионы ВКЛ')">Ионы ВКЛ</button>
+        <button class="btn" onclick="q({cmd:'overheat',level:1},'Защита от перегрева')">Защита от перегрева</button>
       </div>
     </div>
   </div>
@@ -121,53 +150,53 @@
     <div class="card">
       <div class="card-title">Подогрев руля (0x10090100)</div>
       <div class="grid4">
-        <button class="btn" onclick="q({cmd:'wheel_heat',level:0})">ВЫКЛ</button>
-        <button class="btn amber" onclick="q({cmd:'wheel_heat',level:1})">1</button>
-        <button class="btn amber" onclick="q({cmd:'wheel_heat',level:2})">2</button>
-        <button class="btn amber" onclick="q({cmd:'wheel_heat',level:3})">3</button>
+        <button class="btn" onclick="q({cmd:'wheel_heat',level:0},'Руль ВЫКЛ')">ВЫКЛ</button>
+        <button class="btn amber" onclick="q({cmd:'wheel_heat',level:1},'Руль 1')">1</button>
+        <button class="btn amber" onclick="q({cmd:'wheel_heat',level:2},'Руль 2')">2</button>
+        <button class="btn amber" onclick="q({cmd:'wheel_heat',level:3},'Руль 3')">3</button>
       </div>
     </div>
     <div class="card">
       <div class="card-title">Водитель — подогрев / вентиляция / массаж</div>
       <div class="grid4" style="margin-bottom:6px">
-        <button class="btn" onclick="q({cmd:'seat_heat',seat:'driver',level:0})">🔥0</button>
-        <button class="btn amber" onclick="q({cmd:'seat_heat',seat:'driver',level:1})">🔥1</button>
-        <button class="btn amber" onclick="q({cmd:'seat_heat',seat:'driver',level:2})">🔥2</button>
-        <button class="btn amber" onclick="q({cmd:'seat_heat',seat:'driver',level:3})">🔥3</button>
+        <button class="btn" onclick="q({cmd:'seat_heat',seat:'driver',level:0},'Вод. подогрев 0')">🔥0</button>
+        <button class="btn amber" onclick="q({cmd:'seat_heat',seat:'driver',level:1},'Вод. подогрев 1')">🔥1</button>
+        <button class="btn amber" onclick="q({cmd:'seat_heat',seat:'driver',level:2},'Вод. подогрев 2')">🔥2</button>
+        <button class="btn amber" onclick="q({cmd:'seat_heat',seat:'driver',level:3},'Вод. подогрев 3')">🔥3</button>
       </div>
       <div class="grid4" style="margin-bottom:6px">
-        <button class="btn" onclick="q({cmd:'seat_vent',seat:'driver',level:0})">❄0</button>
-        <button class="btn accent" onclick="q({cmd:'seat_vent',seat:'driver',level:1})">❄1</button>
-        <button class="btn accent" onclick="q({cmd:'seat_vent',seat:'driver',level:2})">❄2</button>
-        <button class="btn accent" onclick="q({cmd:'seat_vent',seat:'driver',level:3})">❄3</button>
+        <button class="btn" onclick="q({cmd:'seat_vent',seat:'driver',level:0},'Вод. вент. 0')">❄0</button>
+        <button class="btn accent" onclick="q({cmd:'seat_vent',seat:'driver',level:1},'Вод. вент. 1')">❄1</button>
+        <button class="btn accent" onclick="q({cmd:'seat_vent',seat:'driver',level:2},'Вод. вент. 2')">❄2</button>
+        <button class="btn accent" onclick="q({cmd:'seat_vent',seat:'driver',level:3},'Вод. вент. 3')">❄3</button>
       </div>
       <div class="grid4">
-        <button class="btn" onclick="q({cmd:'seat_massage',seat:'driver',level:0})">💆0</button>
-        <button class="btn" onclick="q({cmd:'seat_massage',seat:'driver',level:1})">💆1</button>
-        <button class="btn" onclick="q({cmd:'seat_massage',seat:'driver',level:2})">💆2</button>
-        <button class="btn" onclick="q({cmd:'seat_massage',seat:'driver',level:3})">💆3</button>
+        <button class="btn" onclick="q({cmd:'seat_massage',seat:'driver',level:0},'Массаж 0')">💆0</button>
+        <button class="btn" onclick="q({cmd:'seat_massage',seat:'driver',level:1},'Массаж 1')">💆1</button>
+        <button class="btn" onclick="q({cmd:'seat_massage',seat:'driver',level:2},'Массаж 2')">💆2</button>
+        <button class="btn" onclick="q({cmd:'seat_massage',seat:'driver',level:3},'Массаж 3')">💆3</button>
       </div>
     </div>
     <div class="card">
       <div class="card-title">Пассажир — подогрев / вентиляция</div>
       <div class="grid4" style="margin-bottom:6px">
-        <button class="btn" onclick="q({cmd:'seat_heat',seat:'passenger',level:0})">🔥0</button>
-        <button class="btn amber" onclick="q({cmd:'seat_heat',seat:'passenger',level:1})">🔥1</button>
-        <button class="btn amber" onclick="q({cmd:'seat_heat',seat:'passenger',level:2})">🔥2</button>
-        <button class="btn amber" onclick="q({cmd:'seat_heat',seat:'passenger',level:3})">🔥3</button>
+        <button class="btn" onclick="q({cmd:'seat_heat',seat:'passenger',level:0},'Пасс. подогрев 0')">🔥0</button>
+        <button class="btn amber" onclick="q({cmd:'seat_heat',seat:'passenger',level:1},'Пасс. подогрев 1')">🔥1</button>
+        <button class="btn amber" onclick="q({cmd:'seat_heat',seat:'passenger',level:2},'Пасс. подогрев 2')">🔥2</button>
+        <button class="btn amber" onclick="q({cmd:'seat_heat',seat:'passenger',level:3},'Пасс. подогрев 3')">🔥3</button>
       </div>
       <div class="grid4">
-        <button class="btn" onclick="q({cmd:'seat_vent',seat:'passenger',level:0})">❄0</button>
-        <button class="btn accent" onclick="q({cmd:'seat_vent',seat:'passenger',level:1})">❄1</button>
-        <button class="btn accent" onclick="q({cmd:'seat_vent',seat:'passenger',level:2})">❄2</button>
-        <button class="btn accent" onclick="q({cmd:'seat_vent',seat:'passenger',level:3})">❄3</button>
+        <button class="btn" onclick="q({cmd:'seat_vent',seat:'passenger',level:0},'Пасс. вент. 0')">❄0</button>
+        <button class="btn accent" onclick="q({cmd:'seat_vent',seat:'passenger',level:1},'Пасс. вент. 1')">❄1</button>
+        <button class="btn accent" onclick="q({cmd:'seat_vent',seat:'passenger',level:2},'Пасс. вент. 2')">❄2</button>
+        <button class="btn accent" onclick="q({cmd:'seat_vent',seat:'passenger',level:3},'Пасс. вент. 3')">❄3</button>
       </div>
     </div>
     <div class="card">
       <div class="card-title">Положения кресел</div>
       <div class="grid2">
-        <button class="btn" onclick="q({cmd:'zero_grav',level:1})">Zero Gravity ВКЛ</button>
-        <button class="btn" onclick="q({cmd:'one_key_bed',level:1})">One-Key Bed ВКЛ</button>
+        <button class="btn" onclick="q({cmd:'zero_grav',level:1},'Zero Gravity')">Zero Gravity ВКЛ</button>
+        <button class="btn" onclick="q({cmd:'one_key_bed',level:1},'One-Key Bed')">One-Key Bed ВКЛ</button>
       </div>
     </div>
   </div>
@@ -177,33 +206,33 @@
     <div class="card">
       <div class="card-title">Замки и поиск авто</div>
       <div class="grid2">
-        <button class="btn red" onclick="q({cmd:'lock',level:1})">🔒 Закрыть ЦЗ</button>
-        <button class="btn green" onclick="q({cmd:'lock',level:0})">🔓 Открыть ЦЗ</button>
-        <button class="btn accent" onclick="q({cmd:'locator'})">📍 Найти авто</button>
-        <button class="btn amber" onclick="q({cmd:'hazard',level:1})">⚠ Аварийка ВКЛ</button>
+        <button class="btn red" onclick="q({cmd:'lock',level:1},'Закрыть ЦЗ')">🔒 Закрыть ЦЗ</button>
+        <button class="btn green" onclick="q({cmd:'lock',level:0},'Открыть ЦЗ')">🔓 Открыть ЦЗ</button>
+        <button class="btn accent" onclick="q({cmd:'locator'},'Найти авто')">📍 Найти авто</button>
+        <button class="btn amber" onclick="q({cmd:'hazard',level:1},'Аварийка ВКЛ')">⚠ Аварийка ВКЛ</button>
       </div>
     </div>
     <div class="card">
       <div class="card-title">Багажник, лючок, окна</div>
       <div class="grid2">
-        <button class="btn" onclick="q({cmd:'tailgate',level:1})">Багажник открыть</button>
-        <button class="btn" onclick="q({cmd:'tailgate',level:0})">Багажник закрыть</button>
-        <button class="btn" onclick="q({cmd:'charge_lid',level:1})">Лючок зарядки</button>
-        <button class="btn" onclick="q({cmd:'window_vent',level:1})">Проветривание окон</button>
+        <button class="btn" onclick="q({cmd:'tailgate',level:1},'Багажник откр.')">Багажник открыть</button>
+        <button class="btn" onclick="q({cmd:'tailgate',level:0},'Багажник закр.')">Багажник закрыть</button>
+        <button class="btn" onclick="q({cmd:'charge_lid',level:1},'Лючок зарядки')">Лючок зарядки</button>
+        <button class="btn" onclick="q({cmd:'window_vent',level:1},'Проветривание')">Проветривание окон</button>
       </div>
     </div>
     <div class="card">
       <div class="card-title">Шторка крыши / зеркала / свет</div>
       <div class="grid3" style="margin-bottom:8px">
-        <button class="btn" onclick="q({cmd:'sunshade_open'})">Открыть</button>
-        <button class="btn" onclick="q({cmd:'sunshade_pause'})">Пауза</button>
-        <button class="btn" onclick="q({cmd:'sunshade_close'})">Закрыть</button>
+        <button class="btn" onclick="q({cmd:'sunshade_open'},'Шторка откр.')">Открыть</button>
+        <button class="btn" onclick="q({cmd:'sunshade_pause'},'Шторка пауза')">Пауза</button>
+        <button class="btn" onclick="q({cmd:'sunshade_close'},'Шторка закр.')">Закрыть</button>
       </div>
       <div class="grid2">
-        <button class="btn" onclick="q({cmd:'mirror_fold',level:1})">Зеркала сложить</button>
-        <button class="btn" onclick="q({cmd:'mirror_fold',level:0})">Зеркала разложить</button>
-        <button class="btn" onclick="q({cmd:'reading_all',level:1})">Свет в салоне ВКЛ</button>
-        <button class="btn" onclick="q({cmd:'reading_all',level:0})">Свет в салоне ВЫКЛ</button>
+        <button class="btn" onclick="q({cmd:'mirror_fold',level:1},'Зеркала сложить')">Зеркала сложить</button>
+        <button class="btn" onclick="q({cmd:'mirror_fold',level:0},'Зеркала разложить')">Зеркала разложить</button>
+        <button class="btn" onclick="q({cmd:'reading_all',level:1},'Свет ВКЛ')">Свет в салоне ВКЛ</button>
+        <button class="btn" onclick="q({cmd:'reading_all',level:0},'Свет ВЫКЛ')">Свет в салоне ВЫКЛ</button>
       </div>
     </div>
   </div>
@@ -213,23 +242,23 @@
     <div class="card">
       <div class="card-title">Охрана и режимы стоянки</div>
       <div class="grid2">
-        <button class="btn accent" onclick="q({cmd:'sentry',level:1})">🛡 Sentry ВКЛ</button>
-        <button class="btn" onclick="q({cmd:'sentry',level:0})">Sentry ВЫКЛ</button>
-        <button class="btn green" onclick="q({cmd:'camping',level:1})">🏕 Camping ВКЛ</button>
-        <button class="btn" onclick="q({cmd:'camping',level:0})">Camping ВЫКЛ</button>
-        <button class="btn amber" onclick="q({cmd:'pet',level:1})">🐾 Pet Mode ВКЛ</button>
-        <button class="btn" onclick="q({cmd:'pet',level:0})">Pet Mode ВЫКЛ</button>
-        <button class="btn" onclick="q({cmd:'wash',level:1})">🚿 Мойка ВКЛ</button>
-        <button class="btn" onclick="q({cmd:'wash',level:0})">Мойка ВЫКЛ</button>
+        <button class="btn accent" onclick="q({cmd:'sentry',level:1},'Sentry ВКЛ')">🛡 Sentry ВКЛ</button>
+        <button class="btn" onclick="q({cmd:'sentry',level:0},'Sentry ВЫКЛ')">Sentry ВЫКЛ</button>
+        <button class="btn green" onclick="q({cmd:'camping',level:1},'Camping ВКЛ')">🏕 Camping ВКЛ</button>
+        <button class="btn" onclick="q({cmd:'camping',level:0},'Camping ВЫКЛ')">Camping ВЫКЛ</button>
+        <button class="btn amber" onclick="q({cmd:'pet',level:1},'Pet ВКЛ')">🐾 Pet Mode ВКЛ</button>
+        <button class="btn" onclick="q({cmd:'pet',level:0},'Pet ВЫКЛ')">Pet Mode ВЫКЛ</button>
+        <button class="btn" onclick="q({cmd:'wash',level:1},'Мойка ВКЛ')">🚿 Мойка ВКЛ</button>
+        <button class="btn" onclick="q({cmd:'wash',level:0},'Мойка ВЫКЛ')">Мойка ВЫКЛ</button>
       </div>
     </div>
     <div class="card">
       <div class="card-title">Батарея и подвеска</div>
       <div class="grid2">
-        <button class="btn amber" onclick="q({cmd:'bat_preheat',level:1})">⚡ Предпрогрев АКБ</button>
-        <button class="btn" onclick="q({cmd:'bat_preheat',level:0})">Предпрогрев ВЫКЛ</button>
-        <button class="btn" onclick="q({cmd:'susp_height',level:1})">Подвеска выше</button>
-        <button class="btn" onclick="q({cmd:'susp_height',level:0})">Подвеска ниже</button>
+        <button class="btn amber" onclick="q({cmd:'bat_preheat',level:1},'Предпрогрев АКБ')">⚡ Предпрогрев АКБ</button>
+        <button class="btn" onclick="q({cmd:'bat_preheat',level:0},'Предпрогрев ВЫКЛ')">Предпрогрев ВЫКЛ</button>
+        <button class="btn" onclick="q({cmd:'susp_height',level:1},'Подвеска выше')">Подвеска выше</button>
+        <button class="btn" onclick="q({cmd:'susp_height',level:0},'Подвеска ниже')">Подвеска ниже</button>
       </div>
     </div>
   </div>
@@ -239,28 +268,109 @@
     <div class="card">
       <div class="card-title">Телеметрия и координаты</div>
       <div class="grid2">
-        <button class="btn accent" onclick="sendNow({cmd:'status'})">📊 Запросить /status</button>
-        <button class="btn green" onclick="sendNow({cmd:'location'})">📍 Запросить GPS</button>
+        <button class="btn accent" onclick="sendNow({cmd:'status'},'Запрос /status')">📊 Запросить /status</button>
+        <button class="btn green" onclick="sendNow({cmd:'location'},'Запрос GPS')">📍 Запросить GPS</button>
       </div>
     </div>
     <div class="card">
       <div class="card-title">Прямой вызов (Active ID из дампа)</div>
-      <input id="rawId" placeholder="ID, напр. 0x20100900" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:#fff;margin-bottom:6px" />
-      <div class="grid2" style="margin-bottom:6px">
-        <input id="rawZone" placeholder="zone (0x0)" value="0x0" style="padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:#fff" />
-        <input id="rawVal" placeholder="value (1)" value="1" style="padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:#fff" />
+      <input id="rawId" class="inp" placeholder="ID, напр. 0x20100900" />
+      <div class="grid2" style="margin-bottom:8px">
+        <input id="rawZone" class="inp" style="margin:0" placeholder="zone (0x0)" value="0x0" />
+        <input id="rawVal" class="inp" style="margin:0" placeholder="value (1)" value="1" />
       </div>
       <button class="btn accent" style="width:100%" onclick="sendRaw()">Отправить команду</button>
     </div>
   </div>
 
+  <!-- SETTINGS MODAL (localStorage only, never uploaded to GitHub) -->
+  <div class="modal-bg" id="settingsModal" onclick="if(event.target===this) closeSettings()">
+    <div class="modal">
+      <h3>⚙ Прямой режим (для иконки iPhone)</h3>
+      <p>Токен и User ID сохраняются <b>только в памяти этого телефона</b> (<code>localStorage</code>) — в GitHub ничего не попадает. Тогда кнопки работают мгновенно и с иконки на экране, и из Menu Button. Команда передаётся через одно закреплённое сообщение бота (без спама в чат).</p>
+      <input id="cfgToken" class="inp" type="password" placeholder="Telegram Bot Token (123456:ABC...)" autocomplete="off" />
+      <input id="cfgChat" class="inp" inputmode="numeric" placeholder="Ваш Telegram User ID (напр. 123456789)" autocomplete="off" />
+      <div class="grid2">
+        <button class="btn red" onclick="clearSettings()">Очистить</button>
+        <button class="btn green" onclick="saveSettings()">Сохранить</button>
+      </div>
+    </div>
+  </div>
 
+  <div class="toast" id="toast"></div>
 
 <script>
 const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if (tg) { tg.ready(); tg.expand(); }
 
+const LS_TOKEN = 'zeekr_bot_token';
+const LS_CHAT  = 'zeekr_chat_id';
+const LS_MSGID = 'zeekr_cmd_msg_id';
+
 let curTemp = 22.0;
+let toastTimer = null;
+
+function getCfg() {
+  return {
+    token: (localStorage.getItem(LS_TOKEN) || '').trim(),
+    chat:  (localStorage.getItem(LS_CHAT) || '').trim(),
+    msgId: parseInt(localStorage.getItem(LS_MSGID) || '0', 10) || 0
+  };
+}
+
+function updateModePill() {
+  const pill = document.getElementById('modePill');
+  const { token, chat } = getCfg();
+  if (token && chat) {
+    pill.textContent = 'Прямой API';
+    pill.classList.add('direct');
+  } else {
+    pill.textContent = 'Только /panel';
+    pill.classList.remove('direct');
+  }
+}
+
+function toast(text, isErr = false) {
+  const el = document.getElementById('toast');
+  el.textContent = text;
+  el.classList.toggle('err', isErr);
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function openSettings() {
+  const { token, chat } = getCfg();
+  document.getElementById('cfgToken').value = token;
+  document.getElementById('cfgChat').value = chat;
+  document.getElementById('settingsModal').classList.add('open');
+}
+
+function closeSettings() {
+  document.getElementById('settingsModal').classList.remove('open');
+}
+
+function saveSettings() {
+  const t = document.getElementById('cfgToken').value.trim();
+  const c = document.getElementById('cfgChat').value.trim();
+  if (!t || !c) { toast('Заполните оба поля', true); return; }
+  localStorage.setItem(LS_TOKEN, t);
+  localStorage.setItem(LS_CHAT, c);
+  updateModePill();
+  closeSettings();
+  toast('Сохранено локально на телефоне');
+}
+
+function clearSettings() {
+  localStorage.removeItem(LS_TOKEN);
+  localStorage.removeItem(LS_CHAT);
+  localStorage.removeItem(LS_MSGID);
+  document.getElementById('cfgToken').value = '';
+  document.getElementById('cfgChat').value = '';
+  updateModePill();
+  closeSettings();
+  toast('Настройки очищены');
+}
 
 function openTab(name, el) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -269,16 +379,16 @@ function openTab(name, el) {
   el.classList.add('active');
 }
 
-function q(obj) {
-  sendNow(obj);
+function q(obj, label) {
+  sendNow(obj, label);
 }
 
 function sendRaw() {
   const id = document.getElementById('rawId').value.trim();
   const zone = document.getElementById('rawZone').value.trim() || '0x0';
   const value = parseInt(document.getElementById('rawVal').value.trim() || '1', 10);
-  if (!id) return;
-  sendNow({cmd: 'raw', id, zone, value});
+  if (!id) { toast('Укажите ID', true); return; }
+  sendNow({cmd: 'raw', id, zone, value}, id);
 }
 
 function stepTemp(delta) {
@@ -286,10 +396,68 @@ function stepTemp(delta) {
   document.getElementById('tempVal').textContent = curTemp.toFixed(1) + '°';
 }
 
-function sendNow(obj) {
-  if (tg) tg.sendData(JSON.stringify(obj));
-  else alert(JSON.stringify(obj));
+async function sendViaPinnedMessage(token, chat, payloadText, label) {
+  const base = `https://api.telegram.org/bot${token}`;
+  let msgId = parseInt(localStorage.getItem(LS_MSGID) || '0', 10) || 0;
+
+  // 1. Try editing existing pinned command message (no chat spam)
+  if (msgId > 0) {
+    const r = await fetch(`${base}/editMessageText`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: chat, message_id: msgId, text: payloadText })
+    });
+    const j = await r.json();
+    if (j.ok || (j.description && j.description.includes('message is not modified'))) {
+      toast(`✅ Отправлено: ${label || 'OK'}`);
+      return;
+    }
+    // Message deleted/invalid — recreate below
+  }
+
+  // 2. Create & silently pin one command message
+  const sr = await fetch(`${base}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: chat, text: payloadText, disable_notification: true })
+  });
+  const sj = await sr.json();
+  if (!sj.ok) {
+    toast(`Ошибка API: ${sj.description || sr.status}`, true);
+    return;
+  }
+  const newId = sj.result.message_id;
+  localStorage.setItem(LS_MSGID, String(newId));
+  await fetch(`${base}/pinChatMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: chat, message_id: newId, disable_notification: true })
+  });
+  toast(`✅ Отправлено: ${label || 'OK'}`);
 }
+
+async function sendNow(obj, label) {
+  const { token, chat } = getCfg();
+  if (token && chat) {
+    const payloadText = `ZCMD|${Date.now()}|${JSON.stringify(obj)}`;
+    try {
+      await sendViaPinnedMessage(token, chat, payloadText, label || obj.cmd);
+    } catch (e) {
+      toast('Ошибка сети до Telegram API', true);
+    }
+    return;
+  }
+
+  // Fallback: Telegram Reply Keyboard sendData() (works when opened via /panel)
+  if (tg) {
+    tg.sendData(JSON.stringify(obj));
+    toast(`Отправлено через /panel (${label || obj.cmd})`);
+  } else {
+    alert(JSON.stringify(obj));
+  }
+}
+
+updateModePill();
 </script>
 </body>
 </html>
