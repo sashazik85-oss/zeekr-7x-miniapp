@@ -5030,7 +5030,10 @@ renderMyPresetUI();
 <script>
 (function initHoldToActuate(){
   const HOLD_MS = 1500;
+  const COOLDOWN_MS = 1400;
   const SVG_NS = 'http://www.w3.org/2000/svg';
+  const cooldownUntil = { lock: 0, trunk: 0 };
+  let lastTouchTs = 0;
 
   function createRingSvg() {
     const svg = document.createElementNS(SVG_NS, 'svg');
@@ -5090,10 +5093,12 @@ renderMyPresetUI();
 
     function start(x, y) {
       if (window.__grid4Editing) return;
+      if (Date.now() < (cooldownUntil[kind] || 0)) return;
       if (!needsHold(kind)) {
         // Closing / locking works on instant 1-tap without holding
         completed = true;
         holding = false;
+        cooldownUntil[kind] = Date.now() + 600;
         runHoldAction(kind);
         return;
       }
@@ -5118,17 +5123,20 @@ renderMyPresetUI();
             Telegram.WebApp.HapticFeedback.notificationOccurred('success');
           }
         } catch (_) {}
+        cooldownUntil[kind] = Date.now() + COOLDOWN_MS;
         runHoldAction(kind);
         setTimeout(() => btn.classList.remove('hold-done'), 320);
       }, HOLD_MS);
     }
 
     btn.addEventListener('touchstart', (e) => {
+      lastTouchTs = Date.now();
       if (e.target && e.target.closest && e.target.closest('.tile-del')) return;
       const t = e.touches && e.touches[0];
       start(t ? t.clientX : 0, t ? t.clientY : 0);
     }, { passive: true });
     btn.addEventListener('touchmove', (e) => {
+      lastTouchTs = Date.now();
       if (!holding) return;
       const t = e.touches && e.touches[0];
       if (!t) return;
@@ -5136,14 +5144,24 @@ renderMyPresetUI();
         cancel(false);
       }
     }, { passive: true });
-    btn.addEventListener('touchend', () => cancel(true), { passive: true });
-    btn.addEventListener('touchcancel', () => cancel(false), { passive: true });
+    btn.addEventListener('touchend', () => {
+      lastTouchTs = Date.now();
+      cancel(true);
+    }, { passive: true });
+    btn.addEventListener('touchcancel', () => {
+      lastTouchTs = Date.now();
+      cancel(false);
+    }, { passive: true });
 
     btn.addEventListener('mousedown', (e) => {
+      if (Date.now() - lastTouchTs < 900) return;
       if (e.button !== 0) return;
       start(e.clientX, e.clientY);
     });
-    btn.addEventListener('mouseup', () => cancel(true));
+    btn.addEventListener('mouseup', () => {
+      if (Date.now() - lastTouchTs < 900) return;
+      cancel(true);
+    });
     btn.addEventListener('mouseleave', () => cancel(false));
     btn.addEventListener('contextmenu', (e) => e.preventDefault());
     btn.addEventListener('click', (e) => {
