@@ -11875,7 +11875,7 @@ renderMyPresetUI();
 (function initGeminiAssistant(){
   const LS_KEY = 'zeekr_gemini_api_key_v1';
   const LS_LANG = 'zeekr_lang_v1';
-  const MODEL = 'gemini-2.0-flash';
+  const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.6-flash'];
 
   const ALL_CMDS = [
     'ac','alerts','auto','bat_preheat','cam_probe','camping','charge_current','charge_lid',
@@ -11892,7 +11892,7 @@ renderMyPresetUI();
   const T = {
     ru: {
       modeLocal: 'Локальный режим · RU/UK/EN',
-      modeCloud: 'Gemini 2.0 Flash подключён',
+      modeCloud: 'Gemini 3.5 Flash-Lite подключён',
       keyTitle: 'Ключ Gemini API (необязательно)',
       keyClear: 'Сброс',
       keyNote: 'Хранится только в браузере (localStorage). Без ключа работает встроенный разбор команд RU/UK/EN.',
@@ -11913,7 +11913,7 @@ renderMyPresetUI();
     },
     uk: {
       modeLocal: 'Локальний режим · UK/RU/EN',
-      modeCloud: 'Gemini 2.0 Flash підключено',
+      modeCloud: 'Gemini 3.5 Flash-Lite підключено',
       keyTitle: 'Ключ Gemini API (необовʼязково)',
       keyClear: 'Скинути',
       keyNote: 'Зберігається лише у браузері (localStorage). Без ключа працює вбудований розбір команд UK/RU/EN.',
@@ -11934,7 +11934,7 @@ renderMyPresetUI();
     },
     en: {
       modeLocal: 'Local mode · EN/RU/UK',
-      modeCloud: 'Gemini 2.0 Flash connected',
+      modeCloud: 'Gemini 3.5 Flash-Lite connected',
       keyTitle: 'Gemini API Key (optional)',
       keyClear: 'Clear',
       keyNote: 'Stored locally in browser (localStorage). Without a key, built-in EN/RU/UK command parsing works instantly.',
@@ -12398,14 +12398,81 @@ renderMyPresetUI();
     return actions;
   }
 
+  function getTelemetrySnapshot(){
+    const s = (typeof lastState === 'object' && lastState) ? lastState : {};
+    return {
+      cabin_temp_c: s.tI || null,
+      outside_temp_c: s.tA || null,
+      battery_pct: s.soc || null,
+      range_km: s.r || null,
+      odometer_km: s.o || null,
+      hv_bat_temp_c: s.tb || null,
+      consumption_kwh_100: s.co || null,
+      locked: s.lk === '1' ? true : (s.lk === '0' ? false : null),
+      climate_on: s.pw === '1' ? true : (s.pw === '0' ? false : null),
+      auto_climate: s.au === '1',
+      ac_on: s.ac === '1',
+      fan_level: s.fn || '0',
+      target_temp_c: s.tD || null,
+      wheel_heat: s.wh || '0',
+      driver_seat_heat: s.sh || '0',
+      driver_seat_vent: s.sv || '0',
+      sentry_on: s.sn === '1',
+      camping_on: s.cp === '1',
+      suspension_level: s.su || null
+    };
+  }
+
+  function answerLocalTelemetry(text){
+    const q = String(text || '').toLowerCase();
+    const s = (typeof lastState === 'object' && lastState) ? lastState : {};
+    const lang = getLang();
+    const isQ = /(какая|какой|сколько|какие|яка|який|скільки|what|how|is |check |статус|status|темп|temp|батаре|заряд|запас|range|пробег|пробіг|odo|закрыт|заперт|открыт|відчин|зачин|locked|салон|улиц|вулиц|outside|cabin)/i.test(q);
+    if (!isQ) return '';
+    const isAction = /(постав|установи|включи|включ|выключи|открой|закрой|сделай|подогрей|проветр|set |turn |open |close |heat |cool |увімкн|вимкн|відкрий|закрий)/i.test(q);
+    if (isAction) return '';
+
+    const parts = [];
+    if (/(салон|cabin|внутри|всередин|temp|темп)/i.test(q) && !/(улиц|вулиц|outside|снаруж)/i.test(q)) {
+      const v = s.tI ? s.tI + '°C' : (lang === 'en' ? 'no data yet' : 'немає даних');
+      parts.push(lang === 'en' ? 'Cabin temperature: ' + v : (lang === 'uk' ? 'Температура в салоні: ' + v : 'Температура в салоне: ' + (s.tI ? s.tI + '°C' : 'нет данных')));
+    }
+    if (/(улиц|вулиц|outside|снаруж|ззовн)/i.test(q)) {
+      const v = s.tA ? s.tA + '°C' : (lang === 'en' ? 'no data yet' : (lang === 'uk' ? 'немає даних' : 'нет данных'));
+      parts.push(lang === 'en' ? 'Outside temperature: ' + v : (lang === 'uk' ? 'Температура на вулиці: ' + v : 'Температура на улице: ' + v));
+    }
+    if (/(батаре|заряд|soc|battery|charge)/i.test(q)) {
+      const v = s.soc ? s.soc + '%' : (lang === 'en' ? 'no data yet' : (lang === 'uk' ? 'немає даних' : 'нет данных'));
+      parts.push(lang === 'en' ? 'Battery: ' + v : (lang === 'uk' ? 'Батарея: ' + v : 'Батарея: ' + v));
+    }
+    if (/(запас|range|километ|км)/i.test(q)) {
+      const v = s.r ? s.r + (lang === 'en' ? ' km' : ' км') : (lang === 'en' ? 'no data yet' : (lang === 'uk' ? 'немає даних' : 'нет данных'));
+      parts.push(lang === 'en' ? 'EV range: ' + v : (lang === 'uk' ? 'Запас ходу: ' + v : 'Запас хода: ' + v));
+    }
+    if (/(пробег|пробіг|odo|одометр)/i.test(q)) {
+      const v = s.o ? s.o + (lang === 'en' ? ' km' : ' км') : (lang === 'en' ? 'no data yet' : (lang === 'uk' ? 'немає даних' : 'нет данных'));
+      parts.push(lang === 'en' ? 'Odometer: ' + v : (lang === 'uk' ? 'Одометр: ' + v : 'Одометр: ' + v));
+    }
+    if (/(закрыт|заперт|открыт|відчин|зачин|locked|замк)/i.test(q)) {
+      const v = s.lk === '1'
+        ? (lang === 'en' ? 'locked' : (lang === 'uk' ? 'зачинено' : 'заперта'))
+        : (s.lk === '0' ? (lang === 'en' ? 'unlocked' : (lang === 'uk' ? 'відчинено' : 'открыта')) : (lang === 'en' ? 'no data yet' : (lang === 'uk' ? 'немає даних' : 'нет данных')));
+      parts.push(lang === 'en' ? 'Locks: ' + v : (lang === 'uk' ? 'Замки: ' + v : 'Замки: ' + v));
+    }
+    return parts.join(' · ');
+  }
+
   async function callGeminiApi(promptText){
     const key = getApiKey();
     if (!key) return null;
     const lang = getLang();
+    const snap = JSON.stringify(getTelemetrySnapshot());
     const sys = [
       'You are the in-app AI controller for a Zeekr 7X Telegram Mini App.',
+      'Current live vehicle telemetry (null means no data received yet): ' + snap,
       'Respond strictly with a single JSON object (no markdown fences):',
       '{"reply":"short reply in user language (' + lang + ')","actions":[...]}',
+      'If the user only asks a question about vehicle status/telemetry, answer using the snapshot above with "actions":[].',
       'Each action must be one of:',
       '- {"type":"cmd","cmd":"<CMD>","value":<optional>,"seat":"<optional>","label":"<short>"}',
       '- {"type":"tab","tab":"auto|climate|body|security|more"}',
@@ -12415,21 +12482,35 @@ renderMyPresetUI();
       'Rules: lock=1 locks, lock=0 unlocks; tailgate=1 opens, tailgate=0 closes; frunk=1 opens, frunk=0 closes; susp_height=1..4 (1 low, 2 standard, 3 high, 4 very high); temp=15..32; fan=0..8; wheel_heat/seat_heat/seat_vent/seat_massage=0..3; preset="winter"|"comfort"|"cool".'
     ].join('\n');
 
-    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + MODEL + ':generateContent?key=' + encodeURIComponent(key);
-    const resp = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: sys }] },
-        contents: [{ role: 'user', parts: [{ text: promptText }] }],
-        generationConfig: { temperature: 0.1, responseMimeType: 'application/json' }
-      })
-    });
-    if (!resp.ok) throw new Error('HTTP ' + resp.status);
-    const data = await resp.json();
-    const raw = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || '';
-    const cleaned = raw.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
-    return JSON.parse(cleaned);
+    let lastErr = null;
+    for (const model of MODELS) {
+      const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + encodeURIComponent(key);
+      const resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: sys }] },
+          contents: [{ role: 'user', parts: [{ text: promptText }] }],
+          generationConfig: { temperature: 0.1, responseMimeType: 'application/json' }
+        })
+      });
+      if (!resp.ok) {
+        let detail = '';
+        try {
+          const ej = await resp.json();
+          detail = (ej && ej.error && ej.error.message) ? ej.error.message : '';
+        } catch (_) {}
+        lastErr = new Error('HTTP ' + resp.status + (detail ? ': ' + detail.slice(0, 140) : ''));
+        // Retry with fallback model only on 404 / deprecated model errors
+        if (resp.status === 404 || /not found|deprecated|no longer available/i.test(detail)) continue;
+        throw lastErr;
+      }
+      const data = await resp.json();
+      const raw = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || '';
+      const cleaned = raw.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+      return JSON.parse(cleaned);
+    }
+    throw lastErr || new Error('No available Gemini model');
   }
 
   let recog = null;
@@ -12533,12 +12614,15 @@ renderMyPresetUI();
           actions = res.actions;
           reply = res.reply || '';
         }
-      } catch (_) {
-        addMsg('bot', tr('apiFallback'));
+      } catch (err) {
+        const em = err && err.message ? ' (' + err.message + ')' : '';
+        addMsg('bot', tr('apiFallback') + em);
         actions = parseLocalCommand(text);
+        if (!actions.length) reply = answerLocalTelemetry(text);
       }
     } else {
       actions = parseLocalCommand(text);
+      if (!actions.length) reply = answerLocalTelemetry(text);
     }
 
     if (!actions.length) {
