@@ -4278,54 +4278,6 @@ body.density-large .c-ring > svg:not(.hold-ring-svg){width:27px !important;heigh
       <button id="cl-bath" class="action-btn" onclick="this.classList.toggle('filled-amber');q({cmd:'bat_preheat',value:this.classList.contains('filled-amber')?1:0},'Прогрев АКБ')">Прогрев АКБ</button>
       <button class="action-btn amber" onclick="q({cmd:'climate_via_camping'},'Camping + Климат')">Camping + Климат</button>
     </div>
-
-    <section class="card" style="margin-top:10px">
-      <div class="sec-head">
-        <div class="sec-title">Расширенный климат и воздух</div>
-        <span class="pill">APK v12.18</span>
-      </div>
-      <div class="grid2" style="margin-bottom:8px">
-        <button class="action-btn" onclick="this.classList.toggle('filled-blue');q({cmd:'ac_max',value:this.classList.contains('filled-blue')?1:0},'A/C Max')">A/C Max</button>
-        <button class="action-btn" onclick="this.classList.toggle('filled-amber');q({cmd:'rapid_heat',value:this.classList.contains('filled-amber')?1:0},'Быстрый нагрев')">Быстрый нагрев</button>
-        <button class="action-btn" onclick="this.classList.toggle('filled-blue');q({cmd:'rapid_cool',value:this.classList.contains('filled-blue')?1:0},'Быстрое охл.')">Быстрое охл.</button>
-        <button class="action-btn" onclick="this.classList.toggle('filled-green');q({cmd:'g_clean',value:this.classList.contains('filled-green')?1:0},'G-Clean')">G-Clean</button>
-        <button class="action-btn" onclick="this.classList.toggle('filled-green');q({cmd:'ions',value:this.classList.contains('filled-green')?1:0},'Ионизация')">Ионизация</button>
-        <button class="action-btn" onclick="this.classList.toggle('filled-amber');q({cmd:'overheat_prot',value:this.classList.contains('filled-amber')?1:0},'Защита от перегрева')">Защита от перегрева</button>
-        <button class="action-btn" onclick="this.classList.toggle('filled-green');q({cmd:'row2_auto',value:this.classList.contains('filled-green')?1:0},'Авто 2-й ряд')">Авто 2-й ряд</button>
-        <button class="action-btn" onclick="this.classList.toggle('filled-amber');q({cmd:'mirror_defrost',value:this.classList.contains('filled-amber')?1:0},'Обогрев зеркал')">Обогрев зеркал</button>
-      </div>
-      <div style="font-size:10.5px;color:var(--muted);margin-bottom:4px">Ароматизатор</div>
-      <div class="seg-row" style="grid-template-columns:repeat(4,1fr);margin-bottom:8px">
-        <button class="seg-btn" onclick="q({cmd:'fragrance',level:0},'Аромат ВЫКЛ')">Выкл</button>
-        <button class="seg-btn" onclick="q({cmd:'fragrance',level:1},'Аромат L1')">Ур. 1</button>
-        <button class="seg-btn" onclick="q({cmd:'fragrance',level:2},'Аромат L2')">Ур. 2</button>
-        <button class="seg-btn" onclick="q({cmd:'fragrance',level:3},'Аромат L3')">Ур. 3</button>
-      </div>
-      <div style="font-size:10.5px;color:var(--muted);margin-bottom:4px">Направление обдува</div>
-      <div class="seg-row" style="grid-template-columns:repeat(4,1fr);margin-bottom:10px">
-        <button class="seg-btn" onclick="q({cmd:'blowing_mode',value:1},'Обдув: лицо')">Лицо</button>
-        <button class="seg-btn" onclick="q({cmd:'blowing_mode',value:2},'Обдув: ноги')">Ноги</button>
-        <button class="seg-btn" onclick="q({cmd:'blowing_mode',value:3},'Обдув: лицо+ноги')">Лицо+ноги</button>
-        <button class="seg-btn" onclick="q({cmd:'blowing_mode',value:4},'Обдув: стекло')">Стекло</button>
-      </div>
-      <div style="font-size:10.5px;color:var(--muted);margin-bottom:4px">Кресла и комфорт</div>
-      <div class="grid2" style="margin-bottom:8px">
-        <button class="action-btn" onclick="this.classList.toggle('filled-amber');q({cmd:'zero_gravity',value:this.classList.contains('filled-amber')?1:0},'Zero Gravity')">Zero Gravity</button>
-        <button class="action-btn" onclick="this.classList.toggle('filled-amber');q({cmd:'one_key_bed',value:this.classList.contains('filled-amber')?1:0},'Режим кровать')">Кровать 1 кнопкой</button>
-        <button class="action-btn" style="grid-column:span 2" onclick="this.classList.toggle('filled-amber');q({cmd:'boss_key',value:this.classList.contains('filled-amber')?1:0},'Boss Key')">Boss Key (пассажир вперёд)</button>
-      </div>
-      <div style="font-size:10.5px;color:var(--muted);margin-bottom:4px">Память сиденья водителя</div>
-      <div class="seg-row" style="grid-template-columns:repeat(3,1fr);margin-bottom:5px">
-        <button class="seg-btn" onclick="q({cmd:'seat_memory_set',level:1},'Память 1')">Вызов 1</button>
-        <button class="seg-btn" onclick="q({cmd:'seat_memory_set',level:2},'Память 2')">Вызов 2</button>
-        <button class="seg-btn" onclick="q({cmd:'seat_memory_set',level:3},'Память 3')">Вызов 3</button>
-      </div>
-      <div class="seg-row" style="grid-template-columns:repeat(3,1fr)">
-        <button class="seg-btn" onclick="q({cmd:'seat_memory_save',level:1},'Сохр. память 1')">Сохр. 1</button>
-        <button class="seg-btn" onclick="q({cmd:'seat_memory_save',level:2},'Сохр. память 2')">Сохр. 2</button>
-        <button class="seg-btn" onclick="q({cmd:'seat_memory_save',level:3},'Сохр. память 3')">Сохр. 3</button>
-      </div>
-    </section>
   </main>
 
   <!-- VIEW 3: КУЗОВ И ПОДВЕСКА -->
@@ -4336,10 +4288,10 @@ body.density-large .c-ring > svg:not(.hold-ring-svg){width:27px !important;heigh
         <span class="pill vip" id="lblSusp">уровень: —</span>
       </div>
       <div class="grid4 susp-grid">
-        <button id="su1" type="button" class="seg-btn susp-btn" onclick="setSuspLevel(1,'Очень высоко')">Очень<br>высоко</button>
-        <button id="su2" type="button" class="seg-btn susp-btn" onclick="setSuspLevel(2,'Высоко')">Высоко</button>
-        <button id="su3" type="button" class="seg-btn susp-btn" onclick="setSuspLevel(3,'Стандарт')">Стандарт</button>
         <button id="su4" type="button" class="seg-btn susp-btn" onclick="setSuspLevel(4,'Низко')">Низко</button>
+        <button id="su3" type="button" class="seg-btn susp-btn" onclick="setSuspLevel(3,'Стандарт')">Стандарт</button>
+        <button id="su2" type="button" class="seg-btn susp-btn" onclick="setSuspLevel(2,'Высоко')">Высоко</button>
+        <button id="su1" type="button" class="seg-btn susp-btn" onclick="setSuspLevel(1,'Очень высоко')">Очень<br>высоко</button>
       </div>
       <div class="susp-meter" aria-hidden="true">
         <div class="susp-bar"><i id="suspFill"></i></div>
@@ -4418,40 +4370,6 @@ body.density-large .c-ring > svg:not(.hold-ring-svg){width:27px !important;heigh
         <button id="b-rl" class="action-btn" onclick="this.classList.toggle('filled-amber');q({cmd:'reading_all',value:this.classList.contains('filled-amber')?1:0},'Свет салона')">Свет салона</button>
         <button id="b-hz" class="action-btn" onclick="this.classList.toggle('filled-amber');q({cmd:'hazard',value:this.classList.contains('filled-amber')?1:0},'Аварийка')">Аварийка</button>
         <button class="action-btn" onclick="q({cmd:'locator',value:1},'Поиск авто')">Найти авто</button>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="sec-head">
-        <div class="sec-title">Расширенный кузов и режимы</div>
-        <span class="pill">APK v12.18</span>
-      </div>
-      <div class="grid2" style="margin-bottom:8px">
-        <button class="action-btn" onclick="q({cmd:'sunshade_pause',value:1},'Стоп шторки')">Стоп шторки</button>
-        <button class="action-btn" onclick="q({cmd:'close_all_doors',value:1},'Закрыть все двери')">Закрыть все двери</button>
-        <button class="action-btn" onclick="this.classList.toggle('filled-amber');q({cmd:'child_lock',value:this.classList.contains('filled-amber')?1:0},'Детский замок')">Детский замок</button>
-        <button class="action-btn" onclick="this.classList.toggle('filled-amber');q({cmd:'window_lock',value:this.classList.contains('filled-amber')?1:0},'Блокировка окон')">Блокировка окон</button>
-        <button class="action-btn" onclick="this.classList.toggle('filled-green');q({cmd:'mirror_auto_fold',value:this.classList.contains('filled-green')?1:0},'Автосклад. зеркал')">Автосклад. зеркал</button>
-        <button class="action-btn" onclick="this.classList.toggle('filled-amber');q({cmd:'welcome_light',value:this.classList.contains('filled-amber')?1:0},'Приветств. свет')">Приветств. свет</button>
-        <button class="action-btn" onclick="this.classList.toggle('filled-amber');q({cmd:'light_carpet',value:this.classList.contains('filled-amber')?1:0},'Световая дорожка')">Световая дорожка</button>
-        <button class="action-btn" onclick="this.classList.toggle('filled-green');q({cmd:'camping_vent',value:this.classList.contains('filled-green')?1:0},'Вент. Camping')">Вент. Camping</button>
-        <button class="action-btn" onclick="this.classList.toggle('filled-blue');q({cmd:'wash_mode',value:this.classList.contains('filled-blue')?1:0},'Режим мойки')">Режим мойки</button>
-        <button class="action-btn" onclick="this.classList.toggle('filled-amber');q({cmd:'wait_mode',value:this.classList.contains('filled-amber')?1:0},'Режим ожидания')">Режим ожидания</button>
-        <button class="action-btn" style="grid-column:span 2" onclick="this.classList.toggle('filled-amber');q({cmd:'charge_lid_alt',value:this.classList.contains('filled-amber')?1:0},'Лючок (alt)')">Лючок зарядки (alt)</button>
-      </div>
-      <div style="font-size:10.5px;color:var(--muted);margin-bottom:4px">Прозрачность крыши / стёкол</div>
-      <div class="seg-row" style="grid-template-columns:repeat(5,1fr);margin-bottom:8px">
-        <button class="seg-btn" onclick="q({cmd:'window_transp',value:0},'Прозрачность 0%')">0%</button>
-        <button class="seg-btn" onclick="q({cmd:'window_transp',value:25},'Прозрачность 25%')">25%</button>
-        <button class="seg-btn" onclick="q({cmd:'window_transp',value:50},'Прозрачность 50%')">50%</button>
-        <button class="seg-btn" onclick="q({cmd:'window_transp',value:75},'Прозрачность 75%')">75%</button>
-        <button class="seg-btn" onclick="q({cmd:'window_transp',value:100},'Прозрачность 100%')">100%</button>
-      </div>
-      <div style="font-size:10.5px;color:var(--muted);margin-bottom:4px">Режим движения</div>
-      <div class="seg-row" style="grid-template-columns:repeat(3,1fr)">
-        <button class="seg-btn" onclick="q({cmd:'drive_mode',value:0},'Comfort')">Comfort</button>
-        <button class="seg-btn" onclick="q({cmd:'drive_mode',value:1},'Eco')">Eco</button>
-        <button class="seg-btn" onclick="q({cmd:'drive_mode',value:2},'Sport')">Sport</button>
       </div>
     </section>
   </main>
@@ -4801,7 +4719,6 @@ body.density-large .c-ring > svg:not(.hold-ring-svg){width:27px !important;heigh
         <button class="action-btn" onclick="q({cmd:'probe'},'Probe')">Запустить /probe</button>
         <button class="action-btn" onclick="q({cmd:'cam_probe'},'Камеры')">Разведка камер</button>
         <button class="action-btn" onclick="q({cmd:'probe_plus'},'Скан API')">Скан PARK/AVM</button>
-        <button class="action-btn" style="grid-column:span 2" onclick="q({cmd:'dump_json'},'Дамп ID')">Дамп ID (/dump_json)</button>
       </div>
       <div style="margin-top:10px;font-size:10.5px;color:var(--muted);margin-bottom:4px">Последний живой пакет (getMyShortDescription):</div>
       <div id="rawStateBox" class="raw-state">Ожидание данных от авто…</div>
@@ -5219,7 +5136,7 @@ function applyLiveState(s, raw) {
   }
   const suFill = document.getElementById('suspFill');
   if (suFill) {
-    const pctMap = {'1':'22%','2':'48%','3':'74%','4':'100%','5':'100%'};
+    const pctMap = {'4':'22%','5':'22%','3':'48%','2':'74%','1':'100%'};
     suFill.style.width = pctMap[suNorm] || '0%';
   }
   const _lblLk = document.getElementById('lblLock'); if (_lblLk) _lblLk.textContent = s.lk === '1' ? 'заперта' : (s.lk === '0' ? 'открыта' : '—');
@@ -8575,7 +8492,7 @@ renderMyPresetUI();
     const lblSu = document.getElementById('lblSusp');
     if (lblSu) lblSu.textContent = label || ('Ур. ' + v);
     const fill = document.getElementById('suspFill');
-    if (fill) fill.style.width = ({1:'22%',2:'48%',3:'74%',4:'100%',5:'100%'}[v] || '0%');
+    if (fill) fill.style.width = ({4:'22%',5:'22%',3:'48%',2:'74%',1:'100%'}[v] || '0%');
     if (typeof sendNow === 'function') sendNow({cmd:'susp_height', value:v}, label || ('Пневмоподвеска ' + v));
   };
 
@@ -11335,29 +11252,6 @@ renderMyPresetUI();
   // Sync after boot & periodically on quick state transitions
   setTimeout(window.updateHeroCarVisual, 120);
   setInterval(window.updateHeroCarVisual, 800);
-})();
-</script>
-
-<script>
-// APK v12.18 compatibility notice for commands still waiting on /dump_json IDs
-(function initApk1218Notice(){
-  const STUB_CMDS = new Set([
-    'charge_start','charge_stop','charge_limit','charge_current',
-    'frunk','external_speaker',
-    'smart_susp_toggle','smart_susp_save','smart_susp_delete',
-    'smart_susp_point_toggle','smart_susp_list','smart_weather'
-  ]);
-  if (typeof window.sendNow === 'function' && !window.sendNow.__apk1218) {
-    const orig = window.sendNow;
-    const wrapped = async function(obj, label) {
-      if (obj && STUB_CMDS.has(obj.cmd) && typeof toast === 'function') {
-        toast('APK v12.18: для ' + obj.cmd + ' нужен ID из /dump_json');
-      }
-      return orig.apply(this, arguments);
-    };
-    wrapped.__apk1218 = true;
-    window.sendNow = wrapped;
-  }
 })();
 </script>
 </body>
