@@ -8580,10 +8580,39 @@ renderMyPresetUI();
 <script>
 (function initCarMap(){
   const LS_GPS = 'zeekr_last_gps_v1';
+  const LS_PARK_REF = 'zeekr_parking_pin_v1';
+  const SPOOF_MAX_DIST_KM = 500;
   const DEFAULT_LAT = 50.4501;
   const DEFAULT_LON = 30.5234;
   let map = null, marker = null, curLayer = null, curLayerKey = 'dark';
-  let curLat = null, curLon = null, curTs = 0, isReal = false;
+  let curLat = null, curLon = null, curTs = 0, isReal = false, isSpoofBlocked = false;
+
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    const R = 6371;
+    const toRad = d => d * Math.PI / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+              Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+              Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function readSavedParkPin() {
+    try {
+      const p = JSON.parse(localStorage.getItem(LS_PARK_REF) || 'null');
+      if (p && typeof p.lat === 'number' && typeof p.lon === 'number' && isFinite(p.lat) && isFinite(p.lon) && !(p.lat === 0 && p.lon === 0)) {
+        return { lat: p.lat, lon: p.lon, ts: Number(p.ts) || 0 };
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function isSpoofedFix(lat, lon) {
+    const ref = readSavedParkPin();
+    if (!ref) return false;
+    return haversineKm(ref.lat, ref.lon, lat, lon) > SPOOF_MAX_DIST_KM;
+  }
 
   const TILE_URLS = {
     dark: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
@@ -8592,15 +8621,35 @@ renderMyPresetUI();
   };
 
   function loadSavedGps() {
+    const ref = readSavedParkPin();
     try {
       const d = JSON.parse(localStorage.getItem(LS_GPS) || 'null');
       if (d && isFinite(d.lat) && isFinite(d.lon)) {
-        curLat = Number(d.lat);
-        curLon = Number(d.lon);
+        const lat = Number(d.lat);
+        const lon = Number(d.lon);
+        if (ref && haversineKm(ref.lat, ref.lon, lat, lon) > SPOOF_MAX_DIST_KM) {
+          curLat = ref.lat;
+          curLon = ref.lon;
+          curTs = ref.ts || Date.now();
+          isReal = true;
+          isSpoofBlocked = true;
+          return;
+        }
+        curLat = lat;
+        curLon = lon;
         curTs = Number(d.ts) || 0;
         isReal = true;
+        isSpoofBlocked = false;
+        return;
       }
     } catch (_) {}
+    if (ref) {
+      curLat = ref.lat;
+      curLon = ref.lon;
+      curTs = ref.ts || Date.now();
+      isReal = true;
+      isSpoofBlocked = false;
+    }
   }
 
   function saveGps(lat, lon, ts) {
@@ -8618,7 +8667,15 @@ renderMyPresetUI();
         const d = new Date(curTs);
         tEl.textContent = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       }
-      if (pEl) { pEl.textContent = 'GPS обновлён'; pEl.style.color = '#6ee7b7'; }
+      if (pEl) {
+        if (isSpoofBlocked) {
+          pEl.textContent = 'РЭБ фильтр';
+          pEl.style.color = '#fbbf24';
+        } else {
+          pEl.textContent = 'GPS обновлён';
+          pEl.style.color = '#6ee7b7';
+        }
+      }
     } else {
       if (cEl) cEl.textContent = 'Координаты не получены';
       if (tEl) tEl.textContent = '';
@@ -8664,6 +8721,19 @@ renderMyPresetUI();
       lon = parseFloat(parts[1]);
     }
     if (isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && !(lat === 0 && lon === 0)) {
+      if (isSpoofedFix(lat, lon)) {
+        const ref = readSavedParkPin();
+        if (ref) {
+          curLat = ref.lat; curLon = ref.lon; curTs = ref.ts || Date.now(); isReal = true; isSpoofBlocked = true;
+          if (map && marker) {
+            marker.setLatLng([curLat, curLon]);
+            map.setView([curLat, curLon], Math.max(map.getZoom(), 15), { animate: true });
+          }
+          formatCoords();
+        }
+        return;
+      }
+      isSpoofBlocked = false;
       saveGps(lat, lon, Date.now());
       if (map && marker) {
         marker.setLatLng([lat, lon]);
@@ -8762,6 +8832,22 @@ renderMyPresetUI();
 
   function applyGpsFix(fix) {
     if (!fix) return;
+    if (isSpoofedFix(fix.lat, fix.lon)) {
+      const ref = readSavedParkPin();
+      if (ref) {
+        curLat = ref.lat; curLon = ref.lon; curTs = ref.ts || Date.now(); isReal = true;
+      }
+      isSpoofBlocked = true;
+      if (ensureMap() && map && marker && isReal) {
+        marker.setLatLng([curLat, curLon]);
+        map.setView([curLat, curLon], Math.max(map.getZoom(), 15), { animate: true });
+      }
+      formatCoords();
+      if (typeof window.renderSmartSusp === 'function') window.renderSmartSusp();
+      if (typeof toast === 'function') toast('Обнаружена подмена GPS (РЭБ) — оставлены реальные координаты', true);
+      return;
+    }
+    isSpoofBlocked = false;
     saveGps(fix.lat, fix.lon, fix.ts || Date.now());
     if (ensureMap() && map && marker) {
       marker.setLatLng([fix.lat, fix.lon]);
@@ -8771,6 +8857,18 @@ renderMyPresetUI();
     if (typeof window.renderSmartSusp === 'function') window.renderSmartSusp();
     if (typeof toast === 'function') toast('GPS обновлён');
   }
+
+  window.syncRealGpsToMap = function(lat, lon, ts) {
+    if (!isFinite(lat) || !isFinite(lon) || (lat === 0 && lon === 0)) return;
+    isSpoofBlocked = false;
+    saveGps(lat, lon, ts || Date.now());
+    if (ensureMap() && map && marker) {
+      marker.setLatLng([lat, lon]);
+      map.setView([lat, lon], Math.max(map.getZoom(), 15), { animate: true });
+    }
+    formatCoords();
+    if (typeof window.renderSmartSusp === 'function') window.renderSmartSusp();
+  };
 
   function pollGpsReply(reqStart, prevPinnedText) {
     if (gpsPollTimer) { clearInterval(gpsPollTimer); gpsPollTimer = null; }
@@ -8885,6 +8983,9 @@ renderMyPresetUI();
       (pos) => {
         const data = { lat: pos.coords.latitude, lon: pos.coords.longitude, ts: Date.now() };
         try { localStorage.setItem(LS_PARK, JSON.stringify(data)); } catch (_) {}
+        if (typeof window.syncRealGpsToMap === 'function') {
+          window.syncRealGpsToMap(data.lat, data.lon, data.ts);
+        }
         renderPark();
         if (typeof toast === 'function') toast('Точка парковки сохранена');
       },
