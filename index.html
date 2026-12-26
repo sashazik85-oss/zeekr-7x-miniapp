@@ -4095,6 +4095,126 @@ body.density-large .c-ring > svg:not(.hold-ring-svg){width:27px !important;heigh
 .svc-log-meta{font-size:10.5px;color:rgba(255,255,255,0.66);margin-top:3px;}
 .svc-log-note{font-size:10.5px;color:rgba(255,255,255,0.78);margin-top:4px;line-height:1.3;}
 .svc-empty{text-align:center;font-size:11.5px;color:rgba(255,255,255,0.55);padding:14px 4px;}
+
+/* === v12.77 SERVICE MODAL KEYBOARD-SAFE SCROLL + UAH STATS + DATE FILTER + GROUPING === */
+.modal.svc-modal-overlay{
+  align-items:flex-start !important;
+  justify-content:center !important;
+  overflow-y:auto !important;
+  -webkit-overflow-scrolling:touch !important;
+  padding:12px 12px calc(env(safe-area-inset-bottom,0px) + 18px) !important;
+}
+.modal-box.svc-modal-box{
+  display:flex !important;
+  flex-direction:column !important;
+  width:100% !important;
+  max-width:410px !important;
+  max-height:calc(100dvh - 28px) !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  margin:auto 0 !important;
+}
+.svc-modal-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:14px 16px 10px;
+  border-bottom:1px solid rgba(255,255,255,0.10);
+  flex-shrink:0;
+}
+.svc-modal-head h3{margin:0 !important;font-size:15.5px;}
+.svc-modal-x{
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(255,255,255,0.10);color:#e2e8f0;
+  font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;
+}
+.svc-modal-scroll{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto !important;
+  -webkit-overflow-scrolling:touch !important;
+  overscroll-behavior:contain;
+  padding:12px 16px 10px;
+}
+.svc-modal-foot{
+  display:grid !important;
+  grid-template-columns:1fr 1fr !important;
+  gap:8px !important;
+  padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 12px) !important;
+  border-top:1px solid rgba(255,255,255,0.12);
+  background:rgba(15,20,29,0.88);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  flex-shrink:0;
+  margin-top:0 !important;
+}
+.svc-cost-wrap{
+  position:relative;display:flex;align-items:center;
+}
+.svc-cost-wrap .inp{padding-right:48px !important;margin-bottom:0 !important;}
+.svc-cost-unit{
+  position:absolute;right:12px;font-size:12px;font-weight:700;
+  color:rgba(255,255,255,0.62);pointer-events:none;
+}
+
+.svc-stat-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;
+}
+.svc-stat-tile{
+  padding:9px 10px;border-radius:14px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+}
+.svc-stat-tile span{display:block;font-size:10px;color:rgba(255,255,255,0.62);font-weight:600;margin-bottom:2px;}
+.svc-stat-tile b{display:block;font-size:14px;font-weight:800;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.svc-stat-tile b.is-reg{color:#6ee7b7;}
+.svc-stat-tile b.is-rep{color:#fcd34d;}
+.svc-split-bar{
+  display:flex;height:7px;border-radius:999px;overflow:hidden;
+  background:rgba(255,255,255,0.10);margin-bottom:6px;
+}
+.svc-split-reg{background:linear-gradient(90deg,#10b981,#34d399);height:100%;transition:width .25s ease;}
+.svc-split-rep{background:linear-gradient(90deg,#d97706,#fbbf24);height:100%;transition:width .25s ease;}
+.svc-split-meta{
+  display:flex;justify-content:space-between;align-items:center;gap:6px;
+  font-size:10px;color:rgba(255,255,255,0.66);font-weight:600;
+}
+
+.svc-date-pills{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px;
+}
+.svc-dpill{
+  padding:6px 4px;border-radius:999px;
+  border:1px solid rgba(255,255,255,0.14);
+  background:rgba(255,255,255,0.06);
+  color:rgba(255,255,255,0.78);
+  font-size:10.5px;font-weight:700;text-align:center;
+}
+.svc-dpill.active{
+  background:var(--accent-bg,rgba(52,211,153,0.34));
+  border-color:var(--accent-rim,rgba(167,243,208,0.85));
+  color:#ffffff;
+}
+.svc-range-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;
+}
+.svc-month-hdr{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:4px 2px;margin-top:6px;
+  border-bottom:1px solid rgba(255,255,255,0.10);
+  font-size:11px;font-weight:800;color:rgba(255,255,255,0.78);
+  text-transform:capitalize;
+}
+.svc-month-hdr span:last-child{color:#6ee7b7;font-weight:700;text-transform:none;}
+.svc-log-cost{
+  font-size:11.5px;font-weight:800;color:#f8fafc;
+  background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.14);
+  padding:2px 8px;border-radius:999px;white-space:nowrap;
+}
+.svc-log-right{display:flex;align-items:center;gap:6px;}
+.svc-log-del{
+  width:24px;height:24px;border-radius:50%;
+  background:rgba(248,113,113,0.16);border:1px solid rgba(248,113,113,0.35);
+  color:#fca5a5;font-size:15px;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -5028,16 +5148,70 @@ body.density-large .c-ring > svg:not(.hold-ring-svg){width:27px !important;heigh
       <div class="svc-note-foot">Источник: заводское руководство Zeekr 7X (в тяжёлых условиях — зима, пробки, горы — интервал сокращается вдвое).</div>
     </section>
 
+    <!-- Expense Statistics (UAH) -->
+    <section class="card svc-stats-card">
+      <div class="sec-head">
+        <div class="sec-title">Статистика расходов (грн)</div>
+        <span id="svcStatCount" class="pill">0 записей</span>
+      </div>
+      <div class="svc-stat-grid">
+        <div class="svc-stat-tile">
+          <span>Всего</span>
+          <b id="svcStatTotal">0 грн</b>
+        </div>
+        <div class="svc-stat-tile">
+          <span>Регламент</span>
+          <b id="svcStatReg" class="is-reg">0 грн</b>
+        </div>
+        <div class="svc-stat-tile">
+          <span>Ремонт</span>
+          <b id="svcStatRep" class="is-rep">0 грн</b>
+        </div>
+        <div class="svc-stat-tile">
+          <span>Средний чек</span>
+          <b id="svcStatAvg">0 грн</b>
+        </div>
+      </div>
+      <div class="svc-split-bar" aria-label="Доля расходов">
+        <div id="svcSplitReg" class="svc-split-reg" style="width:0%"></div>
+        <div id="svcSplitRep" class="svc-split-rep" style="width:0%"></div>
+      </div>
+      <div class="svc-split-meta">
+        <span id="svcSplitLblReg">Регламент: 0%</span>
+        <span id="svcStatPerKm">грн/км: —</span>
+        <span id="svcSplitLblRep">Ремонт: 0%</span>
+      </div>
+    </section>
+
     <!-- History Log -->
     <section class="card">
       <div class="sec-head">
         <div class="sec-title">Журнал работ</div>
-        <button type="button" class="pill" onclick="exportSvcLog()">Копировать</button>
+        <div style="display:flex;gap:5px;align-items:center">
+          <button id="svcSortBtn" type="button" class="pill" onclick="toggleSvcSort()">Новые ↓</button>
+          <button type="button" class="pill" onclick="exportSvcLog()">Копировать</button>
+        </div>
       </div>
-      <div class="seg-row" style="grid-template-columns:repeat(3,1fr);margin-bottom:10px">
+      <div class="seg-row" style="grid-template-columns:repeat(3,1fr);margin-bottom:8px">
         <button id="svcFltAll" type="button" class="seg-btn active" onclick="setSvcFilter('all')">Все</button>
         <button id="svcFltReg" type="button" class="seg-btn" onclick="setSvcFilter('reglament')">Регламент</button>
         <button id="svcFltRep" type="button" class="seg-btn" onclick="setSvcFilter('repair')">Ремонт</button>
+      </div>
+      <div class="svc-date-pills">
+        <button id="svcDateAll" type="button" class="svc-dpill active" onclick="setSvcDateMode('all')">Всё время</button>
+        <button id="svcDateMonth" type="button" class="svc-dpill" onclick="setSvcDateMode('month')">Месяц</button>
+        <button id="svcDateYear" type="button" class="svc-dpill" onclick="setSvcDateMode('year')">Год</button>
+        <button id="svcDateCustom" type="button" class="svc-dpill" onclick="setSvcDateMode('custom')">Период</button>
+      </div>
+      <div id="svcDateRangeRow" class="svc-range-row" style="display:none">
+        <div class="mp-field">
+          <label>С даты</label>
+          <input id="svcDateFrom" type="date" class="inp" onchange="onSvcDateRangeChange()">
+        </div>
+        <div class="mp-field">
+          <label>По дату</label>
+          <input id="svcDateTo" type="date" class="inp" onchange="onSvcDateRangeChange()">
+        </div>
       </div>
       <div id="svcLogList" class="svc-log-list"></div>
     </section>
@@ -5172,10 +5346,16 @@ body.density-large .c-ring > svg:not(.hold-ring-svg){width:27px !important;heigh
         <span class="pill" id="spkVoiceBadge">Мужской</span>
       </div>
       <div class="spk-set-lbl">Голос озвучки</div>
-      <div class="seg-row" style="grid-template-columns:repeat(3,1fr);margin-bottom:10px">
+      <div class="seg-row" style="grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px">
         <button id="spkV-male" type="button" class="seg-btn" onclick="setSpeakerVoice('male')">Мужской</button>
         <button id="spkV-female" type="button" class="seg-btn" onclick="setSpeakerVoice('female')">Женский</button>
         <button id="spkV-robot" type="button" class="seg-btn" onclick="setSpeakerVoice('robot')">Робот</button>
+        <button id="spkV-bass" type="button" class="seg-btn" onclick="setSpeakerVoice('bass')">Бас</button>
+        <button id="spkV-radio" type="button" class="seg-btn" onclick="setSpeakerVoice('radio')">Диспетчер</button>
+        <button id="spkV-guard" type="button" class="seg-btn" onclick="setSpeakerVoice('guard')">Охрана</button>
+        <button id="spkV-kid" type="button" class="seg-btn" onclick="setSpeakerVoice('kid')">Ребёнок</button>
+        <button id="spkV-calm" type="button" class="seg-btn" onclick="setSpeakerVoice('calm')">Спокойный</button>
+        <button id="spkV-cyber" type="button" class="seg-btn" onclick="setSpeakerVoice('cyber')">Кибер-AI</button>
       </div>
       <div id="spkVoiceDetected" style="font-size:10px;color:var(--muted);margin:-4px 2px 8px;line-height:1.3">—</div>
       <select id="spkVoiceSelect" class="inp" style="margin-bottom:10px;font-size:12px" onchange="setSpeakerVoiceUri(this.value)">
@@ -7998,6 +8178,12 @@ renderMyPresetUI();
   DICT["Вкл"] = ["Увімк", "On"];
   DICT["Озвучить"] = ["Озвучити", "Speak"];
   DICT["Громкоговоритель"] = ["Гучномовець", "Speaker"];
+  DICT["Бас"] = ["Бас", "Bass"];
+  DICT["Диспетчер"] = ["Диспетчер", "Dispatch"];
+  DICT["Охрана"] = ["Охорона", "Security"];
+  DICT["Ребёнок"] = ["Дитина", "Kid"];
+  DICT["Спокойный"] = ["Спокійний", "Calm"];
+  DICT["Кибер-AI"] = ["Кібер-AI", "Cyber AI"];
   DICT["Готов"] = ["Готовий", "Ready"];
   DICT["Записать голос"] = ["Записати голос", "Record voice"];
   DICT["В динамик авто"] = ["У динамік авто", "Send to car"];
@@ -10912,10 +11098,17 @@ renderMyPresetUI();
 
   const LS_SPK = 'zeekr_speaker_cfg_v1';
   const VOICE_META = {
-    male:   { label:'Мужской', pitch:0.92, fallbackPitch:0.50, rateMul:0.90 },
-    female: { label:'Женский', pitch:1.08, fallbackPitch:1.26, rateMul:1.05 },
-    robot:  { label:'Робот',   pitch:0.35, fallbackPitch:0.35, rateMul:0.84 }
+    male:   { label:'Мужской',   pitch:0.90, fallbackPitch:0.56, rateMul:0.94, prefer:'male',   chime:'megaphone', chunk:false },
+    female: { label:'Женский',   pitch:1.06, fallbackPitch:1.24, rateMul:1.03, prefer:'female', chime:'megaphone', chunk:false },
+    robot:  { label:'Робот',     pitch:0.50, fallbackPitch:0.50, rateMul:0.86, prefer:'robot',  chime:'robot',     chunk:true  },
+    bass:   { label:'Бас',       pitch:0.72, fallbackPitch:0.48, rateMul:0.84, prefer:'male',   chime:'bass',      chunk:false },
+    radio:  { label:'Диспетчер', pitch:0.96, fallbackPitch:0.78, rateMul:1.12, prefer:'male',   chime:'radio',     chunk:false },
+    guard:  { label:'Охрана',    pitch:0.80, fallbackPitch:0.52, rateMul:0.90, prefer:'male',   chime:'guard',     chunk:false },
+    kid:    { label:'Ребёнок',   pitch:1.48, fallbackPitch:1.56, rateMul:1.10, prefer:'female', chime:'megaphone', chunk:false },
+    calm:   { label:'Спокойный', pitch:0.98, fallbackPitch:0.96, rateMul:0.80, prefer:'female', chime:'soft',      chunk:false },
+    cyber:  { label:'Кибер-AI',  pitch:1.16, fallbackPitch:1.18, rateMul:1.08, prefer:'robot',  chime:'cyber',     chunk:false }
   };
+  const VOICE_KEYS = Object.keys(VOICE_META);
 
   const QUICK_PHRASES = {
     'Уйдите от машины': {
@@ -10935,6 +11128,32 @@ renderMyPresetUI();
     }
   };
 
+  function getAppLang() {
+    try {
+      const l = localStorage.getItem('zeekr_lang_v1') || document.documentElement.lang || 'ru';
+      return (l === 'uk' || l === 'en') ? l : 'ru';
+    } catch (_) { return 'ru'; }
+  }
+
+  function localizedVoiceLabel(key) {
+    const ru = (VOICE_META[key] && VOICE_META[key].label) || key;
+    const L = getAppLang();
+    const map = {
+      male:   { uk:'Чоловічий', en:'Male' },
+      female: { uk:'Жіночий',   en:'Female' },
+      robot:  { uk:'Робот',     en:'Robot' },
+      bass:   { uk:'Бас',       en:'Bass' },
+      radio:  { uk:'Диспетчер', en:'Dispatch' },
+      guard:  { uk:'Охорона',   en:'Security' },
+      kid:    { uk:'Дитина',    en:'Kid' },
+      calm:   { uk:'Спокійний', en:'Calm' },
+      cyber:  { uk:'Кібер-AI',  en:'Cyber AI' }
+    };
+    if (L === 'uk' && map[key]) return map[key].uk;
+    if (L === 'en' && map[key]) return map[key].en;
+    return ru;
+  }
+
   function loadSpkCfg() {
     try {
       const saved = JSON.parse(localStorage.getItem(LS_SPK) || '{}');
@@ -10949,7 +11168,7 @@ renderMyPresetUI();
         voiceUri: typeof saved.voiceUri === 'string' ? saved.voiceUri : ''
       };
     } catch (_) {
-      return { voice:'male', volume:80, rate:1.0, repeat:1, lang:'auto', chime:true, playOnPhone:false };
+      return { voice:'male', volume:80, rate:1.0, repeat:1, lang:'auto', chime:true, playOnPhone:false, voiceUri:'' };
     }
   }
   function saveSpkCfg(cfg) {
@@ -10960,11 +11179,9 @@ renderMyPresetUI();
     if (cfg.lang === 'uk') return 'uk-UA';
     if (cfg.lang === 'en') return 'en-US';
     if (cfg.lang === 'ru') return 'ru-RU';
-    try {
-      const appLang = localStorage.getItem('zeekr_lang_v1') || document.documentElement.lang || '';
-      if (appLang === 'uk') return 'uk-UA';
-      if (appLang === 'en') return 'en-US';
-    } catch (_) {}
+    const appLang = getAppLang();
+    if (appLang === 'uk') return 'uk-UA';
+    if (appLang === 'en') return 'en-US';
     return 'ru-RU';
   }
 
@@ -10976,16 +11193,26 @@ renderMyPresetUI();
     return clean;
   }
 
+  function normLang(lang) {
+    return String(lang || '').toLowerCase().replace('_', '-');
+  }
+
   function pickSystemVoice(voices, langCode, preset, customUri) {
+    const meta = VOICE_META[preset] || VOICE_META.male;
+    const prefix = (langCode || 'ru-RU').slice(0, 2).toLowerCase();
+
     if (customUri && voices && voices.length) {
       const exact = voices.find(v => (v.voiceURI || v.name) === customUri);
-      if (exact) return { voice: exact, exactGender: true, isRobotVoice: preset === 'robot', isCustom: true };
+      if (exact) {
+        const vPrefix = normLang(exact.lang).slice(0, 2);
+        const langMatch = !vPrefix || vPrefix === prefix;
+        return { voice: exact, exactGender: true, isRobotVoice: meta.prefer === 'robot', isCustom: true, langMismatch: !langMatch };
+      }
     }
-    if (!voices || !voices.length) return { voice: null, exactGender: false };
-    const prefix = (langCode || 'ru-RU').slice(0, 2).toLowerCase();
-    const matchLang = voices.filter(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith(prefix));
-    const pool = matchLang.length ? matchLang : [];
-    if (!pool.length) return { voice: null, exactGender: false };
+    if (!voices || !voices.length) return { voice: null, exactGender: false, isRobotVoice: false, isCustom: false };
+
+    const matchLang = voices.filter(v => normLang(v.lang).startsWith(prefix));
+    if (!matchLang.length) return { voice: null, exactGender: false, isRobotVoice: false, isCustom: false };
 
     const scoreLocal = (v) => (v.localService ? 2 : 0) + (/enhanced|premium|natural|neural|google/i.test(v.name || '') ? 3 : 0);
     const sortBest = (arr) => arr.slice().sort((a, b) => scoreLocal(b) - scoreLocal(a));
@@ -10994,69 +11221,96 @@ renderMyPresetUI();
     const FEMALE_RE = /(?:^|\b)(milena|милена|katya|катя|irina|ирина|anna|анна|svetlana|elena|maria|lesya|леся|polina|natasha|oksana|olga|samantha|nicky|karen|moira|tessa|victoria|kate|serena|allison|ava|susan|zira|aria|jenny|sonia|flo|sandy|shelley|female|woman)(?:\b|$)/i;
     const ROBOT_RE = /(zarvox|trinoids|boing|albert|bad news|cellos|wobble|bells|fred|organ|robot)/i;
 
-    if (preset === 'robot') {
-      const rob = sortBest(pool.filter(v => ROBOT_RE.test(v.name || '')));
-      if (rob.length) return { voice: rob[0], exactGender: true, isRobotVoice: true };
-      const maleFallback = sortBest(pool.filter(v => MALE_RE.test(v.name || '')));
-      return { voice: maleFallback[0] || sortBest(pool)[0], exactGender: false, isRobotVoice: false };
+    if (meta.prefer === 'robot') {
+      const rob = sortBest(matchLang.filter(v => ROBOT_RE.test(v.name || '')));
+      if (rob.length) return { voice: rob[0], exactGender: true, isRobotVoice: true, isCustom: false };
+      const maleFallback = sortBest(matchLang.filter(v => MALE_RE.test(v.name || '')));
+      return { voice: maleFallback[0] || sortBest(matchLang)[0], exactGender: false, isRobotVoice: false, isCustom: false };
     }
-    if (preset === 'female') {
-      const f = sortBest(pool.filter(v => FEMALE_RE.test(v.name || '')));
-      if (f.length) return { voice: f[0], exactGender: true, isRobotVoice: false };
-    } else if (preset === 'male') {
-      const m = sortBest(pool.filter(v => MALE_RE.test(v.name || '')));
-      if (m.length) return { voice: m[0], exactGender: true, isRobotVoice: false };
+    if (meta.prefer === 'female') {
+      const f = sortBest(matchLang.filter(v => FEMALE_RE.test(v.name || '')));
+      if (f.length) return { voice: f[0], exactGender: true, isRobotVoice: false, isCustom: false };
+    } else if (meta.prefer === 'male') {
+      const m = sortBest(matchLang.filter(v => MALE_RE.test(v.name || '')));
+      if (m.length) return { voice: m[0], exactGender: true, isRobotVoice: false, isCustom: false };
     }
-    return { voice: sortBest(pool)[0], exactGender: false, isRobotVoice: false };
+    return { voice: sortBest(matchLang)[0], exactGender: false, isRobotVoice: false, isCustom: false };
   }
 
+  let lastVoiceSelectKey = '';
   function updateDetectedVoiceBadge(cfg) {
     const el = document.getElementById('spkVoiceDetected');
     if (!el) return;
     const langCode = resolveLangCode(cfg);
     const short = langCode.slice(0, 2);
+    const appLang = getAppLang();
     const voices = (window.speechSynthesis && window.speechSynthesis.getVoices) ? window.speechSynthesis.getVoices() : [];
     const sel = document.getElementById('spkVoiceSelect');
+
     if (sel) {
-      const langPool = voices.filter(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith(short));
-      const list = langPool.length ? langPool : voices;
       const curVal = cfg.voiceUri || '';
-      const opts = ['<option value="">Автоподбор голоса устройства</option>']
-        .concat(list.map(v => {
-          const val = String(v.voiceURI || v.name).replace(/"/g, '&quot;');
-          const lbl = `${v.name} (${v.lang || langCode})`.replace(/</g, '&lt;');
-          return `<option value="${val}"${(v.voiceURI || v.name) === curVal ? ' selected' : ''}>${lbl}</option>`;
-        }));
-      sel.innerHTML = opts.join('');
+      const selKey = `${short}|${appLang}|${voices.length}|${curVal}`;
+      // Only rebuild <select> when voices, language, or chosen URI actually changed (prevents iOS picker wheel closing during slider drags)
+      if (selKey !== lastVoiceSelectKey) {
+        lastVoiceSelectKey = selKey;
+        const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+        const langPool = voices.filter(v => normLang(v.lang).startsWith(short));
+        const otherPool = voices.filter(v => !normLang(v.lang).startsWith(short));
+        const autoLabel = appLang === 'uk' ? 'Автопідбір голосу пристрою' : (appLang === 'en' ? 'Auto-pick device voice' : 'Автоподбор голоса устройства');
+        const matchLbl = appLang === 'uk' ? `Голоси (${short.toUpperCase()})` : (appLang === 'en' ? `Voices (${short.toUpperCase()})` : `Голоса (${short.toUpperCase()})`);
+        const otherLbl = appLang === 'uk' ? 'Інші системні голоси' : (appLang === 'en' ? 'Other system voices' : 'Другие системные голоса');
+        const mkOpt = (v) => {
+          const val = v.voiceURI || v.name;
+          return `<option value="${esc(val)}"${val === curVal ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang || langCode)})</option>`;
+        };
+        const parts = [`<option value=""${curVal ? '' : ' selected'}>${autoLabel}</option>`];
+        if (langPool.length) parts.push(`<optgroup label="${esc(matchLbl)}">${langPool.map(mkOpt).join('')}</optgroup>`);
+        if (otherPool.length) parts.push(`<optgroup label="${esc(otherLbl)}">${otherPool.map(mkOpt).join('')}</optgroup>`);
+        sel.innerHTML = parts.join('');
+      }
     }
+
     const pick = pickSystemVoice(voices, langCode, cfg.voice, cfg.voiceUri);
-    if (cfg.voice === 'robot') {
-      const txt = pick.isRobotVoice && pick.voice
-        ? `${pick.voice.name} (${langCode})`
-        : (short === 'uk' ? `Синтез робота (${langCode})` : (short === 'en' ? `Robot synth (${langCode})` : `Синтез робота (${langCode})`));
-      el.textContent = txt;
+    const meta = VOICE_META[cfg.voice] || VOICE_META.male;
+    if (pick.isCustom && pick.voice) {
+      const manualTag = appLang === 'uk' ? 'вибрано вручну' : (appLang === 'en' ? 'manual' : 'выбран вручную');
+      const warn = pick.langMismatch
+        ? (appLang === 'uk' ? ' · інша мова голосу' : (appLang === 'en' ? ' · different voice language' : ' · другой язык голоса'))
+        : '';
+      el.textContent = `${pick.voice.name} (${pick.voice.lang || langCode}) · ${manualTag}${warn}`;
+      return;
+    }
+    if (meta.prefer === 'robot' && !pick.isRobotVoice) {
+      el.textContent = appLang === 'uk'
+        ? `Синтез: ${localizedVoiceLabel(cfg.voice)} (${langCode})`
+        : (appLang === 'en' ? `Synth: ${localizedVoiceLabel(cfg.voice)} (${langCode})` : `Синтез: ${localizedVoiceLabel(cfg.voice)} (${langCode})`);
       return;
     }
     if (pick.voice) {
-      const iosHint = (!pick.exactGender && cfg.voice === 'male' && (short === 'ru' || short === 'uk'))
-        ? (short === 'uk'
-            ? ' · на iOS є лише жіночий голос (спроба знизити тон)'
-            : ' · на iOS установлен только женский — скачайте «Юрий» в Настройки → Универсальный доступ → Устный контент → Голоса')
-        : (pick.exactGender ? '' : (short === 'en' ? ' · pitch shift' : ' · коррекция тона'));
-      const toneNote = iosHint;
+      const toneNote = pick.exactGender
+        ? ''
+        : (meta.prefer === 'male' && (short === 'ru' || short === 'uk')
+            ? (appLang === 'uk' ? ' · зниження тону' : (appLang === 'en' ? ' · lowered pitch' : ' · коррекция тона (снижен)'))
+            : (appLang === 'uk' ? ' · корекція тону' : (appLang === 'en' ? ' · pitch shift' : ' · коррекция тона')));
       el.textContent = `${pick.voice.name} (${pick.voice.lang || langCode})${toneNote}`;
     } else {
-      el.textContent = short === 'uk' ? `Системний голос (${langCode})` : (short === 'en' ? `System voice (${langCode})` : `Системный голос (${langCode})`);
+      el.textContent = appLang === 'uk'
+        ? `Системний голос (${langCode})`
+        : (appLang === 'en' ? `System voice (${langCode})` : `Системный голос (${langCode})`);
     }
   }
 
   function renderSpkCfg() {
     const cfg = loadSpkCfg();
+    const appLang = getAppLang();
     const badge = document.getElementById('spkVoiceBadge');
-    if (badge) badge.textContent = VOICE_META[cfg.voice].label;
-    ['male', 'female', 'robot'].forEach(v => {
+    if (badge) badge.textContent = localizedVoiceLabel(cfg.voice);
+    VOICE_KEYS.forEach(v => {
       const b = document.getElementById('spkV-' + v);
-      if (b) b.classList.toggle('active', cfg.voice === v);
+      if (b) {
+        b.classList.toggle('active', cfg.voice === v);
+        b.textContent = localizedVoiceLabel(v);
+      }
     });
     const vr = document.getElementById('spkVolRange');
     const vv = document.getElementById('spkVolVal');
@@ -11076,18 +11330,18 @@ renderMyPresetUI();
     });
     const ch = document.getElementById('spkChimeBtn');
     if (ch) {
-      ch.textContent = cfg.chime ? 'Вкл' : 'Выкл';
+      ch.textContent = cfg.chime ? (appLang === 'uk' ? 'Увімк' : (appLang === 'en' ? 'On' : 'Вкл')) : (appLang === 'uk' ? 'Вимк' : (appLang === 'en' ? 'Off' : 'Выкл'));
       ch.classList.toggle('is-on', !!cfg.chime);
     }
     const ph = document.getElementById('spkPhoneBtn');
     if (ph) {
-      ph.textContent = cfg.playOnPhone ? 'Вкл' : 'Выкл';
+      ph.textContent = cfg.playOnPhone ? (appLang === 'uk' ? 'Увімк' : (appLang === 'en' ? 'On' : 'Вкл')) : (appLang === 'uk' ? 'Вимк' : (appLang === 'en' ? 'Off' : 'Выкл'));
       ph.classList.toggle('is-on', !!cfg.playOnPhone);
     }
     updateDetectedVoiceBadge(cfg);
   }
 
-  function playMegaphoneChime(vol, isRobot) {
+  function playMegaphoneChime(vol, mode) {
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
@@ -11095,23 +11349,46 @@ renderMyPresetUI();
       const now = ctx.currentTime;
       const g = ctx.createGain();
       g.gain.setValueAtTime(0.001, now);
-      g.gain.linearRampToValueAtTime(Math.max(0.05, vol * (isRobot ? 0.16 : 0.22)), now + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.001, now + (isRobot ? 0.19 : 0.26));
+      const dur = mode === 'radio' ? 0.22 : (mode === 'cyber' ? 0.28 : (mode === 'soft' ? 0.18 : 0.25));
+      g.gain.linearRampToValueAtTime(Math.max(0.04, vol * (mode === 'soft' ? 0.12 : 0.20)), now + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
       g.connect(ctx.destination);
       const o = ctx.createOscillator();
-      o.type = isRobot ? 'square' : 'triangle';
-      if (isRobot) {
+      if (mode === 'robot' || mode === true) {
+        o.type = 'square';
         o.frequency.setValueAtTime(520, now);
         o.frequency.setValueAtTime(340, now + 0.06);
         o.frequency.setValueAtTime(680, now + 0.12);
+      } else if (mode === 'bass') {
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(180, now);
+        o.frequency.exponentialRampToValueAtTime(110, now + 0.22);
+      } else if (mode === 'radio') {
+        o.type = 'square';
+        o.frequency.setValueAtTime(1180, now);
+        o.frequency.setValueAtTime(920, now + 0.07);
+        o.frequency.setValueAtTime(1180, now + 0.14);
+      } else if (mode === 'guard') {
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(480, now);
+        o.frequency.setValueAtTime(360, now + 0.12);
+      } else if (mode === 'cyber') {
+        o.type = 'sine';
+        o.frequency.setValueAtTime(540, now);
+        o.frequency.exponentialRampToValueAtTime(1420, now + 0.18);
+      } else if (mode === 'soft') {
+        o.type = 'sine';
+        o.frequency.setValueAtTime(523, now);
+        o.frequency.setValueAtTime(659, now + 0.08);
       } else {
+        o.type = 'triangle';
         o.frequency.setValueAtTime(660, now);
         o.frequency.setValueAtTime(880, now + 0.11);
       }
       o.connect(g);
       o.start(now);
-      o.stop(now + (isRobot ? 0.20 : 0.27));
-      setTimeout(() => { try { ctx.close(); } catch (_) {} }, 350);
+      o.stop(now + dur + 0.02);
+      setTimeout(() => { try { ctx.close(); } catch (_) {} }, 380);
     } catch (_) {}
   }
 
@@ -11133,7 +11410,7 @@ renderMyPresetUI();
       cb(window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : []);
     };
     try { window.speechSynthesis.addEventListener('voiceschanged', finish); } catch (_) {}
-    setTimeout(finish, 220);
+    setTimeout(finish, 260);
   }
 
   function speakPreview(text, btnEl) {
@@ -11153,12 +11430,11 @@ renderMyPresetUI();
       getVoicesReady((voices) => {
         const pick = pickSystemVoice(voices, langCode, cfg.voice, cfg.voiceUri);
         updateDetectedVoiceBadge(cfg);
-        const usePitch = pick.exactGender ? meta.pitch : meta.fallbackPitch;
+        const usePitch = (pick.isCustom || pick.exactGender) ? meta.pitch : meta.fallbackPitch;
         const useRate = Math.max(0.5, Math.min(2.0, cfg.rate * meta.rateMul));
         const useVol = Math.max(0.1, Math.min(1.0, cfg.volume / 100));
 
-        // For Robot mode without a native robot voice, segment phrase into crisp robotic chunks
-        const chunks = (cfg.voice === 'robot' && !pick.isRobotVoice)
+        const chunks = (meta.chunk && !pick.isRobotVoice)
           ? spokenText.split(/\s+/).filter(Boolean).reduce((acc, w) => {
               if (!acc.length || (acc[acc.length - 1] + ' ' + w).length > 14) acc.push(w);
               else acc[acc.length - 1] += ' ' + w;
@@ -11177,7 +11453,7 @@ renderMyPresetUI();
           let idx = 0;
           const runChunk = () => {
             if (idx >= chunks.length) {
-              if (left > 0) setTimeout(runRepeat, cfg.voice === 'robot' ? 300 : 240);
+              if (left > 0) setTimeout(runRepeat, meta.chunk ? 300 : 220);
               else {
                 if (btnEl) btnEl.classList.remove('is-testing');
                 setStatus('Готов', '');
@@ -11185,13 +11461,13 @@ renderMyPresetUI();
               return;
             }
             const u = new SpeechSynthesisUtterance(chunks[idx++]);
-            u.lang = langCode;
+            u.lang = (pick.isCustom && pick.voice && pick.voice.lang) ? pick.voice.lang : langCode;
             if (pick.voice) u.voice = pick.voice;
             u.volume = useVol;
             u.rate = useRate;
             u.pitch = usePitch;
             u.onend = () => {
-              if (idx < chunks.length) setTimeout(runChunk, cfg.voice === 'robot' ? 65 : 20);
+              if (idx < chunks.length) setTimeout(runChunk, meta.chunk ? 65 : 20);
               else runChunk();
             };
             u.onerror = () => {
@@ -11207,8 +11483,8 @@ renderMyPresetUI();
     };
 
     if (cfg.chime) {
-      playMegaphoneChime(cfg.volume / 100, cfg.voice === 'robot');
-      setTimeout(startSpeech, cfg.voice === 'robot' ? 210 : 260);
+      playMegaphoneChime(cfg.volume / 100, meta.chime || 'megaphone');
+      setTimeout(startSpeech, meta.chime === 'soft' ? 190 : 240);
     } else {
       startSpeech();
     }
@@ -11217,11 +11493,18 @@ renderMyPresetUI();
   window.setSpeakerVoice = function(v) {
     if (!VOICE_META[v]) return;
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (_) {}
-    const cfg = loadSpkCfg(); cfg.voice = v; cfg.voiceUri = ''; saveSpkCfg(cfg); renderSpkCfg();
-    if (typeof toast === 'function') toast('Голос: ' + VOICE_META[v].label);
+    const cfg = loadSpkCfg();
+    cfg.voice = v;
+    cfg.voiceUri = ''; // Reset manual override so auto-picker assigns best device voice for this preset
+    saveSpkCfg(cfg);
+    renderSpkCfg();
+    if (typeof toast === 'function') toast('Голос: ' + localizedVoiceLabel(v));
   };
   window.setSpeakerVoiceUri = function(uri) {
-    const cfg = loadSpkCfg(); cfg.voiceUri = uri || ''; saveSpkCfg(cfg); renderSpkCfg();
+    const cfg = loadSpkCfg();
+    cfg.voiceUri = uri || '';
+    saveSpkCfg(cfg);
+    renderSpkCfg();
   };
   window.setSpeakerVol = function(v) {
     const cfg = loadSpkCfg(); cfg.volume = Math.max(20, Math.min(100, parseInt(v, 10) || 80)); saveSpkCfg(cfg); renderSpkCfg();
@@ -11233,7 +11516,14 @@ renderMyPresetUI();
     const cfg = loadSpkCfg(); cfg.repeat = [1, 2, 3].includes(n) ? n : 1; saveSpkCfg(cfg); renderSpkCfg();
   };
   window.setSpeakerLang = function(l) {
-    const cfg = loadSpkCfg(); cfg.lang = ['auto', 'ru', 'uk', 'en'].includes(l) ? l : 'auto'; saveSpkCfg(cfg); renderSpkCfg();
+    const next = ['auto', 'ru', 'uk', 'en'].includes(l) ? l : 'auto';
+    const cfg = loadSpkCfg();
+    if (cfg.lang !== next) {
+      cfg.lang = next;
+      cfg.voiceUri = ''; // Clear voiceUri from previous language so voice matches new language
+    }
+    saveSpkCfg(cfg);
+    renderSpkCfg();
   };
   window.toggleSpeakerChime = function() {
     const cfg = loadSpkCfg(); cfg.chime = !cfg.chime; saveSpkCfg(cfg); renderSpkCfg();
@@ -11260,6 +11550,24 @@ renderMyPresetUI();
     speakPreview(raw, document.getElementById('spkTestBtn'));
   };
 
+  function buildTtsPayload(text, cfg, langCode) {
+    const meta = VOICE_META[cfg.voice] || VOICE_META.male;
+    return {
+      cmd:'external_speaker',
+      action:'tts',
+      text,
+      voice: cfg.voice,
+      voice_uri: cfg.voiceUri || '',
+      volume: cfg.volume,
+      rate: Math.max(0.5, Math.min(2.0, +(cfg.rate * meta.rateMul).toFixed(2))),
+      pitch: meta.pitch,
+      repeat: cfg.repeat,
+      chime: cfg.chime,
+      chime_type: meta.chime || 'megaphone',
+      lang: langCode
+    };
+  }
+
   window.sendSpeakerTts = function() {
     const inp = document.getElementById('inpSpkText');
     const raw = (inp && inp.value || '').trim();
@@ -11270,25 +11578,11 @@ renderMyPresetUI();
     const cfg = loadSpkCfg();
     const langCode = resolveLangCode(cfg);
     const text = localizeSpeakerPhrase(raw, langCode);
-    const meta = VOICE_META[cfg.voice] || VOICE_META.male;
     setStatus('Озвучка', 'online');
     if (typeof sendNow === 'function') {
-      sendNow({
-        cmd:'external_speaker',
-        action:'tts',
-        text,
-        voice: cfg.voice,
-        volume: cfg.volume,
-        rate: cfg.rate,
-        pitch: meta.pitch,
-        repeat: cfg.repeat,
-        chime: cfg.chime,
-        lang: langCode
-      }, 'Динамик: ' + text.slice(0, 22));
+      sendNow(buildTtsPayload(text, cfg, langCode), 'Динамик: ' + text.slice(0, 22));
     }
-    if (cfg.playOnPhone) {
-      speakPreview(text, null);
-    }
+    if (cfg.playOnPhone) speakPreview(text, null);
     if (inp) inp.value = '';
   };
 
@@ -11296,26 +11590,16 @@ renderMyPresetUI();
     const cfg = loadSpkCfg();
     const langCode = resolveLangCode(cfg);
     const text = localizeSpeakerPhrase(rawText, langCode);
-    const meta = VOICE_META[cfg.voice] || VOICE_META.male;
     setStatus('Озвучка', 'online');
     if (typeof sendNow === 'function') {
-      sendNow({
-        cmd:'external_speaker',
-        action:'tts',
-        text,
-        voice: cfg.voice,
-        volume: cfg.volume,
-        rate: cfg.rate,
-        pitch: meta.pitch,
-        repeat: cfg.repeat,
-        chime: cfg.chime,
-        lang: langCode
-      }, 'Динамик: ' + text);
+      sendNow(buildTtsPayload(text, cfg, langCode), 'Динамик: ' + text);
     }
-    if (cfg.playOnPhone) {
-      speakPreview(text, null);
-    }
+    if (cfg.playOnPhone) speakPreview(text, null);
   };
+
+  // Expose internal helpers for verification/diagnostics
+  window.__spkPickVoice = pickSystemVoice;
+  window.__spkVoiceKeys = VOICE_KEYS;
 
   // Refresh detected voice name when OS finishes loading voices
   if ('speechSynthesis' in window && window.speechSynthesis.addEventListener) {
@@ -12946,41 +13230,49 @@ renderMyPresetUI();
 </script>
 
 
-<!-- Service Log Manual Entry Modal -->
-<div id="svcModal" class="modal" onclick="if(event.target===this)closeSvcModal()">
-  <div class="modal-box" style="max-height:86vh;overflow-y:auto">
-    <h3>Новая запись в журнал</h3>
-    <div class="seg-row" style="grid-template-columns:1fr 1fr;margin-bottom:10px">
-      <button id="svcTypeReg" type="button" class="seg-btn active" onclick="setSvcFormKind('reglament')">Регламент</button>
-      <button id="svcTypeRep" type="button" class="seg-btn" onclick="setSvcFormKind('repair')">Ремонт</button>
+<!-- Service Log Manual Entry Modal (iOS keyboard-safe, scrollable, sticky footer) -->
+<div id="svcModal" class="modal svc-modal-overlay" onclick="if(event.target===this)closeSvcModal()">
+  <div id="svcModalBox" class="modal-box svc-modal-box">
+    <div class="svc-modal-head">
+      <h3>Новая запись в журнал</h3>
+      <button type="button" class="svc-modal-x" onclick="closeSvcModal()" aria-label="Закрыть">×</button>
     </div>
-    <div class="mp-field" style="margin-bottom:8px">
-      <label>Работа из регламента Zeekr 7X (или своя ниже)</label>
-      <select id="svcPresetSel" class="inp" onchange="onSvcPresetPick(this.value)"></select>
-    </div>
-    <div class="mp-field" style="margin-bottom:8px">
-      <label>Название работы</label>
-      <input id="svcInpTitle" class="inp" placeholder="Напр.: Замена тормозной жидкости DOT 4">
-    </div>
-    <div class="mp-grid">
-      <div class="mp-field">
-        <label>Дата</label>
-        <input id="svcInpDate" class="inp" type="date">
+    <div class="svc-modal-scroll">
+      <div class="seg-row" style="grid-template-columns:1fr 1fr;margin-bottom:10px">
+        <button id="svcTypeReg" type="button" class="seg-btn active" onclick="setSvcFormKind('reglament')">Регламент</button>
+        <button id="svcTypeRep" type="button" class="seg-btn" onclick="setSvcFormKind('repair')">Ремонт</button>
       </div>
-      <div class="mp-field">
-        <label>Пробег (км)</label>
-        <input id="svcInpKm" class="inp" type="number" inputmode="numeric" placeholder="0">
+      <div class="mp-field" style="margin-bottom:8px">
+        <label>Работа из регламента Zeekr 7X (или своя ниже)</label>
+        <select id="svcPresetSel" class="inp" onchange="onSvcPresetPick(this.value)"></select>
+      </div>
+      <div class="mp-field" style="margin-bottom:8px">
+        <label>Название работы</label>
+        <input id="svcInpTitle" class="inp" placeholder="Напр.: Замена тормозной жидкости DOT 4">
+      </div>
+      <div class="mp-grid">
+        <div class="mp-field">
+          <label>Дата</label>
+          <input id="svcInpDate" class="inp" type="date">
+        </div>
+        <div class="mp-field">
+          <label>Пробег (км)</label>
+          <input id="svcInpKm" class="inp" type="number" inputmode="numeric" placeholder="0">
+        </div>
+      </div>
+      <div class="mp-field" style="margin-bottom:8px">
+        <label>Стоимость (грн, необязательно)</label>
+        <div class="svc-cost-wrap">
+          <input id="svcInpCost" class="inp" type="text" inputmode="decimal" placeholder="Напр.: 3500">
+          <span class="svc-cost-unit">грн</span>
+        </div>
+      </div>
+      <div class="mp-field" style="margin-bottom:6px">
+        <label>Заметка / СТО / артикул</label>
+        <input id="svcInpNote" class="inp" placeholder="Напр.: Масло e-drive, шайба 18.3x23.77 мм">
       </div>
     </div>
-    <div class="mp-field" style="margin-bottom:8px">
-      <label>Стоимость (необязательно)</label>
-      <input id="svcInpCost" class="inp" placeholder="Напр.: 3500 грн">
-    </div>
-    <div class="mp-field" style="margin-bottom:12px">
-      <label>Заметка / СТО / артикул</label>
-      <input id="svcInpNote" class="inp" placeholder="Напр.: Масло e-drive, шайба 18.3x23.77 мм">
-    </div>
-    <div class="modal-actions" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div class="modal-actions svc-modal-foot">
       <button type="button" class="action-btn filled-green" style="width:100%" onclick="saveSvcForm()">Сохранить</button>
       <button type="button" class="action-btn" style="width:100%" onclick="closeSvcModal()">Отмена</button>
     </div>
@@ -13109,11 +13401,21 @@ renderMyPresetUI();
     return rec;
   };
 
-  window.deleteServiceEntry = function(id) {
-    const next = loadLog().filter(e => e.id !== id);
+  window.deleteServiceEntry = async function(id) {
+    const log = loadLog();
+    const item = log.find(e => e.id === id);
+    if (!item) return;
+    const label = `удалить запись «${item.title}» (${item.date || 'без даты'})`;
+    const ok = (typeof askConfirm === 'function') ? await askConfirm(label) : true;
+    if (!ok) {
+      if (typeof toast === 'function') toast('Удаление отменено');
+      return;
+    }
+    const next = log.filter(e => e.id !== id);
     saveLog(next);
     window.renderServiceView();
     window.updateSvcEntrySub();
+    if (typeof toast === 'function') toast('Запись удалена');
   };
 
   window.setSvcSevere = function(val) {
@@ -13386,57 +13688,178 @@ renderMyPresetUI();
     }
     if (kNext) kNext.textContent = nextShort;
 
+    const parseUah = (val) => {
+      if (val === null || val === undefined || val === '') return 0;
+      const s = String(val).replace(/\s+/g, '').replace(',', '.');
+      const m = s.match(/\d+(?:\.\d+)?/);
+      const n = m ? parseFloat(m[0]) : 0;
+      return isFinite(n) ? n : 0;
+    };
+    const fmtUah = (n) => `${Math.round(n || 0).toLocaleString('ru-RU')} грн`;
+    const MONTHS_RU = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+    const fmtMonthKey = (dStr) => {
+      if (!dStr || !/^\d{4}-\d{2}/.test(dStr)) return 'Без даты';
+      const [y, m] = dStr.split('-');
+      const mi = parseInt(m, 10) - 1;
+      return `${MONTHS_RU[mi] || m} ${y}`;
+    };
+
+    const dateMode = window.__svcDateMode || 'all';
+    const sortDir = window.__svcSortDir || 'desc';
+    const fromVal = (document.getElementById('svcDateFrom') || {}).value || '';
+    const toVal = (document.getElementById('svcDateTo') || {}).value || '';
+
     ['all','reglament','repair'].forEach(f => {
       const id = f === 'all' ? 'svcFltAll' : (f === 'reglament' ? 'svcFltReg' : 'svcFltRep');
       const b = document.getElementById(id);
       if (b) b.classList.toggle('active', curFilter === f);
     });
+    ['all','month','year','custom'].forEach(m => {
+      const id = m === 'all' ? 'svcDateAll' : (m === 'month' ? 'svcDateMonth' : (m === 'year' ? 'svcDateYear' : 'svcDateCustom'));
+      const b = document.getElementById(id);
+      if (b) b.classList.toggle('active', dateMode === m);
+    });
+    const rangeRow = document.getElementById('svcDateRangeRow');
+    if (rangeRow) rangeRow.style.display = dateMode === 'custom' ? 'grid' : 'none';
+    const sortBtn = document.getElementById('svcSortBtn');
+    if (sortBtn) sortBtn.textContent = sortDir === 'desc' ? 'Новые ↓' : 'Старые ↑';
+
+    const nowDate = new Date();
+    const curYM = `${nowDate.getFullYear()}-${String(nowDate.getMonth() + 1).padStart(2, '0')}`;
+    const curY = `${nowDate.getFullYear()}`;
+
+    const filtered = log.filter(e => {
+      if (curFilter !== 'all' && e.kind !== curFilter) return false;
+      const d = String(e.date || '');
+      if (dateMode === 'month') return d.startsWith(curYM);
+      if (dateMode === 'year') return d.startsWith(curY);
+      if (dateMode === 'custom') {
+        if (fromVal && d && d < fromVal) return false;
+        if (toVal && d && d > toVal) return false;
+        if ((fromVal || toVal) && !d) return false;
+      }
+      return true;
+    }).sort((a, b) => {
+      const da = String(a.date || '');
+      const db = String(b.date || '');
+      if (da !== db) return sortDir === 'desc' ? (db > da ? 1 : -1) : (da > db ? 1 : -1);
+      return sortDir === 'desc' ? ((b.km || 0) - (a.km || 0)) : ((a.km || 0) - (b.km || 0));
+    });
+
+    // Update UAH Statistics Card over currently filtered entries
+    let sumTotal = 0, sumReg = 0, sumRep = 0, paidCount = 0;
+    let minKm = Infinity, maxKm = -Infinity;
+    filtered.forEach(e => {
+      const u = parseUah(e.cost);
+      if (u > 0) paidCount++;
+      sumTotal += u;
+      if (e.kind === 'repair') sumRep += u; else sumReg += u;
+      const km = Number(e.km || 0);
+      if (km > 0) { minKm = Math.min(minKm, km); maxKm = Math.max(maxKm, km); }
+    });
+    const avg = paidCount > 0 ? sumTotal / paidCount : 0;
+    const pctReg = sumTotal > 0 ? Math.round((sumReg / sumTotal) * 100) : 0;
+    const pctRep = sumTotal > 0 ? (100 - pctReg) : 0;
+    const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    const cntWord = (n) => (n % 10 === 1 && n % 100 !== 11) ? 'запись' : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 'записи' : 'записей');
+    setT('svcStatCount', `${filtered.length} ${cntWord(filtered.length)}`);
+    setT('svcStatTotal', fmtUah(sumTotal));
+    setT('svcStatReg', fmtUah(sumReg));
+    setT('svcStatRep', fmtUah(sumRep));
+    setT('svcStatAvg', fmtUah(avg));
+    setT('svcSplitLblReg', `Регламент: ${pctReg}%`);
+    setT('svcSplitLblRep', `Ремонт: ${pctRep}%`);
+    const brReg = document.getElementById('svcSplitReg'); if (brReg) brReg.style.width = `${pctReg}%`;
+    const brRep = document.getElementById('svcSplitRep'); if (brRep) brRep.style.width = `${pctRep}%`;
+    const curOdo = getCarOdo();
+    const effMax = curOdo > maxKm ? curOdo : maxKm;
+    const spanKm = (isFinite(minKm) && effMax > minKm) ? (effMax - minKm) : 0;
+    setT('svcStatPerKm', (sumTotal > 0 && spanKm > 0) ? `грн/км: ${(sumTotal / spanKm).toFixed(2)}` : 'грн/км: —');
 
     const list = document.getElementById('svcLogList');
     if (list) {
       list.innerHTML = '';
-      const filtered = curFilter === 'all' ? log : log.filter(e => e.kind === curFilter);
       if (!filtered.length) {
         const em = document.createElement('div');
         em.className = 'svc-empty';
-        em.textContent = 'Записей пока нет. Нажмите «+ Запись» или введите текст выше.';
+        em.textContent = log.length
+          ? 'По выбранному фильтру записей нет.'
+          : 'Записей пока нет. Нажмите «+ Запись» или введите текст выше.';
         list.appendChild(em);
       } else {
+        // Group entries cleanly by Month + Year with monthly subtotal in UAH
+        const groups = [];
+        const gMap = new Map();
         filtered.forEach(e => {
-          const it = document.createElement('div');
-          it.className = 'svc-log-item';
-          const top = document.createElement('div');
-          top.className = 'svc-log-top';
-          const badge = document.createElement('span');
-          badge.className = 'svc-badge ' + e.kind;
-          badge.textContent = e.kind === 'repair' ? 'Ремонт' : 'Регламент';
-          const del = document.createElement('button');
-          del.type = 'button';
-          del.className = 'svc-log-del';
-          del.textContent = '×';
-          del.onclick = () => window.deleteServiceEntry(e.id);
-          top.appendChild(badge);
-          top.appendChild(del);
-          it.appendChild(top);
-
-          const ti = document.createElement('div');
-          ti.className = 'svc-log-title';
-          ti.textContent = e.title;
-          it.appendChild(ti);
-
-          const meta = document.createElement('div');
-          meta.className = 'svc-log-meta';
-          const parts = [e.date, e.km ? `${Number(e.km).toLocaleString('ru-RU')} км` : '', e.cost].filter(Boolean);
-          meta.textContent = parts.join(' · ');
-          it.appendChild(meta);
-
-          if (e.note) {
-            const nt = document.createElement('div');
-            nt.className = 'svc-log-note';
-            nt.textContent = e.note;
-            it.appendChild(nt);
+          const gk = fmtMonthKey(e.date);
+          if (!gMap.has(gk)) {
+            const grp = { label: gk, items: [], total: 0 };
+            gMap.set(gk, grp);
+            groups.push(grp);
           }
-          list.appendChild(it);
+          const grp = gMap.get(gk);
+          grp.items.push(e);
+          grp.total += parseUah(e.cost);
+        });
+
+        groups.forEach(grp => {
+          const hdr = document.createElement('div');
+          hdr.className = 'svc-month-hdr';
+          const hl = document.createElement('span');
+          hl.textContent = `${grp.label} · ${grp.items.length}`;
+          const hr = document.createElement('span');
+          hr.textContent = grp.total > 0 ? fmtUah(grp.total) : 'без суммы';
+          hdr.appendChild(hl);
+          hdr.appendChild(hr);
+          list.appendChild(hdr);
+
+          grp.items.forEach(e => {
+            const it = document.createElement('div');
+            it.className = 'svc-log-item';
+            const top = document.createElement('div');
+            top.className = 'svc-log-top';
+            const badge = document.createElement('span');
+            badge.className = 'svc-badge ' + e.kind;
+            badge.textContent = e.kind === 'repair' ? 'Ремонт' : 'Регламент';
+            const right = document.createElement('div');
+            right.className = 'svc-log-right';
+            const costNum = parseUah(e.cost);
+            if (costNum > 0) {
+              const cp = document.createElement('span');
+              cp.className = 'svc-log-cost';
+              cp.textContent = fmtUah(costNum);
+              right.appendChild(cp);
+            }
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'svc-log-del';
+            del.setAttribute('aria-label', 'Удалить');
+            del.textContent = '×';
+            del.onclick = () => window.deleteServiceEntry(e.id);
+            right.appendChild(del);
+            top.appendChild(badge);
+            top.appendChild(right);
+            it.appendChild(top);
+
+            const ti = document.createElement('div');
+            ti.className = 'svc-log-title';
+            ti.textContent = e.title;
+            it.appendChild(ti);
+
+            const meta = document.createElement('div');
+            meta.className = 'svc-log-meta';
+            const parts = [e.date || 'Без даты', e.km ? `${Number(e.km).toLocaleString('ru-RU')} км` : ''].filter(Boolean);
+            meta.textContent = parts.join(' · ');
+            it.appendChild(meta);
+
+            if (e.note) {
+              const nt = document.createElement('div');
+              nt.className = 'svc-log-note';
+              nt.textContent = e.note;
+              it.appendChild(nt);
+            }
+            list.appendChild(it);
+          });
         });
       }
     }
@@ -13445,6 +13868,82 @@ renderMyPresetUI();
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { window.updateSvcEntrySub(); });
   else window.updateSvcEntrySub();
+})();
+</script>
+
+<script>
+(function initSvcProUX(){
+  window.__svcDateMode = 'all';
+  window.__svcSortDir = 'desc';
+
+  window.setSvcDateMode = function(mode) {
+    window.__svcDateMode = mode || 'all';
+    if (typeof window.renderServiceView === 'function') window.renderServiceView();
+  };
+  window.onSvcDateRangeChange = function() {
+    if (typeof window.renderServiceView === 'function') window.renderServiceView();
+  };
+  window.toggleSvcSort = function() {
+    window.__svcSortDir = (window.__svcSortDir === 'desc') ? 'asc' : 'desc';
+    if (typeof window.renderServiceView === 'function') window.renderServiceView();
+  };
+
+  // Keep #svcModal cleanly scrollable above iOS software keyboard via visualViewport
+  function syncSvcModalViewport() {
+    const modal = document.getElementById('svcModal');
+    const box = document.getElementById('svcModalBox');
+    if (!modal || !box || !modal.classList.contains('open')) return;
+    const vv = window.visualViewport;
+    if (vv) {
+      const h = Math.max(220, Math.round(vv.height - 20));
+      box.style.maxHeight = h + 'px';
+      modal.style.height = Math.round(vv.height) + 'px';
+      modal.style.top = Math.round(vv.offsetTop || 0) + 'px';
+      modal.style.bottom = 'auto';
+    } else {
+      box.style.maxHeight = 'calc(100dvh - 28px)';
+      modal.style.height = '';
+      modal.style.top = '';
+      modal.style.bottom = '';
+    }
+  }
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncSvcModalViewport);
+    window.visualViewport.addEventListener('scroll', syncSvcModalViewport);
+  }
+  window.addEventListener('resize', syncSvcModalViewport);
+
+  // Hook open/close to reset viewport styles cleanly
+  const origOpen = window.openSvcModal;
+  if (typeof origOpen === 'function') {
+    window.openSvcModal = function() {
+      const r = origOpen.apply(this, arguments);
+      setTimeout(syncSvcModalViewport, 40);
+      return r;
+    };
+  }
+  const origClose = window.closeSvcModal;
+  if (typeof origClose === 'function') {
+    window.closeSvcModal = function() {
+      const modal = document.getElementById('svcModal');
+      const box = document.getElementById('svcModalBox');
+      if (box) box.style.maxHeight = '';
+      if (modal) { modal.style.height = ''; modal.style.top = ''; modal.style.bottom = ''; }
+      return origClose.apply(this, arguments);
+    };
+  }
+
+  // Smoothly scroll focused input into view inside the modal
+  const scrollArea = document.querySelector('#svcModal .svc-modal-scroll');
+  if (scrollArea) {
+    scrollArea.addEventListener('focusin', (e) => {
+      setTimeout(() => {
+        syncSvcModalViewport();
+        try { e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (_) {}
+      }, 220);
+    });
+  }
 })();
 </script>
 </body>
