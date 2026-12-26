@@ -3599,14 +3599,14 @@ body.density-large .c-ring > svg:not(.hold-ring-svg){width:27px !important;heigh
 
 /* === Gemini AI Bottom Button & Modal (v12.71) === */
 .nav.nav-with-gemini{
-  grid-template-columns:repeat(6,1fr) !important;
+  grid-template-columns:repeat(7,1fr) !important;
   align-items:center !important;
-  padding:6px 5px !important;
+  padding:6px 4px !important;
   overflow:visible !important;
 }
 .nav.nav-with-gemini .nav-btn{
-  padding:7px 1px 5px !important;
-  font-size:9px !important;
+  padding:7px 0 5px !important;
+  font-size:8.2px !important;
   letter-spacing:-0.1px;
   min-width:0;
 }
@@ -3629,12 +3629,12 @@ body.density-large .c-ring > svg:not(.hold-ring-svg){width:27px !important;heigh
 }
 .nav-gemini-btn{
   position:relative;
-  width:46px;
-  height:46px;
+  width:38px;
+  height:38px;
   border-radius:50%;
   border:1.5px solid rgba(255,255,255,0.48);
   padding:0;
-  margin-top:-10px;
+  margin:0 auto;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -3652,11 +3652,32 @@ body.density-large .c-ring > svg:not(.hold-ring-svg){width:27px !important;heigh
   transform:scale(0.92);
 }
 .nav-gemini-btn svg{
-  width:24px !important;
-  height:24px !important;
+  width:22px !important;
+  height:22px !important;
+  display:block !important;
+  margin:0 !important;
   filter:drop-shadow(0 1px 3px rgba(0,0,0,0.28));
   position:relative;
   z-index:2;
+}
+.gem-badge svg{
+  width:19px !important;
+  height:19px !important;
+  display:block !important;
+  margin:0 !important;
+}
+.gem-icon-btn.is-voice-on{
+  background:rgba(52,211,153,0.24) !important;
+  border-color:rgba(110,231,183,0.75) !important;
+  color:#d1fae5 !important;
+}
+.gem-icon-btn.is-speaking{
+  box-shadow:0 0 0 3px rgba(52,211,153,0.38),0 0 14px rgba(52,211,153,0.55) !important;
+  animation:gemSpeakPulse 1s ease-in-out infinite;
+}
+@keyframes gemSpeakPulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.07);}
 }
 .gem-btn-ring{
   position:absolute;
@@ -3985,6 +4006,95 @@ body.density-large .c-ring > svg:not(.hold-ring-svg){width:27px !important;heigh
 .gem-send-btn:active{transform:scale(0.93);}
 .gem-send-btn svg{width:18px;height:18px;}
 
+
+/* === v12.74 SERVICE LOG (ЖУРНАЛ ТО И РЕМОНТОВ) === */
+.svc-entry-row{display:flex;align-items:center;gap:12px;}
+.svc-entry-ico{
+  width:42px;height:42px;border-radius:14px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--accent-bg,rgba(52,211,153,0.22));
+  border:1px solid var(--accent-rim,rgba(167,243,208,0.65));
+  color:#f8fafc;
+}
+.svc-entry-ico svg{width:20px;height:20px;}
+.svc-entry-txt{flex:1;min-width:0;}
+.svc-entry-title{font-size:14.5px;font-weight:800;color:#f8fafc;}
+.svc-entry-sub{font-size:11px;color:rgba(255,255,255,0.66);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.svc-entry-arrow{font-size:24px;color:rgba(255,255,255,0.5);line-height:1;}
+
+.svc-top-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;}
+.svc-main-title{font-size:17px;font-weight:800;color:#f8fafc;}
+.svc-add-pill{
+  background:var(--accent-bg,rgba(52,211,153,0.34)) !important;
+  border-color:var(--accent-rim,rgba(167,243,208,0.88)) !important;
+  color:#ffffff !important;font-weight:700 !important;
+}
+.svc-kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.svc-kpi{
+  padding:9px 8px;border-radius:14px;text-align:center;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);
+}
+.svc-kpi-lbl{display:block;font-size:9.5px;color:rgba(255,255,255,0.62);margin-bottom:3px;font-weight:600;}
+.svc-kpi b{display:block;font-size:12.5px;font-weight:800;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+.svc-ai-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:stretch;}
+.svc-ai-inp{margin-bottom:0 !important;}
+.svc-ai-btn{padding:0 14px !important;white-space:nowrap !important;min-height:40px !important;}
+.svc-ai-hint{font-size:10px;color:rgba(255,255,255,0.58);margin-top:6px;line-height:1.35;}
+
+.svc-cond-wrap{display:flex;gap:5px;}
+.svc-cond-wrap .pill.active{
+  background:var(--accent-bg,rgba(52,211,153,0.34)) !important;
+  border-color:var(--accent-rim,rgba(167,243,208,0.85)) !important;
+  color:#fff !important;
+}
+.svc-reg-list{display:flex;flex-direction:column;gap:8px;}
+.svc-reg-item{
+  padding:10px 10px 9px;border-radius:14px;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.11);
+}
+.svc-reg-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+.svc-reg-name{font-size:12px;font-weight:700;color:#f8fafc;line-height:1.25;}
+.svc-reg-meta{font-size:10px;color:rgba(255,255,255,0.62);margin-top:2px;line-height:1.25;}
+.svc-reg-btn{
+  flex-shrink:0;width:28px;height:28px;border-radius:9px;
+  border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.08);
+  color:#f8fafc;font-size:16px;font-weight:700;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+}
+.svc-prog{
+  height:5px;border-radius:999px;background:rgba(255,255,255,0.10);
+  overflow:hidden;margin-top:7px;
+}
+.svc-prog-bar{height:100%;border-radius:999px;transition:width .25s ease;}
+.svc-prog-bar.ok{background:#34d399;}
+.svc-prog-bar.warn{background:#f5a623;}
+.svc-prog-bar.due{background:#f87171;}
+.svc-reg-stat{font-size:9.8px;color:rgba(255,255,255,0.72);margin-top:4px;font-weight:600;}
+.svc-reg-stat.due{color:#fca5a5;}
+.svc-reg-stat.warn{color:#fcd34d;}
+.svc-note-foot{font-size:9.8px;color:rgba(255,255,255,0.52);margin-top:9px;line-height:1.35;}
+
+.svc-log-list{display:flex;flex-direction:column;gap:8px;}
+.svc-log-item{
+  padding:10px 11px;border-radius:14px;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);
+}
+.svc-log-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.svc-badge{
+  display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;
+  font-size:9.5px;font-weight:800;letter-spacing:0.2px;
+}
+.svc-badge.reglament{background:rgba(16,185,129,0.22);border:1px solid rgba(52,211,153,0.5);color:#6ee7b7;}
+.svc-badge.repair{background:rgba(245,158,11,0.22);border:1px solid rgba(245,158,11,0.55);color:#fcd34d;}
+.svc-log-del{
+  width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,0.08);
+  color:rgba(255,255,255,0.65);font-size:14px;line-height:1;
+}
+.svc-log-title{font-size:12.5px;font-weight:700;color:#f8fafc;margin-top:5px;}
+.svc-log-meta{font-size:10.5px;color:rgba(255,255,255,0.66);margin-top:3px;}
+.svc-log-note{font-size:10.5px;color:rgba(255,255,255,0.78);margin-top:4px;line-height:1.3;}
+.svc-empty{text-align:center;font-size:11.5px;color:rgba(255,255,255,0.55);padding:14px 4px;}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -4882,6 +4992,57 @@ body.density-large .c-ring > svg:not(.hold-ring-svg){width:27px !important;heigh
   </main>
 
   <!-- VIEW 5: ЕЩЁ -->
+  <main id="view-service" class="view">
+    <section class="card svc-head-card">
+      <div class="svc-top-bar">
+        <button type="button" class="pill" onclick="switchTab('more')">‹ Назад</button>
+        <div class="svc-main-title">Сервис</div>
+        <button type="button" class="pill svc-add-pill" onclick="openSvcModal()">+ Запись</button>
+      </div>
+      <div class="svc-kpi-grid">
+        <div class="svc-kpi">
+          <span class="svc-kpi-lbl">Пробег</span>
+          <b id="svcKpiOdo">— км</b>
+        </div>
+        <div class="svc-kpi">
+          <span class="svc-kpi-lbl">Записей</span>
+          <b id="svcKpiCnt">0</b>
+        </div>
+        <div class="svc-kpi">
+          <span class="svc-kpi-lbl">Ближайшее ТО</span>
+          <b id="svcKpiNext">—</b>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official Zeekr 7X Maintenance Schedule -->
+    <section class="card">
+      <div class="sec-head">
+        <div class="sec-title">Регламент ТО Zeekr 7X</div>
+        <div class="svc-cond-wrap">
+          <button id="svcCondNorm" type="button" class="pill active" onclick="setSvcSevere(false)">Обычные</button>
+          <button id="svcCondHard" type="button" class="pill" onclick="setSvcSevere(true)">Тяжёлые</button>
+        </div>
+      </div>
+      <div id="svcRegList" class="svc-reg-list"></div>
+      <div class="svc-note-foot">Источник: заводское руководство Zeekr 7X (в тяжёлых условиях — зима, пробки, горы — интервал сокращается вдвое).</div>
+    </section>
+
+    <!-- History Log -->
+    <section class="card">
+      <div class="sec-head">
+        <div class="sec-title">Журнал работ</div>
+        <button type="button" class="pill" onclick="exportSvcLog()">Копировать</button>
+      </div>
+      <div class="seg-row" style="grid-template-columns:repeat(3,1fr);margin-bottom:10px">
+        <button id="svcFltAll" type="button" class="seg-btn active" onclick="setSvcFilter('all')">Все</button>
+        <button id="svcFltReg" type="button" class="seg-btn" onclick="setSvcFilter('reglament')">Регламент</button>
+        <button id="svcFltRep" type="button" class="seg-btn" onclick="setSvcFilter('repair')">Ремонт</button>
+      </div>
+      <div id="svcLogList" class="svc-log-list"></div>
+    </section>
+  </main>
+
   <main id="view-more" class="view">
 
     <section class="card">
@@ -5136,21 +5297,25 @@ body.density-large .c-ring > svg:not(.hold-ring-svg){width:27px !important;heigh
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 2-6 5-6-1 3-2 5-5 6zM14 12c4 0 6 2 6 5-3-1-5-2-6-5zM12 14c0 4-2 6-5 6 1-3 2-5 5-6zM10 12c-4 0-6-2-6-5 3 1 5 2 6 5z"/></svg>
     <span>Климат</span>
   </button>
-  <div class="nav-gemini-slot">
-    <button type="button" id="btnGeminiNav" class="nav-gemini-btn" aria-label="Gemini AI" onclick="window.openGeminiAssistant()">
-      <span class="gem-btn-ring"></span>
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 1.8c.3 5.2 2.4 7.7 7.6 8.9-5.2 1.2-7.3 3.7-7.6 8.9-.3-5.2-2.4-7.7-7.6-8.9 5.2-1.2 7.3-3.7 7.6-8.9z"/>
-      </svg>
-    </button>
-  </div>
   <button class="nav-btn" data-tab="body" onclick="switchTab('body')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v18M4 9l8-4 8 4M4 15l8 4 8-4"/></svg>
     <span>Кузов</span>
   </button>
+  <div class="nav-gemini-slot">
+    <button type="button" id="btnGeminiNav" class="nav-gemini-btn" aria-label="Gemini AI" onclick="window.openGeminiAssistant()">
+      <span class="gem-btn-ring"></span>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2.5C12.35 7.9 16.1 11.65 21.5 12C16.1 12.35 12.35 16.1 12 21.5C11.65 16.1 7.9 12.35 2.5 12C7.9 11.65 11.65 7.9 12 2.5Z"/>
+      </svg>
+    </button>
+  </div>
   <button class="nav-btn" data-tab="security" onclick="switchTab('security')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
     <span>Охрана</span>
+  </button>
+  <button class="nav-btn" data-tab="service" onclick="switchTab('service')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+    <span>Сервис</span>
   </button>
   <button class="nav-btn" data-tab="more" onclick="switchTab('more')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -5281,6 +5446,10 @@ function switchTab(name) {
   const btn = document.querySelector(`.nav-btn[data-tab="${name}"]`);
   if (btn) btn.classList.add('active');
   if (name === 'security' && typeof window.refreshCarMap === 'function') setTimeout(window.refreshCarMap, 80);
+  if (name === 'service') {
+    if (typeof window.renderServiceView === 'function') window.renderServiceView();
+  }
+  if (name === 'more' && typeof window.updateSvcEntrySub === 'function') window.updateSvcEntrySub();
 }
 
 function openSettings() {
@@ -11828,7 +11997,7 @@ renderMyPresetUI();
     <div class="gem-head">
       <div class="gem-title-wrap">
         <div class="gem-badge">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8c.3 5.2 2.4 7.7 7.6 8.9-5.2 1.2-7.3 3.7-7.6 8.9-.3-5.2-2.4-7.7-7.6-8.9 5.2-1.2 7.3-3.7 7.6-8.9z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5C12.35 7.9 16.1 11.65 21.5 12C16.1 12.35 12.35 16.1 12 21.5C11.65 16.1 7.9 12.35 2.5 12C7.9 11.65 11.65 7.9 12 2.5Z"/></svg>
         </div>
         <div>
           <div class="gem-title">Gemini AI</div>
@@ -11836,6 +12005,10 @@ renderMyPresetUI();
         </div>
       </div>
       <div class="gem-head-actions">
+        <button type="button" class="gem-icon-btn is-voice-on" id="gemVoiceToggle" aria-label="Voice replies" title="Голосовой ответ" onclick="window.toggleGeminiVoiceReply()">
+          <svg id="gemVoiceIcoOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="gemVoiceIcoOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
         <button type="button" class="gem-icon-btn" id="gemKeyToggle" aria-label="API Key" onclick="window.toggleGeminiKeyBox()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3M18 5l2 2"/></svg>
         </button>
@@ -12002,6 +12175,111 @@ renderMyPresetUI();
     }
   }
 
+  const LS_GEM_VOICE = 'zeekr_gemini_voice_v1';
+  let gemVoiceEnabled = true;
+  try {
+    const sv = localStorage.getItem(LS_GEM_VOICE);
+    if (sv === '0') gemVoiceEnabled = false;
+  } catch (_) {}
+
+  function syncGeminiVoiceBtn() {
+    const btn = document.getElementById('gemVoiceToggle');
+    const onIco = document.getElementById('gemVoiceIcoOn');
+    const offIco = document.getElementById('gemVoiceIcoOff');
+    if (btn) btn.classList.toggle('is-voice-on', gemVoiceEnabled);
+    if (onIco) onIco.style.display = gemVoiceEnabled ? '' : 'none';
+    if (offIco) offIco.style.display = gemVoiceEnabled ? 'none' : '';
+  }
+
+  function stopGeminiSpeech() {
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (_) {}
+    const btn = document.getElementById('gemVoiceToggle');
+    if (btn) btn.classList.remove('is-speaking');
+  }
+
+  function getActiveLangCode() {
+    const l = (typeof localStorage !== 'undefined' && localStorage.getItem(LS_LANG)) || document.documentElement.lang || 'ru';
+    if (l === 'uk') return 'uk-UA';
+    if (l === 'en') return 'en-US';
+    return 'ru-RU';
+  }
+
+  function cleanTextForSpeech(text, langCode) {
+    let s = String(text || '').trim();
+    if (!s) return '';
+    const isUk = langCode.startsWith('uk');
+    const isEn = langCode.startsWith('en');
+    s = s
+      .replace(/°C|°/g, isEn ? ' degrees' : (isUk ? ' градусів' : ' градусов'))
+      .replace(/·/g, ', ')
+      .replace(/\bA\/C\b/gi, isEn ? 'air conditioning' : (isUk ? 'кондиціонер' : 'кондиционер'))
+      .replace(/\bV(\d)\b/g, isEn ? 'speed $1' : (isUk ? 'швидкість $1' : 'скорость $1'))
+      .replace(/\bAUTO\b/g, isEn ? 'auto' : 'авто')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return s;
+  }
+
+  function pickBestVoice(langCode) {
+    try {
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      if (!voices || !voices.length) return null;
+      const prefix = langCode.slice(0, 2).toLowerCase();
+      const exact = voices.find(v => (v.lang || '').toLowerCase().replace('_', '-') === langCode.toLowerCase());
+      if (exact) return exact;
+      const matched = voices.find(v => (v.lang || '').toLowerCase().startsWith(prefix));
+      if (matched) return matched;
+      return null;
+    } catch (_) { return null; }
+  }
+
+  function speakGeminiReply(text, chips, opts) {
+    const force = opts && opts.force;
+    if (!force && !gemVoiceEnabled) return;
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
+    const langCode = getActiveLangCode();
+    let combined = String(text || '').trim();
+    if (Array.isArray(chips) && chips.length) {
+      const chipStr = chips.join(', ');
+      if (!combined || !combined.toLowerCase().includes(String(chips[0]).toLowerCase())) {
+        combined = combined ? (combined + '. ' + chipStr) : chipStr;
+      }
+    }
+    const clean = cleanTextForSpeech(combined, langCode);
+    if (!clean) return;
+    try {
+      stopGeminiSpeech();
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = langCode;
+      u.rate = 1.02;
+      u.pitch = 1.0;
+      u.volume = 1.0;
+      const v = pickBestVoice(langCode);
+      if (v) u.voice = v;
+      const btn = document.getElementById('gemVoiceToggle');
+      u.onstart = () => { if (btn) btn.classList.add('is-speaking'); };
+      u.onend = () => { if (btn) btn.classList.remove('is-speaking'); };
+      u.onerror = () => { if (btn) btn.classList.remove('is-speaking'); };
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  window.toggleGeminiVoiceReply = function() {
+    gemVoiceEnabled = !gemVoiceEnabled;
+    try { localStorage.setItem(LS_GEM_VOICE, gemVoiceEnabled ? '1' : '0'); } catch (_) {}
+    syncGeminiVoiceBtn();
+    const lang = getActiveLangCode();
+    if (gemVoiceEnabled) {
+      const msg = lang.startsWith('uk') ? 'Голосові відповіді увімкнено' : (lang.startsWith('en') ? 'Voice replies enabled' : 'Голосовые ответы включены');
+      speakGeminiReply(msg, null, { force: true });
+      if (typeof toast === 'function') toast(msg);
+    } else {
+      stopGeminiSpeech();
+      const msg = lang.startsWith('uk') ? 'Голосові відповіді вимкнено' : (lang.startsWith('en') ? 'Voice replies off' : 'Голосовые ответы выключены');
+      if (typeof toast === 'function') toast(msg);
+    }
+  };
+
   function addMsg(role, text, chips, confirmPayload){
     const log = document.getElementById('gemLog');
     if (!log) return;
@@ -12054,6 +12332,13 @@ renderMyPresetUI();
     }
     log.appendChild(div);
     log.scrollTop = log.scrollHeight;
+    if (role === 'bot' && text) {
+      const m = document.getElementById('geminiModal');
+      if (m && m.classList.contains('open')) {
+        const extra = (confirmPayload && confirmPayload.length) ? confirmPayload.map(formatActionChip) : chips;
+        speakGeminiReply(text, extra);
+      }
+    }
   }
 
   function isSensitiveAction(a){
@@ -12067,6 +12352,7 @@ renderMyPresetUI();
 
   function formatActionChip(a){
     if (a.type === 'tab') return 'tab:' + a.tab;
+    if (a.type === 'service_log') return 'svc:' + (a.title || a.kind || 'log');
     if (a.type === 'lang') return 'lang:' + a.lang;
     if (a.type === 'fn') return a.fn;
     if (a.value !== undefined && a.value !== null && a.value !== '') return a.cmd + ':' + (typeof a.value === 'object' ? JSON.stringify(a.value) : a.value);
@@ -12077,7 +12363,17 @@ renderMyPresetUI();
     const done = [];
     for (const a of actions) {
       if (!confirmed && isSensitiveAction(a)) continue;
-      if (a.type === 'tab' && typeof window.switchTab === 'function') {
+      if (a.type === 'service_log' && typeof window.addServiceEntry === 'function') {
+        window.addServiceEntry({
+          kind: a.kind === 'repair' ? 'repair' : 'reglament',
+          title: a.title || 'Запись ТО',
+          km: a.km != null ? Number(a.km) : null,
+          date: a.date || '',
+          cost: a.cost || '',
+          note: a.note || ''
+        });
+        done.push(formatActionChip(a));
+      } else if (a.type === 'tab' && typeof window.switchTab === 'function') {
         window.switchTab(a.tab);
         done.push(formatActionChip(a));
       } else if (a.type === 'lang' && typeof window.setAppLang === 'function') {
@@ -12475,7 +12771,8 @@ renderMyPresetUI();
       'If the user only asks a question about vehicle status/telemetry, answer using the snapshot above with "actions":[].',
       'Each action must be one of:',
       '- {"type":"cmd","cmd":"<CMD>","value":<optional>,"seat":"<optional>","label":"<short>"}',
-      '- {"type":"tab","tab":"auto|climate|body|security|more"}',
+      '- {"type":"tab","tab":"auto|climate|body|security|service|more"}',
+      '- {"type":"service_log","kind":"reglament|repair","title":"<short>","km":<number|null>,"date":"YYYY-MM-DD","cost":"<optional>","note":"<optional>"}',
       '- {"type":"lang","lang":"ru|uk|en"}',
       '- {"type":"fn","fn":"runMyPreset"}',
       'Allowed CMD names: ' + ALL_CMDS.join(', ') + '.',
@@ -12561,6 +12858,7 @@ renderMyPresetUI();
     if (!m) return;
     if (m.classList.contains('open')) { window.closeGeminiAssistant(); return; }
     refreshChrome();
+    syncGeminiVoiceBtn();
     m.classList.add('open');
     const log = document.getElementById('gemLog');
     if (log && !log.children.length) addMsg('bot', tr('welcome'));
@@ -12568,6 +12866,7 @@ renderMyPresetUI();
 
   window.closeGeminiAssistant = function(){
     stopVoice();
+    stopGeminiSpeech();
     const m = document.getElementById('geminiModal');
     if (m) m.classList.remove('open');
   };
@@ -12646,5 +12945,507 @@ renderMyPresetUI();
 })();
 </script>
 
+
+<!-- Service Log Manual Entry Modal -->
+<div id="svcModal" class="modal" onclick="if(event.target===this)closeSvcModal()">
+  <div class="modal-box" style="max-height:86vh;overflow-y:auto">
+    <h3>Новая запись в журнал</h3>
+    <div class="seg-row" style="grid-template-columns:1fr 1fr;margin-bottom:10px">
+      <button id="svcTypeReg" type="button" class="seg-btn active" onclick="setSvcFormKind('reglament')">Регламент</button>
+      <button id="svcTypeRep" type="button" class="seg-btn" onclick="setSvcFormKind('repair')">Ремонт</button>
+    </div>
+    <div class="mp-field" style="margin-bottom:8px">
+      <label>Работа из регламента Zeekr 7X (или своя ниже)</label>
+      <select id="svcPresetSel" class="inp" onchange="onSvcPresetPick(this.value)"></select>
+    </div>
+    <div class="mp-field" style="margin-bottom:8px">
+      <label>Название работы</label>
+      <input id="svcInpTitle" class="inp" placeholder="Напр.: Замена тормозной жидкости DOT 4">
+    </div>
+    <div class="mp-grid">
+      <div class="mp-field">
+        <label>Дата</label>
+        <input id="svcInpDate" class="inp" type="date">
+      </div>
+      <div class="mp-field">
+        <label>Пробег (км)</label>
+        <input id="svcInpKm" class="inp" type="number" inputmode="numeric" placeholder="0">
+      </div>
+    </div>
+    <div class="mp-field" style="margin-bottom:8px">
+      <label>Стоимость (необязательно)</label>
+      <input id="svcInpCost" class="inp" placeholder="Напр.: 3500 грн">
+    </div>
+    <div class="mp-field" style="margin-bottom:12px">
+      <label>Заметка / СТО / артикул</label>
+      <input id="svcInpNote" class="inp" placeholder="Напр.: Масло e-drive, шайба 18.3x23.77 мм">
+    </div>
+    <div class="modal-actions" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <button type="button" class="action-btn filled-green" style="width:100%" onclick="saveSvcForm()">Сохранить</button>
+      <button type="button" class="action-btn" style="width:100%" onclick="closeSvcModal()">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function initServiceLog(){
+  const LS_LOG = 'zeekr_service_log_v1';
+  const LS_SEVERE = 'zeekr_service_severe_v1';
+  const LS_GEM_KEY = 'zeekr_gemini_api_key_v1';
+  const GEM_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.6-flash'];
+
+  // Official Zeekr 7X factory maintenance intervals (normal vs severe driving conditions)
+  const SCHEDULE = [
+    { id:'tires', name:'Шины, давление и колодки (осмотр)', kmNorm:10000, moNorm:6, kmHard:5000, moHard:3, spec:'Проверка износа, давления и остатка колодок' },
+    { id:'wipers', name:'Щётки стеклоочистителя (осмотр)', kmNorm:10000, moNorm:6, kmHard:5000, moHard:3, spec:'Осмотр и замена по состоянию' },
+    { id:'bat12', name:'Аккумулятор 12В (диагностика)', kmNorm:20000, moNorm:12, kmHard:10000, moHard:6, spec:'Проверка напряжения и клемм' },
+    { id:'hv_diag', name:'Диагностика ВВ-батареи (SOH) и ходовой', kmNorm:20000, moNorm:12, kmHard:10000, moHard:6, spec:'Компьютерная диагностика и осмотр подвески' },
+    { id:'cabin_filter', name:'Фильтр салона (климат)', kmNorm:40000, moNorm:24, kmHard:20000, moHard:12, spec:'Замена фильтрующего элемента' },
+    { id:'reducer_oil', name:'Масло в редукторе (e-drive)', kmNorm:40000, moNorm:0, kmHard:20000, moHard:0, spec:'Медная шайба пробки: 18.3×23.77 мм' },
+    { id:'brake_fluid', name:'Тормозная жидкость', kmNorm:0, moNorm:24, kmHard:0, moHard:12, spec:'Свежая DOT 4, одобренная Zeekr' },
+    { id:'coolant', name:'Охлаждающая жидкость (антифриз)', kmNorm:80000, moNorm:48, kmHard:40000, moHard:24, spec:'LEC-II -40°C / ASTM D3306' },
+  ];
+
+  let curFilter = 'all';
+  let formKind = 'reglament';
+
+  function todayStr() {
+    const d = new Date();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${d.getFullYear()}-${m}-${day}`;
+  }
+  function loadLog() {
+    try {
+      const a = JSON.parse(localStorage.getItem(LS_LOG) || '[]');
+      return Array.isArray(a) ? a : [];
+    } catch (_) { return []; }
+  }
+  function saveLog(arr) {
+    try { localStorage.setItem(LS_LOG, JSON.stringify(arr)); } catch (_) {}
+  }
+  function isSevere() {
+    try { return localStorage.getItem(LS_SEVERE) === '1'; } catch (_) { return false; }
+  }
+  function getCarOdo() {
+    const fromState = (typeof lastState !== 'undefined' && lastState && lastState.o) ? parseInt(String(lastState.o).replace(/\D/g, ''), 10) : 0;
+    let maxLog = 0;
+    loadLog().forEach(e => { if (e.km && Number(e.km) > maxLog) maxLog = Number(e.km); });
+    return Math.max(isFinite(fromState) ? fromState : 0, maxLog);
+  }
+  function findScheduleIdByTitle(title) {
+    const t = String(title || '').toLowerCase();
+    if (/фильтр|салон|cabin|фільтр/.test(t)) return 'cabin_filter';
+    if (/редуктор|масл|reducer|e-drive|oil/.test(t)) return 'reducer_oil';
+    if (/тормоз|dot|гальм|brake/.test(t)) return 'brake_fluid';
+    if (/антифриз|охлажд|охол|coolant|lec-ii/.test(t)) return 'coolant';
+    if (/12в|12v|акб 12|аккум/.test(t)) return 'bat12';
+    if (/шин|колёс|колес|давлен|тиск|tire|колодк/.test(t)) return 'tires';
+    if (/щётк|щетк|дворник|щітк|wiper/.test(t)) return 'wipers';
+    if (/soh|ходов|подвес|вв-бат|диагност|діагност/.test(t)) return 'hv_diag';
+    return '';
+  }
+
+  function findLastEntryFor(schedId) {
+    const entries = loadLog().filter(e => e.schedId === schedId || findScheduleIdByTitle(e.title) === schedId);
+    if (!entries.length) return null;
+    entries.sort((a, b) => (Number(b.km || 0) - Number(a.km || 0)) || String(b.date || '').localeCompare(String(a.date || '')));
+    return entries[0];
+  }
+
+  function fmtKm(n) {
+    return n > 0 ? Number(n).toLocaleString('ru-RU') + ' км' : '— км';
+  }
+
+  function monthsBetween(dateStr) {
+    if (!dateStr) return 0;
+    const d = new Date(dateStr + 'T12:00:00');
+    if (isNaN(d.getTime())) return 0;
+    return Math.max(0, (Date.now() - d.getTime()) / (1000 * 60 * 60 * 24 * 30.4375));
+  }
+
+  function computeDue(item, odo, severe) {
+    const kmInt = severe ? item.kmHard : item.kmNorm;
+    const moInt = severe ? item.moHard : item.moNorm;
+    const last = findLastEntryFor(item.id);
+    const baseKm = last && last.km ? Number(last.km) : 0;
+    let pctKm = 0, remKm = null;
+    if (kmInt > 0) {
+      const done = Math.max(0, odo - baseKm);
+      pctKm = Math.min(100, (done / kmInt) * 100);
+      remKm = kmInt - done;
+    }
+    let pctMo = 0, remMo = null;
+    if (moInt > 0 && last && last.date) {
+      const elapsed = monthsBetween(last.date);
+      pctMo = Math.min(100, (elapsed / moInt) * 100);
+      remMo = Math.round((moInt - elapsed) * 10) / 10;
+    }
+    const pct = Math.max(pctKm, pctMo);
+    let cls = 'ok';
+    if (pct >= 100 || (remKm !== null && remKm <= 0) || (remMo !== null && remMo <= 0)) cls = 'due';
+    else if (pct >= 80) cls = 'warn';
+    return { kmInt, moInt, last, pct, remKm, remMo, cls };
+  }
+
+  window.addServiceEntry = function(entry) {
+    const log = loadLog();
+    const rec = {
+      id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      kind: entry.kind === 'repair' ? 'repair' : 'reglament',
+      schedId: entry.schedId || findScheduleIdByTitle(entry.title),
+      title: String(entry.title || 'Работа').trim(),
+      date: entry.date && /^\d{4}-\d{2}-\d{2}$/.test(entry.date) ? entry.date : todayStr(),
+      km: (entry.km !== null && entry.km !== undefined && entry.km !== '' && isFinite(Number(entry.km))) ? Math.max(0, Math.round(Number(entry.km))) : (getCarOdo() || null),
+      cost: String(entry.cost || '').trim(),
+      note: String(entry.note || '').trim(),
+      createdAt: Date.now()
+    };
+    log.unshift(rec);
+    saveLog(log);
+    window.renderServiceView();
+    window.updateSvcEntrySub();
+    if (typeof toast === 'function') toast('Сохранено: ' + rec.title);
+    return rec;
+  };
+
+  window.deleteServiceEntry = function(id) {
+    const next = loadLog().filter(e => e.id !== id);
+    saveLog(next);
+    window.renderServiceView();
+    window.updateSvcEntrySub();
+  };
+
+  window.setSvcSevere = function(val) {
+    try { localStorage.setItem(LS_SEVERE, val ? '1' : '0'); } catch (_) {}
+    window.renderServiceView();
+  };
+
+  window.setSvcFilter = function(f) {
+    curFilter = f;
+    window.renderServiceView();
+  };
+
+  window.setSvcFormKind = function(k) {
+    formKind = k === 'repair' ? 'repair' : 'reglament';
+    const b1 = document.getElementById('svcTypeReg');
+    const b2 = document.getElementById('svcTypeRep');
+    if (b1) b1.classList.toggle('active', formKind === 'reglament');
+    if (b2) b2.classList.toggle('active-amber', formKind === 'repair');
+  };
+
+  function populatePresetSelect() {
+    const sel = document.getElementById('svcPresetSel');
+    if (!sel || sel.options.length > 0) return;
+    const o0 = document.createElement('option');
+    o0.value = '';
+    o0.textContent = '— Своя работа / ремонт —';
+    sel.appendChild(o0);
+    SCHEDULE.forEach(item => {
+      const o = document.createElement('option');
+      o.value = item.id;
+      o.textContent = item.name;
+      sel.appendChild(o);
+    });
+  }
+
+  window.onSvcPresetPick = function(val) {
+    const item = SCHEDULE.find(x => x.id === val);
+    const ti = document.getElementById('svcInpTitle');
+    const ni = document.getElementById('svcInpNote');
+    if (item && ti) {
+      ti.value = item.name;
+      window.setSvcFormKind('reglament');
+      if (ni && !ni.value) ni.value = item.spec;
+    }
+  };
+
+  window.openSvcModal = function(presetId) {
+    populatePresetSelect();
+    const sel = document.getElementById('svcPresetSel');
+    const ti = document.getElementById('svcInpTitle');
+    const di = document.getElementById('svcInpDate');
+    const ki = document.getElementById('svcInpKm');
+    const ci = document.getElementById('svcInpCost');
+    const ni = document.getElementById('svcInpNote');
+    if (di) di.value = todayStr();
+    const odo = getCarOdo();
+    if (ki) ki.value = odo > 0 ? String(odo) : '';
+    if (ci) ci.value = '';
+    if (ni) ni.value = '';
+    if (presetId) {
+      const item = SCHEDULE.find(x => x.id === presetId);
+      if (sel) sel.value = presetId;
+      if (ti) ti.value = item ? item.name : '';
+      if (ni && item) ni.value = item.spec;
+      window.setSvcFormKind('reglament');
+    } else {
+      if (sel) sel.value = '';
+      if (ti) ti.value = '';
+      window.setSvcFormKind('reglament');
+    }
+    const m = document.getElementById('svcModal');
+    if (m) m.classList.add('open');
+  };
+
+  window.closeSvcModal = function() {
+    const m = document.getElementById('svcModal');
+    if (m) m.classList.remove('open');
+  };
+
+  window.saveSvcForm = function() {
+    const title = (document.getElementById('svcInpTitle')?.value || '').trim();
+    if (!title) { if (typeof toast === 'function') toast('Укажите название работы', true); return; }
+    const selVal = document.getElementById('svcPresetSel')?.value || '';
+    const date = document.getElementById('svcInpDate')?.value || todayStr();
+    const km = document.getElementById('svcInpKm')?.value || '';
+    const cost = document.getElementById('svcInpCost')?.value || '';
+    const note = document.getElementById('svcInpNote')?.value || '';
+    window.addServiceEntry({ kind: formKind, schedId: selVal, title, date, km, cost, note });
+    window.closeSvcModal();
+  };
+
+  // Local NLP fallback parser (works offline / without API key)
+  function parseLocalServiceText(text) {
+    const s = String(text || '').trim();
+    if (!s) return null;
+    const lower = s.toLowerCase();
+    const kind = /(ремонт|сломал|заменил рычаг|потек|стук|скрип|трещин|прокол|ошибк|repair|broken)/.test(lower) ? 'repair' : 'reglament';
+    // Extract km (e.g. "18500 км", "18.5к", "24000km")
+    let km = null;
+    const mKmK = lower.match(/(\d+(?:[.,]\d+)?)\s*[кk]\s*(?:км|km)?/);
+    const mKm = lower.match(/(\d[\d\s]{2,6})\s*(?:км|km)/);
+    if (mKm) km = parseInt(mKm[1].replace(/\s+/g, ''), 10);
+    else if (mKmK) km = Math.round(parseFloat(mKmK[1].replace(',', '.')) * 1000);
+    // Extract date YYYY-MM-DD or DD.MM.YYYY
+    let date = todayStr();
+    const mIso = s.match(/(\d{4}-\d{2}-\d{2})/);
+    const mDot = s.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+    if (mIso) date = mIso[1];
+    else if (mDot) date = `${mDot[3]}-${mDot[2].padStart(2,'0')}-${mDot[1].padStart(2,'0')}`;
+    // Extract cost (грн, $, €, USD, EUR, руб)
+    let cost = '';
+    const mCost = s.match(/(\d[\d\s.,]{0,8}\s*(?:грн|uah|usd|eur|руб|\$|€))/i);
+    if (mCost) cost = mCost[1].trim();
+    const schedId = findScheduleIdByTitle(s);
+    const schedItem = schedId ? SCHEDULE.find(x => x.id === schedId) : null;
+    return {
+      kind: schedItem ? 'reglament' : kind,
+      schedId: schedId || '',
+      title: schedItem ? schedItem.name : s.slice(0, 80),
+      km, date, cost,
+      note: schedItem ? s : ''
+    };
+  }
+
+  window.submitSvcAi = async function() {
+    const inp = document.getElementById('svcAiInput');
+    const btn = document.getElementById('svcAiBtn');
+    const text = (inp?.value || '').trim();
+    if (!text) return;
+    if (btn) btn.disabled = true;
+    try {
+      let parsed = null;
+      let apiKey = '';
+      try { apiKey = (localStorage.getItem(LS_GEM_KEY) || '').trim(); } catch (_) {}
+      if (apiKey) {
+        const prompt = [
+          'Parse this vehicle maintenance log note for a Zeekr 7X into strict JSON only (no markdown):',
+          '{"kind":"reglament|repair","title":"concise Russian title","km":<number|null>,"date":"YYYY-MM-DD","cost":"<string>","note":"<string>"}',
+          'Today is ' + todayStr() + ', current odometer is ' + getCarOdo() + ' km.',
+          'Note: ' + text
+        ].join('\n');
+        for (const model of GEM_MODELS) {
+          try {
+            const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+            });
+            if (!r.ok) continue;
+            const j = await r.json();
+            const raw = j?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            const m = raw.match(/\{[\s\S]*\}/);
+            if (m) { parsed = JSON.parse(m[0]); break; }
+          } catch (_) {}
+        }
+      }
+      if (!parsed) parsed = parseLocalServiceText(text);
+      if (parsed && parsed.title) {
+        window.addServiceEntry(parsed);
+        if (inp) inp.value = '';
+      }
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  };
+
+  window.exportSvcLog = function() {
+    const log = loadLog();
+    if (!log.length) { if (typeof toast === 'function') toast('Журнал пока пуст'); return; }
+    const lines = ['Журнал ТО Zeekr 7X'];
+    log.forEach(e => {
+      const k = e.kind === 'repair' ? 'Ремонт' : 'Регламент';
+      const parts = [e.date, e.km ? `${e.km} км` : '', k, e.title, e.cost, e.note].filter(Boolean);
+      lines.push('— ' + parts.join(' | '));
+    });
+    const out = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(out).then(() => {
+        if (typeof toast === 'function') toast('Журнал скопирован');
+      }).catch(() => {});
+    } else if (typeof toast === 'function') {
+      toast('Журнал готов (' + log.length + ')');
+    }
+  };
+
+  window.updateSvcEntrySub = function() {
+    const sub = document.getElementById('svcEntrySub');
+    if (!sub) return;
+    const log = loadLog();
+    const odo = getCarOdo();
+    const severe = isSevere();
+    let best = null;
+    SCHEDULE.forEach(item => {
+      const d = computeDue(item, odo, severe);
+      if (!best || d.pct > best.d.pct) best = { item, d };
+    });
+    const nxt = best && best.d.remKm !== null ? `${Math.max(0, best.d.remKm).toLocaleString('ru-RU')} км` : (best ? best.item.name : '—');
+    sub.textContent = `Записей: ${log.length} · След. ТО: ${nxt}`;
+  };
+
+  window.renderServiceView = function() {
+    const log = loadLog();
+    const odo = getCarOdo();
+    const severe = isSevere();
+
+    const kOdo = document.getElementById('svcKpiOdo');
+    const kCnt = document.getElementById('svcKpiCnt');
+    const kNext = document.getElementById('svcKpiNext');
+    if (kOdo) kOdo.textContent = fmtKm(odo);
+    if (kCnt) kCnt.textContent = String(log.length);
+
+    const bn = document.getElementById('svcCondNorm');
+    const bh = document.getElementById('svcCondHard');
+    if (bn) bn.classList.toggle('active', !severe);
+    if (bh) bh.classList.toggle('active', severe);
+
+    const regWrap = document.getElementById('svcRegList');
+    let nextShort = '—';
+    if (regWrap) {
+      regWrap.innerHTML = '';
+      let topPct = -1;
+      SCHEDULE.forEach(item => {
+        const d = computeDue(item, odo, severe);
+        if (d.pct > topPct) {
+          topPct = d.pct;
+          nextShort = d.remKm !== null ? (d.remKm <= 0 ? 'Просрочено' : `${Math.round(d.remKm).toLocaleString('ru-RU')} км`) : (d.moInt + ' мес');
+        }
+        const intParts = [];
+        if (d.kmInt > 0) intParts.push(`${d.kmInt.toLocaleString('ru-RU')} км`);
+        if (d.moInt > 0) intParts.push(`${d.moInt} мес`);
+
+        const card = document.createElement('div');
+        card.className = 'svc-reg-item';
+        const top = document.createElement('div');
+        top.className = 'svc-reg-top';
+        const left = document.createElement('div');
+        const nm = document.createElement('div');
+        nm.className = 'svc-reg-name';
+        nm.textContent = item.name;
+        const meta = document.createElement('div');
+        meta.className = 'svc-reg-meta';
+        meta.textContent = `${intParts.join(' / ')} · ${item.spec}`;
+        left.appendChild(nm);
+        left.appendChild(meta);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'svc-reg-btn';
+        btn.textContent = '+';
+        btn.onclick = () => window.openSvcModal(item.id);
+        top.appendChild(left);
+        top.appendChild(btn);
+        card.appendChild(top);
+
+        const prog = document.createElement('div');
+        prog.className = 'svc-prog';
+        const bar = document.createElement('div');
+        bar.className = 'svc-prog-bar ' + d.cls;
+        bar.style.width = `${Math.max(4, Math.min(100, Math.round(d.pct)))}%`;
+        prog.appendChild(bar);
+        card.appendChild(prog);
+
+        const st = document.createElement('div');
+        st.className = 'svc-reg-stat ' + (d.cls === 'ok' ? '' : d.cls);
+        const lastTxt = d.last ? `Последнее: ${d.last.date}${d.last.km ? ' · ' + Number(d.last.km).toLocaleString('ru-RU') + ' км' : ''}` : 'Ещё не отмечалось';
+        const remTxt = d.remKm !== null ? (d.remKm <= 0 ? ' · Пора выполнить' : ` · Осталось ${Math.round(d.remKm).toLocaleString('ru-RU')} км`) : '';
+        st.textContent = lastTxt + remTxt;
+        card.appendChild(st);
+        regWrap.appendChild(card);
+      });
+    }
+    if (kNext) kNext.textContent = nextShort;
+
+    ['all','reglament','repair'].forEach(f => {
+      const id = f === 'all' ? 'svcFltAll' : (f === 'reglament' ? 'svcFltReg' : 'svcFltRep');
+      const b = document.getElementById(id);
+      if (b) b.classList.toggle('active', curFilter === f);
+    });
+
+    const list = document.getElementById('svcLogList');
+    if (list) {
+      list.innerHTML = '';
+      const filtered = curFilter === 'all' ? log : log.filter(e => e.kind === curFilter);
+      if (!filtered.length) {
+        const em = document.createElement('div');
+        em.className = 'svc-empty';
+        em.textContent = 'Записей пока нет. Нажмите «+ Запись» или введите текст выше.';
+        list.appendChild(em);
+      } else {
+        filtered.forEach(e => {
+          const it = document.createElement('div');
+          it.className = 'svc-log-item';
+          const top = document.createElement('div');
+          top.className = 'svc-log-top';
+          const badge = document.createElement('span');
+          badge.className = 'svc-badge ' + e.kind;
+          badge.textContent = e.kind === 'repair' ? 'Ремонт' : 'Регламент';
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'svc-log-del';
+          del.textContent = '×';
+          del.onclick = () => window.deleteServiceEntry(e.id);
+          top.appendChild(badge);
+          top.appendChild(del);
+          it.appendChild(top);
+
+          const ti = document.createElement('div');
+          ti.className = 'svc-log-title';
+          ti.textContent = e.title;
+          it.appendChild(ti);
+
+          const meta = document.createElement('div');
+          meta.className = 'svc-log-meta';
+          const parts = [e.date, e.km ? `${Number(e.km).toLocaleString('ru-RU')} км` : '', e.cost].filter(Boolean);
+          meta.textContent = parts.join(' · ');
+          it.appendChild(meta);
+
+          if (e.note) {
+            const nt = document.createElement('div');
+            nt.className = 'svc-log-note';
+            nt.textContent = e.note;
+            it.appendChild(nt);
+          }
+          list.appendChild(it);
+        });
+      }
+    }
+    window.updateSvcEntrySub();
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { window.updateSvcEntrySub(); });
+  else window.updateSvcEntrySub();
+})();
+</script>
 </body>
 </html>
