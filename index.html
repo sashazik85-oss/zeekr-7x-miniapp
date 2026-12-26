@@ -4288,10 +4288,10 @@ body.density-large .c-ring > svg:not(.hold-ring-svg){width:27px !important;heigh
         <span class="pill vip" id="lblSusp">уровень: —</span>
       </div>
       <div class="grid4 susp-grid">
-        <button id="su1" type="button" class="seg-btn susp-btn" onclick="setSuspLevel(1,'Низко')">Низко</button>
-        <button id="su2" type="button" class="seg-btn susp-btn" onclick="setSuspLevel(2,'Стандарт')">Стандарт</button>
-        <button id="su3" type="button" class="seg-btn susp-btn" onclick="setSuspLevel(3,'Высоко')">Высоко</button>
-        <button id="su4" type="button" class="seg-btn susp-btn" onclick="setSuspLevel(4,'Очень высоко')">Очень<br>высоко</button>
+        <button id="su4" type="button" class="seg-btn susp-btn" onclick="setSuspLevel(4,'Низко')">Низко</button>
+        <button id="su3" type="button" class="seg-btn susp-btn" onclick="setSuspLevel(3,'Стандарт')">Стандарт</button>
+        <button id="su2" type="button" class="seg-btn susp-btn" onclick="setSuspLevel(2,'Высоко')">Высоко</button>
+        <button id="su1" type="button" class="seg-btn susp-btn" onclick="setSuspLevel(1,'Очень высоко')">Очень<br>высоко</button>
       </div>
       <div class="susp-meter" aria-hidden="true">
         <div class="susp-bar"><i id="suspFill"></i></div>
@@ -5123,7 +5123,7 @@ function applyLiveState(s, raw) {
   }
 
   // Body / Security tabs
-  const SUSP_NAMES = {'1':'Низко','2':'Стандарт','3':'Высоко','4':'Очень высоко','5':'Макс. (5)'};
+  const SUSP_NAMES = {'1':'Очень высоко','2':'Высоко','3':'Стандарт','4':'Низко','5':'Мин. (5)'};
   let suNorm = String(s.su || '').trim();
   const suInt = parseInt(suNorm, 10);
   if (!isNaN(suInt) && suInt >= 0x20190101 && suInt <= 0x20190105) {
@@ -5136,7 +5136,7 @@ function applyLiveState(s, raw) {
   }
   const suFill = document.getElementById('suspFill');
   if (suFill) {
-    const pctMap = {'1':'22%','2':'48%','3':'74%','4':'100%','5':'100%'};
+    const pctMap = {'4':'22%','5':'22%','3':'48%','2':'74%','1':'100%'};
     suFill.style.width = pctMap[suNorm] || '0%';
   }
   const _lblLk = document.getElementById('lblLock'); if (_lblLk) _lblLk.textContent = s.lk === '1' ? 'заперта' : (s.lk === '0' ? 'открыта' : '—');
@@ -8492,7 +8492,7 @@ renderMyPresetUI();
     const lblSu = document.getElementById('lblSusp');
     if (lblSu) lblSu.textContent = label || ('Ур. ' + v);
     const fill = document.getElementById('suspFill');
-    if (fill) fill.style.width = ({1:'22%',2:'48%',3:'74%',4:'100%',5:'100%'}[v] || '0%');
+    if (fill) fill.style.width = ({4:'22%',5:'22%',3:'48%',2:'74%',1:'100%'}[v] || '0%');
     if (typeof sendNow === 'function') sendNow({cmd:'susp_height', value:v}, label || ('Пневмоподвеска ' + v));
   };
 
@@ -11014,7 +11014,7 @@ renderMyPresetUI();
 <script>
 (function initSmartSuspUI(){
   const LS_SS = 'zeekr_smart_susp_v1';
-  const LVL_NAMES = {1:'Низко', 2:'Стандарт', 3:'Высоко', 4:'Очень высоко'};
+  const LVL_NAMES = {1:'Очень высоко', 2:'Высоко', 3:'Стандарт', 4:'Низко'};
 
   function loadSS() {
     try {
