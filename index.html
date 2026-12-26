@@ -3596,6 +3596,395 @@ body.density-large .c-ring > svg:not(.hold-ring-svg){width:27px !important;heigh
   50%{transform:scale(1.018) translate3d(0,-1.5px,0);}
 }
 .lilac-stage .hotspot{z-index:4 !important;}
+
+/* === Gemini AI Bottom Button & Modal (v12.71) === */
+.nav.nav-with-gemini{
+  grid-template-columns:repeat(6,1fr) !important;
+  align-items:center !important;
+  padding:6px 5px !important;
+  overflow:visible !important;
+}
+.nav.nav-with-gemini .nav-btn{
+  padding:7px 1px 5px !important;
+  font-size:9px !important;
+  letter-spacing:-0.1px;
+  min-width:0;
+}
+.nav.nav-with-gemini .nav-btn span{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:100%;
+}
+.nav.nav-with-gemini .nav-btn svg{
+  width:18px;
+  height:18px;
+}
+.nav-gemini-slot{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100%;
+  position:relative;
+}
+.nav-gemini-btn{
+  position:relative;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  border:1.5px solid rgba(255,255,255,0.48);
+  padding:0;
+  margin-top:-10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#ffffff;
+  background:linear-gradient(135deg,#4285F4 0%,#6B73FF 32%,#9B72CB 66%,#D96570 100%);
+  background-size:200% 200%;
+  animation:gemGradShift 6s ease infinite;
+  box-shadow:0 6px 20px rgba(110,115,245,0.52),0 2px 10px rgba(217,101,112,0.36),inset 0 1px 1px rgba(255,255,255,0.45);
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .16s ease,box-shadow .2s ease;
+  z-index:2;
+}
+.nav-gemini-btn:active{
+  transform:scale(0.92);
+}
+.nav-gemini-btn svg{
+  width:24px !important;
+  height:24px !important;
+  filter:drop-shadow(0 1px 3px rgba(0,0,0,0.28));
+  position:relative;
+  z-index:2;
+}
+.gem-btn-ring{
+  position:absolute;
+  inset:-4px;
+  border-radius:50%;
+  background:linear-gradient(135deg,rgba(66,133,244,0.45),rgba(155,114,203,0.42),rgba(217,101,112,0.42));
+  filter:blur(7px);
+  opacity:0.65;
+  z-index:0;
+  pointer-events:none;
+  animation:gemHalo 2.8s ease-in-out infinite;
+}
+@keyframes gemGradShift{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+@keyframes gemHalo{
+  0%,100%{opacity:0.45;transform:scale(0.95);}
+  50%{opacity:0.85;transform:scale(1.08);}
+}
+
+/* Gemini Assistant Modal */
+#geminiModal{
+  position:fixed;
+  inset:0;
+  z-index:1200;
+  display:none;
+  align-items:flex-end;
+  justify-content:center;
+  padding:14px 10px calc(12px + env(safe-area-inset-bottom,0px));
+  background:rgba(5,8,15,0.62);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+#geminiModal.open{
+  display:flex;
+  animation:gemFadeIn .18s ease;
+}
+@keyframes gemFadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+.gem-sheet{
+  width:100%;
+  max-width:440px;
+  max-height:82vh;
+  display:flex;
+  flex-direction:column;
+  border-radius:28px;
+  border:1px solid rgba(255,255,255,0.28);
+  background:rgba(16,20,32,0.88);
+  backdrop-filter:blur(30px) saturate(180%);
+  -webkit-backdrop-filter:blur(30px) saturate(180%);
+  box-shadow:0 22px 60px rgba(0,0,0,0.58),inset 0 1px 0 rgba(255,255,255,0.22);
+  color:#eef2ff;
+  overflow:hidden;
+}
+.gem-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:14px 16px 10px;
+  border-bottom:1px solid rgba(255,255,255,0.12);
+}
+.gem-title-wrap{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+.gem-badge{
+  width:34px;
+  height:34px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#4285F4,#9B72CB,#D96570);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  color:#fff;
+  box-shadow:0 4px 14px rgba(110,115,245,0.45);
+}
+.gem-badge svg{width:19px;height:19px;}
+.gem-title{
+  font-size:15px;
+  font-weight:700;
+  line-height:1.15;
+}
+.gem-sub{
+  font-size:11px;
+  color:rgba(226,232,255,0.68);
+  margin-top:2px;
+}
+.gem-head-actions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.gem-icon-btn{
+  width:34px;
+  height:34px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.18);
+  background:rgba(255,255,255,0.08);
+  color:#eef2ff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+.gem-icon-btn:active{transform:scale(0.94);}
+.gem-icon-btn svg{width:17px;height:17px;}
+
+.gem-key-box{
+  display:none;
+  padding:10px 14px 12px;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+  background:rgba(255,255,255,0.04);
+}
+.gem-key-box.open{display:block;}
+.gem-key-row{
+  display:flex;
+  gap:6px;
+  margin-top:6px;
+}
+.gem-key-input{
+  flex:1;
+  min-width:0;
+  height:36px;
+  border-radius:11px;
+  border:1px solid rgba(255,255,255,0.2);
+  background:rgba(0,0,0,0.28);
+  color:#fff;
+  padding:0 10px;
+  font-size:12px;
+  outline:none;
+  -webkit-user-select:text;
+  user-select:text;
+}
+.gem-mini-btn{
+  height:36px;
+  padding:0 12px;
+  border-radius:11px;
+  border:1px solid rgba(255,255,255,0.2);
+  background:linear-gradient(135deg,#4285F4,#9B72CB);
+  color:#fff;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+}
+.gem-mini-btn.sec{
+  background:rgba(255,255,255,0.09);
+}
+.gem-key-note{
+  font-size:10.5px;
+  color:rgba(226,232,255,0.65);
+  margin-top:6px;
+  line-height:1.35;
+}
+
+.gem-log{
+  flex:1;
+  min-height:180px;
+  max-height:46vh;
+  overflow-y:auto;
+  padding:12px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  -webkit-overflow-scrolling:touch;
+}
+.gem-msg{
+  max-width:88%;
+  padding:9px 12px;
+  border-radius:16px;
+  font-size:13px;
+  line-height:1.38;
+  word-wrap:break-word;
+}
+.gem-msg.user{
+  align-self:flex-end;
+  background:linear-gradient(135deg,rgba(66,133,244,0.88),rgba(155,114,203,0.88));
+  color:#fff;
+  border-bottom-right-radius:5px;
+}
+.gem-msg.bot{
+  align-self:flex-start;
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.14);
+  color:#f3f6ff;
+  border-bottom-left-radius:5px;
+}
+.gem-chips-run{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-top:7px;
+}
+.gem-run-chip{
+  font-size:10.5px;
+  font-weight:600;
+  padding:3px 8px;
+  border-radius:999px;
+  background:rgba(66,133,244,0.22);
+  border:1px solid rgba(155,114,203,0.45);
+  color:#dbe7ff;
+}
+.gem-confirm-box{
+  margin-top:8px;
+  padding:8px 10px;
+  border-radius:12px;
+  background:rgba(245,166,35,0.14);
+  border:1px solid rgba(245,166,35,0.45);
+}
+.gem-confirm-txt{
+  font-size:11.5px;
+  color:#ffe3ad;
+  margin-bottom:7px;
+}
+.gem-confirm-btns{
+  display:flex;
+  gap:6px;
+}
+.gem-confirm-btns button{
+  flex:1;
+  height:32px;
+  border-radius:10px;
+  border:none;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+.gem-confirm-yes{
+  background:linear-gradient(135deg,#f5a623,#e07a22);
+  color:#111;
+}
+.gem-confirm-no{
+  background:rgba(255,255,255,0.12);
+  color:#fff;
+}
+
+.gem-suggest{
+  display:flex;
+  gap:6px;
+  overflow-x:auto;
+  padding:6px 14px 8px;
+  scrollbar-width:none;
+}
+.gem-suggest::-webkit-scrollbar{display:none;}
+.gem-s-chip{
+  flex-shrink:0;
+  font-size:11.5px;
+  font-weight:600;
+  padding:6px 11px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.18);
+  background:rgba(255,255,255,0.08);
+  color:#e9eeff;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.gem-s-chip:active{transform:scale(0.95);}
+
+.gem-composer{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px 12px;
+  border-top:1px solid rgba(255,255,255,0.12);
+}
+.gem-mic-btn{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,0.3);
+  background:linear-gradient(135deg,#4285F4,#9B72CB,#D96570);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  cursor:pointer;
+  position:relative;
+}
+.gem-mic-btn.listening{
+  animation:gemMicPulse 1.1s ease-in-out infinite;
+  box-shadow:0 0 0 6px rgba(217,101,112,0.32),0 0 20px rgba(66,133,244,0.6);
+}
+@keyframes gemMicPulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.08);}
+}
+.gem-mic-btn svg{width:19px;height:19px;}
+#gemInput{
+  flex:1;
+  min-width:0;
+  height:42px;
+  border-radius:21px;
+  border:1px solid rgba(255,255,255,0.22);
+  background:rgba(255,255,255,0.09);
+  color:#fff;
+  padding:0 14px;
+  font-size:13.5px;
+  outline:none;
+  -webkit-user-select:text;
+  user-select:text;
+}
+#gemInput::placeholder{
+  color:rgba(226,232,255,0.55);
+}
+.gem-send-btn{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,0.22);
+  background:rgba(255,255,255,0.14);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  cursor:pointer;
+}
+.gem-send-btn:active{transform:scale(0.93);}
+.gem-send-btn svg{width:18px;height:18px;}
+
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -4738,7 +5127,7 @@ body.density-large .c-ring > svg:not(.hold-ring-svg){width:27px !important;heigh
 </div>
 
 <!-- BOTTOM NAV -->
-<nav class="nav">
+<nav class="nav nav-with-gemini">
   <button class="nav-btn active" data-tab="auto" onclick="switchTab('auto')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/></svg>
     <span>Авто</span>
@@ -4747,6 +5136,14 @@ body.density-large .c-ring > svg:not(.hold-ring-svg){width:27px !important;heigh
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 2-6 5-6-1 3-2 5-5 6zM14 12c4 0 6 2 6 5-3-1-5-2-6-5zM12 14c0 4-2 6-5 6 1-3 2-5 5-6zM10 12c-4 0-6-2-6-5 3 1 5 2 6 5z"/></svg>
     <span>Климат</span>
   </button>
+  <div class="nav-gemini-slot">
+    <button type="button" id="btnGeminiNav" class="nav-gemini-btn" aria-label="Gemini AI" onclick="window.openGeminiAssistant()">
+      <span class="gem-btn-ring"></span>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 1.8c.3 5.2 2.4 7.7 7.6 8.9-5.2 1.2-7.3 3.7-7.6 8.9-.3-5.2-2.4-7.7-7.6-8.9 5.2-1.2 7.3-3.7 7.6-8.9z"/>
+      </svg>
+    </button>
+  </div>
   <button class="nav-btn" data-tab="body" onclick="switchTab('body')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v18M4 9l8-4 8 4M4 15l8 4 8-4"/></svg>
     <span>Кузов</span>
@@ -11424,5 +11821,746 @@ renderMyPresetUI();
   }
 })();
 </script>
+
+<!-- Gemini AI Assistant Modal (v12.71) -->
+<div id="geminiModal" onclick="if(event.target===this)window.closeGeminiAssistant()">
+  <div class="gem-sheet" role="dialog" aria-modal="true" aria-label="Gemini AI">
+    <div class="gem-head">
+      <div class="gem-title-wrap">
+        <div class="gem-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8c.3 5.2 2.4 7.7 7.6 8.9-5.2 1.2-7.3 3.7-7.6 8.9-.3-5.2-2.4-7.7-7.6-8.9 5.2-1.2 7.3-3.7 7.6-8.9z"/></svg>
+        </div>
+        <div>
+          <div class="gem-title">Gemini AI</div>
+          <div class="gem-sub" id="gemModeSub">Локальный режим</div>
+        </div>
+      </div>
+      <div class="gem-head-actions">
+        <button type="button" class="gem-icon-btn" id="gemKeyToggle" aria-label="API Key" onclick="window.toggleGeminiKeyBox()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3M18 5l2 2"/></svg>
+        </button>
+        <button type="button" class="gem-icon-btn" aria-label="Close" onclick="window.closeGeminiAssistant()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="gem-key-box" id="gemKeyBox">
+      <div style="font-size:11.5px;font-weight:700;" id="gemKeyTitle">Ключ Gemini API (необязательно)</div>
+      <div class="gem-key-row">
+        <input id="gemApiKey" class="gem-key-input" type="password" autocomplete="off" placeholder="AIza...">
+        <button type="button" class="gem-mini-btn" id="gemKeySave" onclick="window.saveGeminiApiKey()">OK</button>
+        <button type="button" class="gem-mini-btn sec" id="gemKeyClear" onclick="window.clearGeminiApiKey()">Сброс</button>
+      </div>
+      <div class="gem-key-note" id="gemKeyNote">Хранится только в браузере (localStorage). Без ключа работает встроенный разбор команд RU/UK/EN. Модель: gemini-2.0-flash.</div>
+    </div>
+
+    <div class="gem-log" id="gemLog"></div>
+
+    <div class="gem-suggest" id="gemSuggest"></div>
+
+    <div class="gem-composer">
+      <button type="button" class="gem-mic-btn" id="gemMicBtn" aria-label="Voice" onclick="window.toggleGeminiVoice()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>
+      </button>
+      <input id="gemInput" type="text" autocomplete="off" placeholder="Скажите или введите команду..." onkeydown="if(event.key==='Enter'){window.sendGeminiPrompt();}">
+      <button type="button" class="gem-send-btn" id="gemSendBtn" aria-label="Send" onclick="window.sendGeminiPrompt()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function initGeminiAssistant(){
+  const LS_KEY = 'zeekr_gemini_api_key_v1';
+  const LS_LANG = 'zeekr_lang_v1';
+  const MODEL = 'gemini-2.0-flash';
+
+  const ALL_CMDS = [
+    'ac','alerts','auto','bat_preheat','cam_probe','camping','charge_current','charge_lid',
+    'charge_limit','charge_start','charge_stop','circulation','climate_via_camping',
+    'defrost_front','defrost_rear','external_speaker','fan','frunk','hazard','location',
+    'locator','lock','mirror_fold','off','on','pet','preset','probe','probe_plus','raw',
+    'reading_all','schedule','seat_heat','seat_massage','seat_vent','sentry',
+    'smart_susp_delete','smart_susp_list','smart_susp_point_toggle','smart_susp_save',
+    'smart_susp_toggle','smart_weather','status','sunshade_close','sunshade_open',
+    'sunshade_pos','susp_height','tailgate','temp','tpms','wake','wheel_heat',
+    'window_close','window_open','window_vent'
+  ];
+
+  const T = {
+    ru: {
+      modeLocal: 'Локальный режим · RU/UK/EN',
+      modeCloud: 'Gemini 2.0 Flash подключён',
+      keyTitle: 'Ключ Gemini API (необязательно)',
+      keyClear: 'Сброс',
+      keyNote: 'Хранится только в браузере (localStorage). Без ключа работает встроенный разбор команд RU/UK/EN.',
+      placeholder: 'Скажите или введите команду...',
+      welcome: 'Готов управлять Zeekr 7X. Нажмите микрофон или напишите команду, например: «Поставь 22 градуса и включи подогрев руля».',
+      listening: 'Слушаю...',
+      noSpeech: 'Голосовой ввод не поддерживается в этом WebView. Введите команду текстом.',
+      notUnderstood: 'Команда не распознана. Попробуйте, например: «Поставь 22°», «Зимний прогрев», «Проветри окна» или «Где авто?».',
+      done: 'Выполнено:',
+      confirmTitle: 'Подтвердите потенциально опасное действие:',
+      confirmYes: 'Подтвердить',
+      confirmNo: 'Отмена',
+      cancelled: 'Действие отменено.',
+      keySaved: 'Ключ Gemini API сохранён.',
+      keyCleared: 'Ключ удалён. Активен локальный режим.',
+      apiFallback: 'Ошибка Gemini API — использован локальный разбор.',
+      suggestions: ['Поставь 22°','Зимний прогрев','Проветри окна','Закрой машину','Где авто?','Подвеска низко']
+    },
+    uk: {
+      modeLocal: 'Локальний режим · UK/RU/EN',
+      modeCloud: 'Gemini 2.0 Flash підключено',
+      keyTitle: 'Ключ Gemini API (необовʼязково)',
+      keyClear: 'Скинути',
+      keyNote: 'Зберігається лише у браузері (localStorage). Без ключа працює вбудований розбір команд UK/RU/EN.',
+      placeholder: 'Скажіть або введіть команду...',
+      welcome: 'Готовий керувати Zeekr 7X. Натисніть мікрофон або напишіть команду, наприклад: «Постав 22 градуси та увімкни підігрів керма».',
+      listening: 'Слухаю...',
+      noSpeech: 'Голосовий ввід не підтримується в цьому WebView. Введіть команду текстом.',
+      notUnderstood: 'Команду не розпізнано. Спробуйте: «Постав 22°», «Зимовий прогрів», «Провітри вікна» або «Де авто?».',
+      done: 'Виконано:',
+      confirmTitle: 'Підтвердьте потенційно небезпечну дію:',
+      confirmYes: 'Підтвердити',
+      confirmNo: 'Скасувати',
+      cancelled: 'Дію скасовано.',
+      keySaved: 'Ключ Gemini API збережено.',
+      keyCleared: 'Ключ видалено. Активний локальний режим.',
+      apiFallback: 'Помилка Gemini API — використано локальний розбір.',
+      suggestions: ['Постав 22°','Зимовий прогрів','Провітри вікна','Замкни авто','Де авто?','Підвіска низько']
+    },
+    en: {
+      modeLocal: 'Local mode · EN/RU/UK',
+      modeCloud: 'Gemini 2.0 Flash connected',
+      keyTitle: 'Gemini API Key (optional)',
+      keyClear: 'Clear',
+      keyNote: 'Stored locally in browser (localStorage). Without a key, built-in EN/RU/UK command parsing works instantly.',
+      placeholder: 'Speak or type a command...',
+      welcome: 'Ready to control Zeekr 7X. Tap the mic or type a command, e.g. "Set temp to 22 and turn on wheel heat".',
+      listening: 'Listening...',
+      noSpeech: 'Speech input is not supported in this WebView. Please type your command.',
+      notUnderstood: 'Could not recognize that command. Try "Set 22°", "Winter warmup", "Vent windows", or "Where is my car?".',
+      done: 'Executed:',
+      confirmTitle: 'Confirm sensitive action:',
+      confirmYes: 'Confirm',
+      confirmNo: 'Cancel',
+      cancelled: 'Action cancelled.',
+      keySaved: 'Gemini API key saved.',
+      keyCleared: 'API key cleared. Local mode active.',
+      apiFallback: 'Gemini API error — fell back to local parser.',
+      suggestions: ['Set 22°','Winter warmup','Vent windows','Lock the car','Where is my car?','Suspension low']
+    }
+  };
+
+  function getLang(){
+    try {
+      const l = localStorage.getItem(LS_LANG);
+      if (l === 'uk' || l === 'en' || l === 'ru') return l;
+    } catch(_){}
+    return 'ru';
+  }
+  function tr(k){
+    const d = T[getLang()] || T.ru;
+    return d[k] !== undefined ? d[k] : T.ru[k];
+  }
+  function getApiKey(){
+    try { return (localStorage.getItem(LS_KEY) || '').trim(); } catch(_){ return ''; }
+  }
+
+  function refreshChrome(){
+    const hasKey = !!getApiKey();
+    const sub = document.getElementById('gemModeSub');
+    if (sub) sub.textContent = hasKey ? tr('modeCloud') : tr('modeLocal');
+    const kt = document.getElementById('gemKeyTitle');
+    if (kt) kt.textContent = tr('keyTitle');
+    const kc = document.getElementById('gemKeyClear');
+    if (kc) kc.textContent = tr('keyClear');
+    const kn = document.getElementById('gemKeyNote');
+    if (kn) kn.textContent = tr('keyNote');
+    const inp = document.getElementById('gemInput');
+    if (inp) inp.placeholder = tr('placeholder');
+    const keyInp = document.getElementById('gemApiKey');
+    if (keyInp && !keyInp.value && hasKey) keyInp.value = getApiKey();
+    const sug = document.getElementById('gemSuggest');
+    if (sug) {
+      sug.innerHTML = '';
+      tr('suggestions').forEach(txt => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'gem-s-chip';
+        b.textContent = txt;
+        b.onclick = () => {
+          const i = document.getElementById('gemInput');
+          if (i) i.value = txt;
+          window.sendGeminiPrompt(txt);
+        };
+        sug.appendChild(b);
+      });
+    }
+  }
+
+  function addMsg(role, text, chips, confirmPayload){
+    const log = document.getElementById('gemLog');
+    if (!log) return;
+    const div = document.createElement('div');
+    div.className = 'gem-msg ' + role;
+    const p = document.createElement('div');
+    p.textContent = text;
+    div.appendChild(p);
+    if (Array.isArray(chips) && chips.length) {
+      const wrap = document.createElement('div');
+      wrap.className = 'gem-chips-run';
+      chips.forEach(c => {
+        const sp = document.createElement('span');
+        sp.className = 'gem-run-chip';
+        sp.textContent = c;
+        wrap.appendChild(sp);
+      });
+      div.appendChild(wrap);
+    }
+    if (confirmPayload && confirmPayload.length) {
+      const box = document.createElement('div');
+      box.className = 'gem-confirm-box';
+      const ct = document.createElement('div');
+      ct.className = 'gem-confirm-txt';
+      ct.textContent = tr('confirmTitle') + ' ' + confirmPayload.map(formatActionChip).join(', ');
+      box.appendChild(ct);
+      const btns = document.createElement('div');
+      btns.className = 'gem-confirm-btns';
+      const yes = document.createElement('button');
+      yes.type = 'button';
+      yes.className = 'gem-confirm-yes';
+      yes.textContent = tr('confirmYes');
+      const no = document.createElement('button');
+      no.type = 'button';
+      no.className = 'gem-confirm-no';
+      no.textContent = tr('confirmNo');
+      yes.onclick = async () => {
+        box.remove();
+        const executed = await executeActions(confirmPayload, true);
+        addMsg('bot', tr('done') + ' ' + executed.join(', '), executed);
+      };
+      no.onclick = () => {
+        box.remove();
+        addMsg('bot', tr('cancelled'));
+      };
+      btns.appendChild(yes);
+      btns.appendChild(no);
+      box.appendChild(btns);
+      div.appendChild(box);
+    }
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function isSensitiveAction(a){
+    if (!a || a.type !== 'cmd') return false;
+    if (a.cmd === 'lock' && (a.value === 0 || a.value === '0' || a.value === false)) return true;
+    if (a.cmd === 'tailgate' && (a.value === 1 || a.value === '1' || a.value === true)) return true;
+    if (a.cmd === 'frunk' && (a.value === 1 || a.value === '1' || a.value === true)) return true;
+    if (a.cmd === 'window_open') return true;
+    return false;
+  }
+
+  function formatActionChip(a){
+    if (a.type === 'tab') return 'tab:' + a.tab;
+    if (a.type === 'lang') return 'lang:' + a.lang;
+    if (a.type === 'fn') return a.fn;
+    if (a.value !== undefined && a.value !== null && a.value !== '') return a.cmd + ':' + (typeof a.value === 'object' ? JSON.stringify(a.value) : a.value);
+    return a.cmd;
+  }
+
+  async function executeActions(actions, confirmed){
+    const done = [];
+    for (const a of actions) {
+      if (!confirmed && isSensitiveAction(a)) continue;
+      if (a.type === 'tab' && typeof window.switchTab === 'function') {
+        window.switchTab(a.tab);
+        done.push(formatActionChip(a));
+      } else if (a.type === 'lang' && typeof window.setAppLang === 'function') {
+        window.setAppLang(a.lang);
+        refreshChrome();
+        done.push(formatActionChip(a));
+      } else if (a.type === 'fn') {
+        if (a.fn === 'runMyPreset' && typeof window.runMyPreset === 'function') {
+          window.runMyPreset();
+          done.push('runMyPreset');
+        } else if (a.fn === 'openSchedule' && typeof window.openSchedule === 'function') {
+          window.openSchedule();
+          done.push('schedule');
+        } else if (typeof window.sendNow === 'function' && a.fn === 'openSchedule') {
+          await window.sendNow({ cmd: 'schedule' }, 'schedule');
+          done.push('schedule');
+        }
+      } else if (a.type === 'cmd' && ALL_CMDS.indexOf(a.cmd) !== -1) {
+        const obj = { cmd: a.cmd };
+        if (a.value !== undefined) obj.value = a.value;
+        if (a.seat !== undefined) obj.seat = a.seat;
+        if (a.level !== undefined) obj.level = a.level;
+        if (typeof window.sendNow === 'function') {
+          await window.sendNow(obj, a.label || formatActionChip(a));
+        }
+        done.push(formatActionChip(a));
+      }
+    }
+    return done;
+  }
+
+  // Built-in local RU/UK/EN parser (works without API key)
+  function parseLocalCommand(raw){
+    const s = String(raw || '').toLowerCase().trim();
+    if (!s) return [];
+    const parts = s.split(/\s*,\s*|\s+(?:и|і|та|and|then|потім|потом)\s+/i).filter(Boolean);
+    const actions = [];
+    const pushUnique = (a) => {
+      const k = JSON.stringify(a);
+      if (!actions.some(x => JSON.stringify(x) === k)) actions.push(a);
+    };
+
+    for (const p of parts) {
+      // Language switching
+      if (/(англ|english|\ben\b|мова.*англ|язык.*англ|switch.*english)/i.test(p)) {
+        pushUnique({ type: 'lang', lang: 'en' }); continue;
+      }
+      if (/(укр|ukrain|\buk\b|україн|мова.*укр|язык.*укр)/i.test(p)) {
+        pushUnique({ type: 'lang', lang: 'uk' }); continue;
+      }
+      if (/(русск|росій|russian|\bru\b|мова.*рос|язык.*рус)/i.test(p)) {
+        pushUnique({ type: 'lang', lang: 'ru' }); continue;
+      }
+
+      // Navigation tabs
+      if (/(открой|відкрий|перейди|open|show|go to).*(климат|клімат|climate)/i.test(p)) {
+        pushUnique({ type: 'tab', tab: 'climate' }); continue;
+      }
+      if (/(открой|відкрий|перейди|open|show|go to).*(кузов|подвеск|підвіск|body|susp)/i.test(p)) {
+        pushUnique({ type: 'tab', tab: 'body' }); continue;
+      }
+      if (/(открой|відкрий|перейди|open|show|go to).*(охран|охорон|страж|вартов|security|guard)/i.test(p)) {
+        pushUnique({ type: 'tab', tab: 'security' }); continue;
+      }
+      if (/(открой|відкрий|перейди|open|show|go to).*(настройк|налаштуван|more|settings)/i.test(p)) {
+        pushUnique({ type: 'tab', tab: 'more' }); continue;
+      }
+      if (/(открой|відкрий|перейди|open|show|go to).*(авто|car|главн|головн|home)/i.test(p)) {
+        pushUnique({ type: 'tab', tab: 'auto' }); continue;
+      }
+
+      // Presets & schedule
+      if (/(зимн|зимов|winter)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'preset', value: 'winter', label: 'Winter 23°' }); continue;
+      }
+      if (/(комфорт|comfort)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'preset', value: 'comfort', label: 'Comfort 21.5°' }); continue;
+      }
+      if (/(лето|літо|охлажд|охолод|cool\b|summer)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'preset', value: 'cool', label: 'Cool 18°' }); continue;
+      }
+      if (/(мой режим|мій режим|мой пресет|мій пресет|my preset)/i.test(p)) {
+        pushUnique({ type: 'fn', fn: 'runMyPreset' }); continue;
+      }
+      if (/(расписани|розклад|schedule)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'schedule', label: 'schedule' }); continue;
+      }
+      if (/(через camping|через кемпинг|через кемпінг|via camping)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'climate_via_camping', label: 'climate_via_camping' }); continue;
+      }
+
+      // Temperature 15-32°
+      const tm = p.match(/(?:постав|став|установ|температур|temp|climate|клімат|климат|сделай|зроби|set)?\s*(\d{2}(?:[.,]\d)?)\s*(?:°|град|deg|c\b)?/i);
+      if (tm && !/(ампер|\sа\s|\sа$|\ba\b|лимит|ліміт|limit|процент|відсот|%|уров|рів|level|скорост|швидк)/i.test(p)) {
+        const tv = parseFloat(tm[1].replace(',', '.'));
+        if (tv >= 15 && tv <= 32) {
+          pushUnique({ type: 'cmd', cmd: 'temp', value: tv, label: tv + '°C' });
+          if (/(и включ|включ|увімк|turn on|set)/i.test(p)) continue;
+          continue;
+        }
+      }
+
+      // Locks (danger on unlock)
+      if (/(открой|відкрий|разблок|розблок|отпереть|відімк|unlock).*(машин|авто|замк|двер|car|door|lock)?/i.test(p) && !/(багаж|капот|франк|frunk|trunk|окн|вікн|window|лючок|шторк|sunshade|зеркал)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'lock', value: 0, label: 'unlock' }); continue;
+      }
+      if (/(закрой|закр|замкн|зачин|заблок|lock).*(машин|авто|замк|двер|car|door|lock)?/i.test(p) && !/(багаж|капот|франк|frunk|trunk|окн|вікн|window|лючок|шторк|sunshade|зеркал)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'lock', value: 1, label: 'lock' }); continue;
+      }
+
+      // Tailgate / trunk
+      if (/(открой|відкрий|open).*(багажник|trunk|tailgate|крышк)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'tailgate', value: 1, label: 'tailgate open' }); continue;
+      }
+      if (/(закрой|зачин|close).*(багажник|trunk|tailgate|крышк)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'tailgate', value: 0, label: 'tailgate close' }); continue;
+      }
+      if (/(багажник|trunk|tailgate)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'tailgate', value: 1, label: 'tailgate' }); continue;
+      }
+
+      // Frunk
+      if (/(закрой|зачин|close).*(капот|франк|frunk)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'frunk', value: 0, label: 'frunk close' }); continue;
+      }
+      if (/(капот|франк|frunk)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'frunk', value: 1, label: 'frunk open' }); continue;
+      }
+
+      // Charge lid & mirrors
+      if (/(лючок|заряд.*порт|charge\s*lid|charge\s*port)/i.test(p)) {
+        const val = /(закрой|зачин|close)/i.test(p) ? 0 : 1;
+        pushUnique({ type: 'cmd', cmd: 'charge_lid', value: val, label: 'charge_lid' }); continue;
+      }
+      if (/(зеркал|дзеркал|mirror)/i.test(p)) {
+        const val = /(разлож|розклад|открой|unfold|open)/i.test(p) ? 0 : 1;
+        pushUnique({ type: 'cmd', cmd: 'mirror_fold', value: val, label: 'mirror_fold' }); continue;
+      }
+
+      // Windows
+      if (/(проветр|провітр|щель|щілин|vent).*(окн|вікн|window)?/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'window_vent', label: 'window_vent' }); continue;
+      }
+      if (/(закрой|зачин|подним|піднім|close).*(окн|вікн|стёкл|стекл|вік|window)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'window_close', label: 'window_close' }); continue;
+      }
+      if (/(открой|відкрий|опуст|open).*(окн|вікн|стёкл|стекл|window)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'window_open', label: 'window_open' }); continue;
+      }
+
+      // Sunshade
+      if (/(шторк|панорам|sunshade|roof)/i.test(p)) {
+        const pm = p.match(/(\d{1,3})\s*%/);
+        if (pm) {
+          pushUnique({ type: 'cmd', cmd: 'sunshade_pos', value: Math.max(0, Math.min(100, parseInt(pm[1], 10))), label: 'sunshade ' + pm[1] + '%' }); continue;
+        }
+        if (/(закрой|зачин|close)/i.test(p)) {
+          pushUnique({ type: 'cmd', cmd: 'sunshade_close', label: 'sunshade_close' }); continue;
+        }
+        pushUnique({ type: 'cmd', cmd: 'sunshade_open', label: 'sunshade_open' }); continue;
+      }
+
+      // Defrost
+      if (/(лобов|оттайк|відтайк|front defrost|windshield)/i.test(p)) {
+        const off = /(выкл|вимк|откл|off|stop)/i.test(p);
+        pushUnique({ type: 'cmd', cmd: 'defrost_front', value: off ? 0 : 1, label: 'defrost_front' }); continue;
+      }
+      if (/(задн.*стекл|задн.*скл|rear defrost|rear glass)/i.test(p)) {
+        const off = /(выкл|вимк|откл|off|stop)/i.test(p);
+        pushUnique({ type: 'cmd', cmd: 'defrost_rear', value: off ? 0 : 1, label: 'defrost_rear' }); continue;
+      }
+
+      // Wheel heat
+      if (/(рул|керм|wheel)/i.test(p)) {
+        const off = /(выкл|вимк|откл|off|stop|(?:^|\s)0(?:\s|$))/i.test(p);
+        const lm = p.match(/([1-3])/);
+        const lvl = off ? 0 : (lm ? parseInt(lm[1], 10) : 3);
+        pushUnique({ type: 'cmd', cmd: 'wheel_heat', value: lvl, label: 'wheel_heat ' + lvl }); continue;
+      }
+
+      // Seat massage
+      if (/(массаж|масаж|massage)/i.test(p)) {
+        const off = /(выкл|вимк|off|(?:^|\s)0(?:\s|$))/i.test(p);
+        const lm = p.match(/([1-3])/);
+        const seat = /(пассаж|пасаж|pass)/i.test(p) ? 'pass' : 'driver';
+        pushUnique({ type: 'cmd', cmd: 'seat_massage', value: off ? 0 : (lm ? parseInt(lm[1], 10) : 2), seat: seat, label: 'massage ' + seat }); continue;
+      }
+
+      // Seat ventilation
+      if (/(вентил|обдув.*сид|обдув.*кресл|vent)/i.test(p)) {
+        const off = /(выкл|вимк|off|(?:^|\s)0(?:\s|$))/i.test(p);
+        const lm = p.match(/([1-3])/);
+        const seat = /(пассаж|пасаж|pass)/i.test(p) ? 'pass' : 'driver';
+        pushUnique({ type: 'cmd', cmd: 'seat_vent', value: off ? 0 : (lm ? parseInt(lm[1], 10) : 3), seat: seat, label: 'seat_vent ' + seat }); continue;
+      }
+
+      // Seat heat
+      if (/(подогрев|підігрів|обогрев|обігрів|seat\s*heat|сиден|кресл|сидін)/i.test(p)) {
+        const off = /(выкл|вимк|off|(?:^|\s)0(?:\s|$))/i.test(p);
+        const lm = p.match(/([1-3])/);
+        let seat = 'driver';
+        if (/(пассаж|пасаж|pass)/i.test(p)) seat = 'pass';
+        else if (/(задн.*лев|задн.*лів|rear.*left)/i.test(p)) seat = 'rear_left';
+        else if (/(задн.*прав|rear.*right)/i.test(p)) seat = 'rear_right';
+        pushUnique({ type: 'cmd', cmd: 'seat_heat', value: off ? 0 : (lm ? parseInt(lm[1], 10) : 2), seat: seat, label: 'seat_heat ' + seat }); continue;
+      }
+
+      // Fan speed
+      if (/(обдув|вентилятор|fan)/i.test(p)) {
+        const off = /(выкл|вимк|off|(?:^|\s)0(?:\s|$))/i.test(p);
+        const fm = p.match(/([0-8])/);
+        pushUnique({ type: 'cmd', cmd: 'fan', value: off ? 0 : (fm ? parseInt(fm[1], 10) : 4), label: 'fan' }); continue;
+      }
+
+      // AUTO / AC / Circulation
+      if (/(?:^|\s)(auto|авто режим|авто)(?:\s|$)/i.test(p) && !/(где|де|where|закрой|замкн|открой|lock)/i.test(p)) {
+        const off = /(выкл|вимк|off)/i.test(p);
+        pushUnique({ type: 'cmd', cmd: 'auto', value: off ? 0 : 1, label: 'AUTO' }); continue;
+      }
+      if (/(\ba\/c\b|\bac\b|кондиционер|кондиціонер)/i.test(p)) {
+        const off = /(выкл|вимк|off)/i.test(p);
+        pushUnique({ type: 'cmd', cmd: 'ac', value: off ? 0 : 1, label: 'A/C' }); continue;
+      }
+      if (/(рециркул|circulation|салон.*снаруж|снаруж|ззовні)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'circulation', label: 'circulation' }); continue;
+      }
+
+      // Climate on/off
+      if (/(выключи|вимкни|выкл|вимк|отключи|turn off|stop).*(климат|клімат|всё|все|climate|all)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'off', label: 'off' }); continue;
+      }
+      if (/(включи|увімкни|вкл|увімк|запусти|turn on|start).*(климат|клімат|climate|прогрев|прогрів)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'wake', label: 'wake' }); continue;
+      }
+
+      // Suspension & Smart Suspension
+      if (/(умн.*подвеск|розумн.*підвіск|smart\s*susp)/i.test(p)) {
+        if (/(сохран|збере|save)/i.test(p)) { pushUnique({ type: 'cmd', cmd: 'smart_susp_save', label: 'smart_susp_save' }); continue; }
+        if (/(удал|видал|delete)/i.test(p)) { pushUnique({ type: 'cmd', cmd: 'smart_susp_delete', label: 'smart_susp_delete' }); continue; }
+        if (/(список|list)/i.test(p)) { pushUnique({ type: 'cmd', cmd: 'smart_susp_list', label: 'smart_susp_list' }); continue; }
+        pushUnique({ type: 'cmd', cmd: 'smart_susp_toggle', label: 'smart_susp_toggle' }); continue;
+      }
+      if (/(подвеск|підвіск|susp|клиренс|кліренс)/i.test(p)) {
+        if (/(очень высок|дуже висок|very high|\b4\b)/i.test(p)) { pushUnique({ type: 'cmd', cmd: 'susp_height', value: 4, label: 'susp_height 4' }); continue; }
+        if (/(высок|висок|high|\b3\b)/i.test(p)) { pushUnique({ type: 'cmd', cmd: 'susp_height', value: 3, label: 'susp_height 3' }); continue; }
+        if (/(низк|низьк|low|\b1\b)/i.test(p)) { pushUnique({ type: 'cmd', cmd: 'susp_height', value: 1, label: 'susp_height 1' }); continue; }
+        pushUnique({ type: 'cmd', cmd: 'susp_height', value: 2, label: 'susp_height 2' }); continue;
+      }
+
+      // Security / modes / lights
+      if (/(страж|вартов|sentry|360)/i.test(p)) {
+        const off = /(выкл|вимк|off)/i.test(p);
+        pushUnique({ type: 'cmd', cmd: 'sentry', value: off ? 0 : 1, label: 'sentry' }); continue;
+      }
+      if (/(camping|кемпинг|кемпінг)/i.test(p)) {
+        const off = /(выкл|вимк|off)/i.test(p);
+        pushUnique({ type: 'cmd', cmd: 'camping', value: off ? 0 : 1, label: 'camping' }); continue;
+      }
+      if (/(pet|питом|улюблен)/i.test(p)) {
+        const off = /(выкл|вимк|off)/i.test(p);
+        pushUnique({ type: 'cmd', cmd: 'pet', value: off ? 0 : 1, label: 'pet' }); continue;
+      }
+      if (/(аварийк|аварійк|hazard)/i.test(p)) {
+        const off = /(выкл|вимк|off)/i.test(p);
+        pushUnique({ type: 'cmd', cmd: 'hazard', value: off ? 0 : 1, label: 'hazard' }); continue;
+      }
+      if (/(посигнал|сигнал|найди|знайди|locator|honk|beep)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'locator', label: 'locator' }); continue;
+      }
+      if (/(свет в салоне|світло в салоні|reading|плафон)/i.test(p)) {
+        const off = /(выкл|вимк|off)/i.test(p);
+        pushUnique({ type: 'cmd', cmd: 'reading_all', value: off ? 0 : 1, label: 'reading_all' }); continue;
+      }
+      if (/(внешн.*динам|зовнішн.*динам|external speaker)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'external_speaker', label: 'external_speaker' }); continue;
+      }
+
+      // Charging & battery
+      if (/(прогрев.*батар|прогрів.*батар|прогрев.*акб|прогрів.*акб|bat.*preheat|battery preheat)/i.test(p)) {
+        const off = /(выкл|вимк|off)/i.test(p);
+        pushUnique({ type: 'cmd', cmd: 'bat_preheat', value: off ? 0 : 1, label: 'bat_preheat' }); continue;
+      }
+      if (/(останови.*заряд|зупини.*заряд|выключи.*заряд|stop charg)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'charge_stop', label: 'charge_stop' }); continue;
+      }
+      if (/(начни.*заряд|почни.*заряд|включи.*заряд|start charg)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'charge_start', label: 'charge_start' }); continue;
+      }
+      if (/(лимит|ліміт|limit).*(заряд|charg)?/i.test(p)) {
+        const lm = p.match(/(\d{2,3})/);
+        pushUnique({ type: 'cmd', cmd: 'charge_limit', value: lm ? parseInt(lm[1], 10) : 80, label: 'charge_limit' }); continue;
+      }
+      if (/(ток заряд|струм заряд|charge current|ампер)/i.test(p)) {
+        const am = p.match(/(\d{1,2})/);
+        pushUnique({ type: 'cmd', cmd: 'charge_current', value: am ? parseInt(am[1], 10) : 16, label: 'charge_current' }); continue;
+      }
+
+      // Telemetry & diagnostics
+      if (/(где авто|де авто|where is|координат|локаци|локаці|location|gps)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'location', label: 'location' }); continue;
+      }
+      if (/(давлени|тиск|шин|колес|коліс|tpms|tire)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'tpms', label: 'tpms' }); continue;
+      }
+      if (/(погод|weather)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'smart_weather', label: 'smart_weather' }); continue;
+      }
+      if (/(статус|status|обнови|онови|refresh)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'status', label: 'status' }); continue;
+      }
+      if (/(cam_probe|камер.*проб|camera probe)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'cam_probe', label: 'cam_probe' }); continue;
+      }
+      if (/(probe|диагностик|діагностик)/i.test(p)) {
+        pushUnique({ type: 'cmd', cmd: 'probe', label: 'probe' }); continue;
+      }
+    }
+    return actions;
+  }
+
+  async function callGeminiApi(promptText){
+    const key = getApiKey();
+    if (!key) return null;
+    const lang = getLang();
+    const sys = [
+      'You are the in-app AI controller for a Zeekr 7X Telegram Mini App.',
+      'Respond strictly with a single JSON object (no markdown fences):',
+      '{"reply":"short reply in user language (' + lang + ')","actions":[...]}',
+      'Each action must be one of:',
+      '- {"type":"cmd","cmd":"<CMD>","value":<optional>,"seat":"<optional>","label":"<short>"}',
+      '- {"type":"tab","tab":"auto|climate|body|security|more"}',
+      '- {"type":"lang","lang":"ru|uk|en"}',
+      '- {"type":"fn","fn":"runMyPreset"}',
+      'Allowed CMD names: ' + ALL_CMDS.join(', ') + '.',
+      'Rules: lock=1 locks, lock=0 unlocks; tailgate=1 opens, tailgate=0 closes; frunk=1 opens, frunk=0 closes; susp_height=1..4 (1 low, 2 standard, 3 high, 4 very high); temp=15..32; fan=0..8; wheel_heat/seat_heat/seat_vent/seat_massage=0..3; preset="winter"|"comfort"|"cool".'
+    ].join('\n');
+
+    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + MODEL + ':generateContent?key=' + encodeURIComponent(key);
+    const resp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sys }] },
+        contents: [{ role: 'user', parts: [{ text: promptText }] }],
+        generationConfig: { temperature: 0.1, responseMimeType: 'application/json' }
+      })
+    });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const data = await resp.json();
+    const raw = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || '';
+    const cleaned = raw.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+    return JSON.parse(cleaned);
+  }
+
+  let recog = null;
+  let isListening = false;
+  function stopVoice(){
+    isListening = false;
+    const btn = document.getElementById('gemMicBtn');
+    if (btn) btn.classList.remove('listening');
+    if (recog) { try { recog.stop(); } catch(_){} }
+  }
+
+  window.toggleGeminiVoice = function(){
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      addMsg('bot', tr('noSpeech'));
+      return;
+    }
+    if (isListening) { stopVoice(); return; }
+    recog = new SR();
+    const l = getLang();
+    recog.lang = l === 'uk' ? 'uk-UA' : (l === 'en' ? 'en-US' : 'ru-RU');
+    recog.interimResults = false;
+    recog.maxAlternatives = 1;
+    const btn = document.getElementById('gemMicBtn');
+    if (btn) btn.classList.add('listening');
+    isListening = true;
+    const inp = document.getElementById('gemInput');
+    if (inp) inp.placeholder = tr('listening');
+    recog.onresult = (e) => {
+      const txt = (e.results && e.results[0] && e.results[0][0] && e.results[0][0].transcript) || '';
+      stopVoice();
+      if (inp) { inp.value = txt; inp.placeholder = tr('placeholder'); }
+      if (txt) window.sendGeminiPrompt(txt);
+    };
+    recog.onerror = () => {
+      stopVoice();
+      if (inp) inp.placeholder = tr('placeholder');
+    };
+    recog.onend = () => {
+      stopVoice();
+      if (inp) inp.placeholder = tr('placeholder');
+    };
+    try { recog.start(); } catch(_) { stopVoice(); }
+  };
+
+  window.openGeminiAssistant = function(){
+    const m = document.getElementById('geminiModal');
+    if (!m) return;
+    if (m.classList.contains('open')) { window.closeGeminiAssistant(); return; }
+    refreshChrome();
+    m.classList.add('open');
+    const log = document.getElementById('gemLog');
+    if (log && !log.children.length) addMsg('bot', tr('welcome'));
+  };
+
+  window.closeGeminiAssistant = function(){
+    stopVoice();
+    const m = document.getElementById('geminiModal');
+    if (m) m.classList.remove('open');
+  };
+
+  window.toggleGeminiKeyBox = function(){
+    const b = document.getElementById('gemKeyBox');
+    if (b) b.classList.toggle('open');
+  };
+
+  window.saveGeminiApiKey = function(){
+    const i = document.getElementById('gemApiKey');
+    const val = i ? i.value.trim() : '';
+    try {
+      if (val) localStorage.setItem(LS_KEY, val);
+      else localStorage.removeItem(LS_KEY);
+    } catch(_){}
+    refreshChrome();
+    addMsg('bot', val ? tr('keySaved') : tr('keyCleared'));
+    const b = document.getElementById('gemKeyBox');
+    if (b) b.classList.remove('open');
+  };
+
+  window.clearGeminiApiKey = function(){
+    const i = document.getElementById('gemApiKey');
+    if (i) i.value = '';
+    try { localStorage.removeItem(LS_KEY); } catch(_){}
+    refreshChrome();
+    addMsg('bot', tr('keyCleared'));
+  };
+
+  window.sendGeminiPrompt = async function(forcedText){
+    const inp = document.getElementById('gemInput');
+    const text = String(forcedText !== undefined ? forcedText : (inp ? inp.value : '')).trim();
+    if (!text) return;
+    if (inp) inp.value = '';
+    addMsg('user', text);
+
+    let reply = '';
+    let actions = [];
+    if (getApiKey()) {
+      try {
+        const res = await callGeminiApi(text);
+        if (res && Array.isArray(res.actions)) {
+          actions = res.actions;
+          reply = res.reply || '';
+        }
+      } catch (_) {
+        addMsg('bot', tr('apiFallback'));
+        actions = parseLocalCommand(text);
+      }
+    } else {
+      actions = parseLocalCommand(text);
+    }
+
+    if (!actions.length) {
+      addMsg('bot', reply || tr('notUnderstood'));
+      return;
+    }
+
+    const safeActions = actions.filter(a => !isSensitiveAction(a));
+    const sensitiveActions = actions.filter(isSensitiveAction);
+    let executed = [];
+    if (safeActions.length) {
+      executed = await executeActions(safeActions, false);
+    }
+    const msgText = reply || (executed.length ? (tr('done') + ' ' + executed.join(', ')) : tr('confirmTitle'));
+    addMsg('bot', msgText, executed, sensitiveActions.length ? sensitiveActions : null);
+  };
+
+  // Expose parser for verification tests
+  window.__geminiParseLocal = parseLocalCommand;
+  window.__geminiAllCmds = ALL_CMDS;
+})();
+</script>
+
 </body>
 </html>
