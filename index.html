@@ -530,4 +530,204 @@ window.stepFan=function(delta){
   };
 })();
 </script>
+
+<style id="zContrastNavV1303Css">
+/* === v13.03: High-contrast grey theme typography + larger bottom nav icons & Gemini + reliable iOS taps === */
+:root{
+  --text:#f8fafc !important;
+  --muted:rgba(241,245,249,0.88) !important;
+  --dim:rgba(226,232,240,0.78) !important;
+}
+
+/* Grey theme & frosted glass text readability */
+.grid-label{color:rgba(248,250,252,0.92) !important;font-weight:600 !important;text-shadow:0 1px 2px rgba(0,0,0,0.28)}
+.sec-title{color:#ffffff !important;text-shadow:0 1px 2px rgba(0,0,0,0.22)}
+.oem-kv span{color:rgba(248,250,252,0.90) !important;font-weight:500 !important;text-shadow:0 1px 2px rgba(0,0,0,0.22)}
+.oem-kv b{color:#ffffff !important;text-shadow:0 1px 2px rgba(0,0,0,0.24)}
+.oem-stat span,.oem-stats.hero-overlay-stats .oem-stat span{color:rgba(248,250,252,0.90) !important;text-shadow:0 1px 2px rgba(0,0,0,0.26)}
+.c-lbl,.tile-name{color:rgba(248,250,252,0.95) !important;text-shadow:0 1px 2px rgba(0,0,0,0.26)}
+.tile-sub{color:rgba(241,245,249,0.84) !important}
+.chg-title{color:#ffffff !important}
+.chg-status-pill{color:#f8fafc !important;background:rgba(15,23,42,0.28) !important;border-color:rgba(255,255,255,0.28) !important}
+.chg-mini-btn{color:#f1f5f9 !important;background:rgba(15,23,42,0.22) !important;border-color:rgba(255,255,255,0.28) !important}
+.chg-bar-scale{color:rgba(248,250,252,0.94) !important;text-shadow:0 1px 2px rgba(0,0,0,0.22)}
+.chg-metric span{color:rgba(241,245,249,0.92) !important;font-weight:600 !important}
+.chg-metric b{color:#ffffff !important}
+.chg-sub-lbl{color:rgba(248,250,252,0.94) !important}
+.chg-sub-lbl b{color:#ffffff !important}
+.zd-lbl{color:rgba(248,250,252,0.94) !important;opacity:1 !important}
+.zd-sub{color:rgba(241,245,249,0.88) !important;opacity:1 !important;text-shadow:0 1px 2px rgba(0,0,0,0.22)}
+.zd-tcam-desc{color:rgba(241,245,249,0.84) !important}
+.svc-kpi-lbl{color:rgba(241,245,249,0.86) !important}
+body.bg-graphite .oem-kv{border-color:rgba(255,255,255,0.24) !important}
+body.bg-graphite .chg-metric{background:rgba(15,23,42,0.18) !important;border-color:rgba(255,255,255,0.18) !important}
+
+/* Bottom navigation bar: bigger icons, bigger Gemini button, reliable tap areas */
+.nav.nav-with-gemini{
+  z-index:50 !important;
+  bottom:calc(12px + env(safe-area-inset-bottom,0px)) !important;
+  width:calc(100% - 14px) !important;
+  max-width:452px !important;
+  min-height:70px !important;
+  padding:7px 6px !important;
+  border-radius:36px !important;
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 62px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) !important;
+  align-items:center !important;
+  gap:1px !important;
+  overflow:visible !important;
+  touch-action:manipulation !important;
+  -webkit-tap-highlight-color:transparent !important;
+  user-select:none !important;
+  -webkit-user-select:none !important;
+}
+.nav.nav-with-gemini .nav-btn{
+  position:relative !important;
+  z-index:2 !important;
+  width:100% !important;
+  min-width:0 !important;
+  min-height:56px !important;
+  padding:7px 1px 6px !important;
+  gap:4px !important;
+  font-size:8.8px !important;
+  font-weight:600 !important;
+  letter-spacing:-0.25px !important;
+  border-radius:28px !important;
+  color:rgba(255,255,255,0.88) !important;
+  cursor:pointer !important;
+  touch-action:manipulation !important;
+  -webkit-tap-highlight-color:transparent !important;
+  user-select:none !important;
+  -webkit-user-select:none !important;
+  transition:background .12s ease,color .12s ease,transform .08s ease !important;
+}
+.nav.nav-with-gemini .nav-btn:active{
+  transform:scale(0.94) !important;
+  background:rgba(255,255,255,0.18) !important;
+}
+.nav.nav-with-gemini .nav-btn.active{
+  color:#ffffff !important;
+  background:rgba(255,255,255,0.26) !important;
+}
+.nav.nav-with-gemini .nav-btn svg{
+  width:24px !important;
+  height:24px !important;
+  flex-shrink:0 !important;
+  pointer-events:none !important;
+}
+.nav.nav-with-gemini .nav-btn span{
+  display:block !important;
+  max-width:100% !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+  line-height:1.1 !important;
+  pointer-events:none !important;
+}
+
+.nav.nav-with-gemini .nav-gemini-slot{
+  width:62px !important;
+  min-height:56px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  position:relative !important;
+  z-index:4 !important;
+  cursor:pointer !important;
+  touch-action:manipulation !important;
+  -webkit-tap-highlight-color:transparent !important;
+}
+.nav.nav-with-gemini .nav-gemini-btn{
+  position:relative !important;
+  width:56px !important;
+  height:56px !important;
+  border-radius:50% !important;
+  border:1.5px solid rgba(255,255,255,0.58) !important;
+  margin:-4px auto !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  cursor:pointer !important;
+  touch-action:manipulation !important;
+  -webkit-tap-highlight-color:transparent !important;
+  user-select:none !important;
+  -webkit-user-select:none !important;
+  z-index:5 !important;
+  box-shadow:0 8px 24px rgba(110,115,245,0.56),0 2px 12px rgba(217,101,112,0.40),inset 0 1px 1.5px rgba(255,255,255,0.52) !important;
+}
+.nav.nav-with-gemini .nav-gemini-btn:active{
+  transform:scale(0.92) !important;
+}
+.nav.nav-with-gemini .nav-gemini-btn svg{
+  width:32px !important;
+  height:32px !important;
+  pointer-events:none !important;
+}
+.nav.nav-with-gemini .gem-btn-ring{
+  pointer-events:none !important;
+  inset:-5px !important;
+}
+body{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px)) !important}
+</style>
+<script id="zNavFixV1303Js">
+(function(){
+  if(window.__zNavFixV1303)return;
+  window.__zNavFixV1303=true;
+  var nav=document.querySelector('nav.nav.nav-with-gemini');
+  if(!nav)return;
+  var startX=0,startY=0,activeEl=null,lastFastTs=0;
+  function resolveTarget(el){
+    if(!el||!el.closest)return null;
+    var g=el.closest('#btnGeminiNav, .nav-gemini-slot');
+    if(g)return {type:'gemini',el:g};
+    var b=el.closest('.nav-btn[data-tab]');
+    if(b)return {type:'tab',tab:b.getAttribute('data-tab'),el:b};
+    return null;
+  }
+  function trigger(info){
+    if(!info)return;
+    try{
+      if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.HapticFeedback){
+        window.Telegram.WebApp.HapticFeedback.selectionChanged();
+      }
+    }catch(_){}
+    if(info.type==='gemini'){
+      if(typeof window.openGeminiAssistant==='function')window.openGeminiAssistant();
+    }else if(info.type==='tab'&&info.tab){
+      if(typeof switchTab==='function')switchTab(info.tab);
+    }
+  }
+  nav.addEventListener('touchstart',function(e){
+    var t=e.touches&&e.touches[0];
+    if(!t)return;
+    startX=t.clientX;startY=t.clientY;
+    activeEl=resolveTarget(e.target);
+  },{passive:true});
+  nav.addEventListener('touchend',function(e){
+    if(!activeEl)return;
+    var t=e.changedTouches&&e.changedTouches[0];
+    var target=activeEl;
+    activeEl=null;
+    if(!t)return;
+    var dist=Math.hypot(t.clientX-startX,t.clientY-startY);
+    if(dist>18)return;
+    e.preventDefault();
+    lastFastTs=Date.now();
+    trigger(target);
+  },{passive:false});
+  nav.addEventListener('touchcancel',function(){activeEl=null;},{passive:true});
+  nav.addEventListener('click',function(e){
+    if(Date.now()-lastFastTs<450){
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    var gSlot=e.target&&e.target.closest&&e.target.closest('.nav-gemini-slot');
+    if(gSlot&&!(e.target.closest&&e.target.closest('#btnGeminiNav'))){
+      e.preventDefault();
+      trigger({type:'gemini',el:gSlot});
+    }
+  },true);
+})();
+</script>
 </body></html>
