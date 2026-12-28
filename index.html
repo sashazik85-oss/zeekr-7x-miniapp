@@ -221,6 +221,21 @@
     var _isChg = (d.state === 1 || d.plugState === 2);
     var _isStop = (d.state === 0);
     var _isDone = (d.state === 2);
+    if (typeof d.soc === "number" && isFinite(d.soc) && d.soc >= 0 && d.soc <= 100) {
+      try {
+        var _dTsS = d.ts ? (d.ts > 1e12 ? Math.floor(d.ts/1000) : d.ts) : 0;
+        var _bTsS = window.__lastBarTs ? (window.__lastBarTs > 1e12 ? Math.floor(window.__lastBarTs/1000) : window.__lastBarTs) : 0;
+        if (!_dTsS || !_bTsS || _dTsS >= _bTsS - 180) {
+          var _es = document.getElementById("stSoc");
+          var _ef = document.getElementById("batFill");
+          var _si = Math.round(d.soc);
+          if (_es) _es.textContent = String(_si);
+          if (_ef) _ef.style.width = Math.min(100, _si) + "%";
+          window.__lastValidSoc = String(_si);
+          try { localStorage.setItem("zeekr_last_soc_v1", String(_si)); } catch(_){}
+        }
+      } catch(_){}
+    }
     if (typeof window.syncChgFromZchg === "function") {
       try {
         window.syncChgFromZchg({
@@ -506,6 +521,23 @@ window.stepFan=function(delta){
 </script><script>
 (function(){
   var lastSyncPing = 0;
+  try {
+    var _cs = localStorage.getItem("zeekr_last_soc_v1");
+    var _cr = localStorage.getItem("zeekr_last_range_v1");
+    if (_cs && /^\d{1,3}$/.test(_cs)) {
+      window.__lastValidSoc = _cs;
+      var _elS = document.getElementById("stSoc");
+      var _elF = document.getElementById("batFill");
+      if (_elS && (!_elS.textContent || _elS.textContent === "—")) _elS.textContent = _cs;
+      if (_elF) _elF.style.width = Math.min(100, parseInt(_cs, 10) || 0) + "%";
+    }
+    if (_cr && /^\d{1,4}$/.test(_cr)) {
+      window.__lastValidRange = _cr;
+      var _elR = document.getElementById("stRange");
+      var _lng = localStorage.getItem("zeekr_lang_v1") || "ru";
+      if (_elR && (!_elR.textContent || _elR.textContent.indexOf("—") === 0)) _elR.textContent = _cr + " " + (_lng === "en" ? "km" : "км");
+    }
+  } catch(_){}
   window.__requestSilentSync = function(){
     try {
       var now = Date.now();
@@ -517,12 +549,26 @@ window.stepFan=function(delta){
       var payload = JSON.stringify({cmd:"charge_status", ts: now});
       var base = "https://api.telegram.org/bot" + cfg.token;
       var mid = (typeof getCachedMsgId === "function") ? getCachedMsgId() : 0;
-      if (mid > 0) {
+      var sendSilent = function(targetId){
+        if (!targetId || targetId <= 0) return;
         fetch(base + "/editMessageText", {
           method: "POST",
           headers: {"Content-Type": "application/json"},
-          body: JSON.stringify({chat_id: cfg.chat, message_id: mid, text: payload})
+          body: JSON.stringify({chat_id: cfg.chat, message_id: targetId, text: payload})
         }).catch(function(){});
+      };
+      if (mid > 0) {
+        sendSilent(mid);
+      } else {
+        fetch(base + "/getChat?chat_id=" + encodeURIComponent(cfg.chat), {cache:"no-store"})
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(j){
+            var pid = j && j.ok && j.result && j.result.pinned_message ? j.result.pinned_message.message_id : 0;
+            if (pid > 0) {
+              if (typeof setCachedMsgId === "function") setCachedMsgId(pid);
+              sendSilent(pid);
+            }
+          }).catch(function(){});
       }
       setTimeout(function(){ if (typeof refreshState === "function") refreshState(false); if (typeof window.pollPinnedZchg === "function") window.pollPinnedZchg(); }, 1800);
       setTimeout(function(){ if (typeof refreshState === "function") refreshState(false); if (typeof window.pollPinnedZchg === "function") window.pollPinnedZchg(); }, 3800);
