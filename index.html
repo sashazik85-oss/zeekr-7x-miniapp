@@ -803,4 +803,301 @@ html,body{
   window.addEventListener('scroll',onScroll,{passive:true});
 })();
 </script>
+<style id="zUnifiedThemeV1305Css">
+/* === v13.05: Unified Photo-3 dark-glass + emerald palette across ALL tabs & tight bottom scroll clearance === */
+
+:root{
+  --amber:#34d399 !important;
+  --amber-soft:rgba(16,185,129,0.18) !important;
+  --amber-line:rgba(110,231,183,0.58) !important;
+  --green:#10b981 !important;
+  --green-soft:rgba(16,185,129,0.22) !important;
+  --green-line:rgba(110,231,183,0.72) !important;
+  --blue:#94a3b8 !important;
+  --blue-soft:rgba(255,255,255,0.10) !important;
+  --blue-line:rgba(255,255,255,0.24) !important;
+  --accent:#34d399 !important;
+  --accent-c:#34d399 !important;
+  --accent-bg:rgba(16,185,129,0.30) !important;
+  --accent-rim:#6ee7b7 !important;
+}
+
+/* --- 1. Bottom Scroll Space Fix across ALL tabs (eliminates trailing gap above floating nav) --- */
+html,body{
+  height:auto !important;
+  min-height:0 !important;
+  padding-bottom:0 !important;
+  margin-bottom:0 !important;
+  overscroll-behavior-y:none !important;
+}
+.app-shell{
+  display:block !important;
+  height:auto !important;
+  min-height:0 !important;
+  padding-bottom:0 !important;
+  margin-bottom:0 !important;
+  overflow-x:clip !important;
+}
+.view{
+  height:auto !important;
+  min-height:0 !important;
+  padding:12px 12px calc(90px + env(safe-area-inset-bottom,0px)) !important;
+  margin:0 !important;
+}
+.view > *:last-child,
+#secWidgetsGrid > section.card:last-of-type,
+#bodyWidgetsGrid > section.card:last-of-type,
+.view > .card:last-of-type,
+.view > .card:last-child,
+#view-auto > *:last-child,
+#view-climate > *:last-child,
+#view-body > *:last-child,
+#view-security > *:last-child,
+#view-service > *:last-child,
+#view-more > *:last-child{
+  margin-bottom:0 !important;
+}
+#secWidgetsGrid,
+#bodyWidgetsGrid{
+  padding-bottom:0 !important;
+  margin-bottom:0 !important;
+}
+
+/* --- 2. Neutral Glass Cards & Inactive Controls (matching Photo 3 Home Screen) --- */
+.card.amber-frame,
+.sc-card.amber,
+.sc-card.blue,
+.sc-card.neutral{
+  border-color:rgba(255,255,255,0.16) !important;
+  background:rgba(255,255,255,0.07) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.14) !important;
+}
+
+/* Temperature capsule: neutral glass when off, subtle emerald when on (no brownish-amber tint) */
+.temp-horiz,
+.temp-capsule{
+  border:1px solid rgba(255,255,255,0.22) !important;
+  background:rgba(255,255,255,0.10) !important;
+  box-shadow:0 4px 14px rgba(0,0,0,0.22),inset 0 1px 0 rgba(255,255,255,0.22) !important;
+}
+.temp-horiz .temp-step,
+.temp-capsule .temp-step,
+.temp-step{
+  background:rgba(255,255,255,0.16) !important;
+  border:1px solid rgba(255,255,255,0.26) !important;
+  color:#ffffff !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.24) !important;
+}
+.temp-horiz .ts,
+.temp-capsule .ts{
+  color:rgba(241,245,249,0.74) !important;
+}
+.temp-horiz.on,
+.temp-capsule.on{
+  border-color:#6ee7b7 !important;
+  background:linear-gradient(180deg,rgba(16,185,129,0.26) 0%,rgba(5,150,105,0.16) 100%) !important;
+  box-shadow:0 0 16px rgba(16,185,129,0.24),inset 0 1px 0 rgba(255,255,255,0.24) !important;
+}
+.temp-horiz.on .ts,
+.temp-capsule.on .ts{
+  color:#a7f3d0 !important;
+}
+
+/* Climate buttons inactive state: neutral white/silver text & dot (no harsh red/pink on OFF) */
+.cl-btn{
+  background:rgba(255,255,255,0.11) !important;
+  border:1px solid rgba(255,255,255,0.22) !important;
+  color:#f1f5f9 !important;
+}
+.cl-btn svg{color:#e2e8f0 !important;}
+.cl-btn b{color:#f8fafc !important;}
+.cl-btn span{color:rgba(241,245,249,0.70) !important;}
+.cl-btn .cdot{
+  background:rgba(255,255,255,0.34) !important;
+  box-shadow:none !important;
+}
+
+/* Inactive preset buttons, scenario buttons, and refresh button: neutral glass (no yellow/blue borders) */
+.pr-btn,
+.pr-btn.amber,
+.pr-btn.blue,
+.action-btn,
+.action-btn.amber,
+.action-btn.blue,
+.sc-btn,
+.seg-btn,
+.zd-btn,
+.zd-btn.is-blue,
+.chg-mini-btn,
+.win-opt-btn,
+.win-opt-btn.amber,
+.win-opt-btn.blue{
+  background:rgba(255,255,255,0.12) !important;
+  border:1px solid rgba(255,255,255,0.22) !important;
+  color:#f1f5f9 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.18) !important;
+}
+.pr-btn span{color:rgba(241,245,249,0.72) !important;}
+.pr-btn b{color:#ffffff !important;}
+
+/* --- 3. Cabin Diagram Hotspot Badges: neutral glass when OFF, emerald green when ON --- */
+.hs-badge,
+.hs-badge.red,
+.hs-badge.amber,
+.hs-badge.blue{
+  background:rgba(15,23,42,0.72) !important;
+  border:1.5px solid rgba(255,255,255,0.28) !important;
+  color:#f1f5f9 !important;
+  box-shadow:0 4px 12px rgba(0,0,0,0.42) !important;
+}
+.hs-temp-pill{
+  background:rgba(15,23,42,0.86) !important;
+  border:1px solid rgba(255,255,255,0.26) !important;
+  color:#ffffff !important;
+}
+.hs-badge.on-blue,
+.hs-badge.on-amber,
+.hotspot .hs-badge.is-filled-red,
+.hotspot .hs-badge.is-filled-amber,
+.hotspot .hs-badge.is-filled-blue,
+.hotspot .hs-badge.is-filled-green{
+  background:linear-gradient(180deg,rgba(16,185,129,0.88) 0%,rgba(5,150,105,0.84) 100%) !important;
+  border-color:#6ee7b7 !important;
+  color:#ffffff !important;
+  box-shadow:0 0 16px rgba(16,185,129,0.58),0 4px 12px rgba(0,0,0,0.40) !important;
+}
+
+/* --- 4. ALL Active States Unified to Photo 3 Emerald Green --- */
+.cl-btn.on-green,
+.cl-btn.on-amber,
+.cl-btn.on-blue,
+.seg-btn.active,
+.seg-btn.active-amber,
+.seg-btn.active-blue,
+.pr-btn.is-active-amber,
+.pr-btn.is-active-blue,
+.pr-btn.is-on-amber,
+.pr-btn.is-on-blue,
+.action-btn.green,
+.action-btn.filled-green,
+.action-btn.filled-amber,
+.action-btn.filled-blue,
+.sc-btn.is-on-green,
+.sc-btn.is-on-amber,
+.sc-btn.is-on-blue,
+.susp-btn.active-amber,
+.fan-btn.active,
+.media-btn.is-muted,
+.chg-btn-start.is-on,
+.zd-btn.is-on,
+.zd-lim-btn.is-active,
+.zd-lim-btn.active,
+.chg-mini-btn.on,
+.map-layer-btn.active,
+.svc-cond-btn.active{
+  background:linear-gradient(180deg,rgba(16,185,129,0.82) 0%,rgba(5,150,105,0.78) 100%) !important;
+  border:1px solid #6ee7b7 !important;
+  color:#ffffff !important;
+  box-shadow:0 0 16px rgba(16,185,129,0.34),inset 0 1px 0 rgba(255,255,255,0.28) !important;
+}
+.cl-btn.on-green svg,.cl-btn.on-green b,.cl-btn.on-green span,
+.cl-btn.on-amber svg,.cl-btn.on-amber b,.cl-btn.on-amber span,
+.cl-btn.on-blue svg,.cl-btn.on-blue b,.cl-btn.on-blue span,
+.pr-btn.is-active-amber b,.pr-btn.is-active-amber span,
+.pr-btn.is-active-blue b,.pr-btn.is-active-blue span,
+.pr-btn.is-on-amber b,.pr-btn.is-on-amber span,
+.pr-btn.is-on-blue b,.pr-btn.is-on-blue span{
+  color:#ffffff !important;
+}
+.cl-btn.on-green .cdot,
+.cl-btn.on-amber .cdot,
+.cl-btn.on-blue .cdot{
+  background:#ecfdf5 !important;
+  box-shadow:0 0 6px #6ee7b7 !important;
+}
+
+/* Home/Body/Security circular tiles unified to emerald green when active */
+.tile.active-green::before,
+.tile.active-amber::before,
+.tile.active-blue::before,
+.c-act.is-on-green .c-ring,
+.c-act.is-on-amber .c-ring,
+.c-act.is-on-blue .c-ring,
+.c-act.is-on-lilac .c-ring{
+  background:linear-gradient(180deg,rgba(16,185,129,0.76) 0%,rgba(5,150,105,0.72) 100%) !important;
+  border-color:#6ee7b7 !important;
+  color:#ffffff !important;
+  box-shadow:0 0 16px rgba(16,185,129,0.38),inset 0 1px 0 rgba(255,255,255,0.28) !important;
+}
+.tile.active-green svg,.tile.active-green .tile-sub,
+.tile.active-amber svg,.tile.active-amber .tile-sub,
+.tile.active-blue svg,.tile.active-blue .tile-sub{
+  color:#6ee7b7 !important;
+}
+.tile.active-green .dot-st,
+.tile.active-amber .dot-st,
+.tile.active-blue .dot-st{
+  background:#34d399 !important;
+  box-shadow:0 0 6px #34d399 !important;
+}
+
+/* Zeekr 9-segment fan bar: emerald green active segments matching Photo 3 */
+.fan-bar-zeekr .fan-btn.fan-seg.active .fan-seg-bar{
+  background:linear-gradient(180deg,#34d399 0%,#10b981 100%) !important;
+  box-shadow:0 0 8px rgba(16,185,129,0.48),inset 0 1px 0 rgba(255,255,255,0.32) !important;
+}
+
+/* Charging card stopped state: clean neutral glass instead of harsh amber */
+.chg-card.is-stopped{
+  border-color:rgba(255,255,255,0.22) !important;
+}
+.chg-card.is-stopped .chg-dot{
+  background:rgba(241,245,249,0.68) !important;
+  box-shadow:none !important;
+}
+.chg-card.is-stopped .chg-status-pill{
+  background:rgba(255,255,255,0.12) !important;
+  border-color:rgba(255,255,255,0.24) !important;
+  color:#f1f5f9 !important;
+}
+.chg-card.is-stopped .chg-bar-fill{
+  background:linear-gradient(90deg,rgba(148,163,184,0.75) 0%,rgba(226,232,240,0.85) 100%) !important;
+}
+.chg-btn-stop.is-on{
+  background:rgba(255,255,255,0.22) !important;
+  border-color:rgba(255,255,255,0.48) !important;
+  color:#ffffff !important;
+  box-shadow:none !important;
+}
+
+/* Badges & pills unified */
+.v42-badge.eco{border-color:#6ee7b7 !important;background:rgba(16,185,129,0.22) !important;color:#d1fae5 !important;}
+.v42-badge.norm,
+.v42-badge.dyn{border-color:rgba(255,255,255,0.26) !important;background:rgba(255,255,255,0.12) !important;color:#f1f5f9 !important;}
+.pill.online,
+.stage-pill.locked,
+.cta-pill.green{
+  border-color:#6ee7b7 !important;
+  background:rgba(16,185,129,0.22) !important;
+  color:#d1fae5 !important;
+}
+
+/* Confirm button & hold ring unified to emerald */
+.confirm-btn.danger{
+  border-color:#6ee7b7 !important;
+  background:linear-gradient(180deg,rgba(16,185,129,0.82),rgba(5,150,105,0.78)) !important;
+  color:#ffffff !important;
+}
+.hold-btn[data-hold="trunk"] .hold-ring-prog,
+.hold-btn[data-hold="hood"] .hold-ring-prog{
+  stroke:#34d399 !important;
+  filter:drop-shadow(0 0 6px #34d399) !important;
+}
+
+/* Toast keeps emerald border matching Photo 3 */
+.toast{
+  --toast-c:#34d399 !important;
+  --toast-tint:rgba(16,185,129,0.22) !important;
+}
+</style>
 </body></html>
