@@ -2516,32 +2516,75 @@ body.density-large .lilac-stage .hotspot .hs-badge>svg:not(.hold-ring-svg){width
     window.applyOptimistic.__v1320 = true;
   }
 })();
-</script><style id="zIosPageTransitionV1338Css">
+</script><style id="zIosPageTransitionV1339Css">
 html,body,.app-shell{overflow-x:clip}
-.view{will-change:auto}
-.view.z-page-anim{animation:none !important;will-change:transform}
-.view.z-swipe-preview{display:block !important;animation:none !important;will-change:transform;position:fixed;z-index:11;pointer-events:none;margin:0;box-sizing:border-box}
-.view.z-outgoing-overlay{display:block !important;animation:none !important;will-change:transform;position:fixed;z-index:10;pointer-events:none;margin:0;box-sizing:border-box}
+/* Permanently kill legacy fadeIn keyframe on .view to eliminate end-of-switch flash */
+.view,
+.view.active{
+  animation:none !important;
+  -webkit-animation:none !important;
+}
+.view{
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+.view.z-page-anim{
+  animation:none !important;
+  -webkit-animation:none !important;
+  will-change:transform;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  contain:layout style;
+}
+.view.z-swipe-preview,
+.view.z-outgoing-overlay{
+  display:block !important;
+  animation:none !important;
+  -webkit-animation:none !important;
+  will-change:transform;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  contain:layout style;
+  position:fixed;
+  z-index:11;
+  pointer-events:none;
+  margin:0;
+  box-sizing:border-box;
+  overflow:hidden;
+}
+.view.z-outgoing-overlay{
+  z-index:10;
+}
+nav.nav{
+  transform:translate3d(0,0,0);
+  -webkit-transform:translate3d(0,0,0);
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
 #zPageDotsPill{
   position:fixed;
   left:50%;
   bottom:calc(78px + env(safe-area-inset-bottom,0px));
-  transform:translateX(-50%) translateY(8px) scale(0.92);
+  transform:translate3d(-50%,8px,0) scale(0.92);
+  -webkit-transform:translate3d(-50%,8px,0) scale(0.92);
   z-index:45;
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:4px;
-  padding:6px 12px 7px;
+  gap:5px;
+  padding:6px 14px 7px;
   border-radius:999px;
-  background:rgba(28,32,38,0.52);
-  border:0.5px solid rgba(255,255,255,0.30);
-  box-shadow:0 10px 28px rgba(0,0,0,0.38),inset 0 1px 0 rgba(255,255,255,0.28);
-  backdrop-filter:blur(24px) saturate(180%);
-  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  background:rgba(28,32,38,0.58);
+  border:0.5px solid rgba(255,255,255,0.28);
+  box-shadow:0 10px 28px rgba(0,0,0,0.36),inset 0 1px 0 rgba(255,255,255,0.24);
+  backdrop-filter:blur(22px) saturate(170%);
+  -webkit-backdrop-filter:blur(22px) saturate(170%);
   opacity:0;
   pointer-events:none;
-  transition:opacity .28s cubic-bezier(0.22,1,0.36,1),transform .32s cubic-bezier(0.22,1,0.36,1);
+  will-change:transform,opacity;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  transition:opacity .24s cubic-bezier(0.32,0.72,0,1),transform .30s cubic-bezier(0.32,0.72,0,1);
   user-select:none;
   -webkit-user-select:none;
   -webkit-touch-callout:none;
@@ -2550,23 +2593,20 @@ html,body,.app-shell{overflow-x:clip}
 #zPageDotsPill.is-visible{
   opacity:1;
   pointer-events:auto;
-  transform:translateX(-50%) translateY(0) scale(1);
+  transform:translate3d(-50%,0,0) scale(1);
+  -webkit-transform:translate3d(-50%,0,0) scale(1);
 }
 #zPageDotsPill .z-pd-meta{
   display:flex;
   align-items:center;
-  gap:5px;
-  font-size:10px;
+  justify-content:center;
+  font-size:10.5px;
   font-weight:600;
   letter-spacing:0.01em;
   line-height:1;
-  color:rgba(255,255,255,0.88);
+  color:rgba(255,255,255,0.90);
   white-space:nowrap;
   text-shadow:0 1px 2px rgba(0,0,0,0.35);
-}
-#zPageDotsPill .z-pd-count{
-  color:rgba(255,255,255,0.62);
-  font-variant-numeric:tabular-nums;
 }
 #zPageDotsPill .z-pd-dots{
   display:flex;
@@ -2581,14 +2621,14 @@ html,body,.app-shell{overflow-x:clip}
   padding:0;
   border:0;
   border-radius:999px;
-  background:rgba(255,255,255,0.36);
+  background:rgba(255,255,255,0.34);
   cursor:pointer;
-  transition:transform .24s cubic-bezier(0.22,1,0.36,1),background-color .24s ease,box-shadow .24s ease;
+  transition:transform .26s cubic-bezier(0.32,0.72,0,1),background-color .22s ease,box-shadow .22s ease;
   -webkit-tap-highlight-color:transparent;
 }
 #zPageDotsPill .z-pd-dot.is-active{
   background:#ffffff;
-  transform:scale(1.22);
+  transform:scale(1.25);
   box-shadow:0 0 8px rgba(255,255,255,0.62);
 }
 @media (prefers-reduced-motion:reduce){
@@ -2596,22 +2636,26 @@ html,body,.app-shell{overflow-x:clip}
   .view.z-page-anim,.view.z-swipe-preview,.view.z-outgoing-overlay{transition:none !important}
 }
 </style>
-<script id="zIosPageTransitionV1338Js">
+<script id="zIosPageTransitionV1339Js">
 (function(){
-  if(window.__zIosPageTransitionV1338)return;
-  window.__zIosPageTransitionV1338=true;
+  if(window.__zIosPageTransitionV1339)return;
+  window.__zIosPageTransitionV1339=true;
 
-  var GAP=14;
-  var ANIM_MS=340;
-  var SWIPE_ANIM_MS=290;
-  var PILL_HIDE_MS=1450;
-  var EASING="cubic-bezier(0.22,1,0.36,1)";
+  var GAP=16;
+  var ANIM_MS=380;
+  var SWIPE_ANIM_MS=320;
+  var PILL_HIDE_MS=1400;
+  // Native iOS sheet/page deceleration curve (fast launch, silky settle, zero bounce)
+  var EASING="cubic-bezier(0.32,0.72,0,1)";
 
-  var pillEl=null,pillNameEl=null,pillCountEl=null,dotsWrapEl=null;
+  var pillEl=null,pillNameEl=null,dotsWrapEl=null;
   var pillTimer=0;
   var animToken=0;
   var activeCleanupTimer=0;
   var activeCleanupFn=null;
+  var activeEndTarget=null;
+  var activeEndHandler=null;
+  var pendingRaf1=0,pendingRaf2=0;
 
   function getTabs(){
     var btns=document.querySelectorAll("nav.nav .nav-btn[data-tab]");
@@ -2659,14 +2703,7 @@ html,body,.app-shell{overflow-x:clip}
     meta.className="z-pd-meta";
     pillNameEl=document.createElement("span");
     pillNameEl.className="z-pd-name";
-    var sep=document.createElement("span");
-    sep.className="z-pd-sep";
-    sep.textContent="\u00b7";
-    pillCountEl=document.createElement("span");
-    pillCountEl.className="z-pd-count";
     meta.appendChild(pillNameEl);
-    meta.appendChild(sep);
-    meta.appendChild(pillCountEl);
 
     dotsWrapEl=document.createElement("div");
     dotsWrapEl.className="z-pd-dots";
@@ -2685,19 +2722,19 @@ html,body,.app-shell{overflow-x:clip}
     if(dotsWrapEl.children.length!==tabs.length){
       dotsWrapEl.innerHTML="";
       for(var i=0;i<tabs.length;i++){
-        (function(t,index){
+        (function(t){
           var d=document.createElement("button");
           d.type="button";
           d.className="z-pd-dot";
           d.setAttribute("data-dot-tab",t);
-          d.setAttribute("aria-label",(index+1)+"/"+tabs.length);
+          d.setAttribute("aria-label",getTabLabel(t));
           d.addEventListener("click",function(e){
             e.preventDefault();
             e.stopPropagation();
             if(typeof window.switchTab==="function")window.switchTab(t);
           });
           dotsWrapEl.appendChild(d);
-        })(tabs[i],i);
+        })(tabs[i]);
       }
     }
     for(var j=0;j<dotsWrapEl.children.length;j++){
@@ -2705,9 +2742,9 @@ html,body,.app-shell{overflow-x:clip}
       var isAct=j===idx;
       dot.classList.toggle("is-active",isAct);
       dot.setAttribute("aria-selected",isAct?"true":"false");
+      dot.setAttribute("aria-label",getTabLabel(tabs[j]));
     }
     pillNameEl.textContent=getTabLabel(tabs[idx]);
-    pillCountEl.textContent=(idx+1)+"/"+tabs.length;
     positionPill();
   }
 
@@ -2727,7 +2764,7 @@ html,body,.app-shell{overflow-x:clip}
   function runTabHooks(name){
     try{
       if(name==="security"&&typeof window.refreshCarMap==="function"){
-        setTimeout(window.refreshCarMap,90);
+        setTimeout(window.refreshCarMap,60);
       }
       if(name==="service"&&typeof window.renderServiceView==="function"){
         window.renderServiceView();
@@ -2747,26 +2784,64 @@ html,body,.app-shell{overflow-x:clip}
 
   function resetViewStyle(el){
     if(!el)return;
+    el.style.transition="none";
     el.classList.remove("z-page-anim","z-swipe-preview","z-outgoing-overlay");
-    el.style.transition="";
     el.style.transform="";
     el.style.position="";
     el.style.left="";
     el.style.top="";
     el.style.width="";
+    el.style.maxHeight="";
     el.style.zIndex="";
     el.style.pointerEvents="";
     el.style.margin="";
+    el.style.transition="";
+  }
+
+  function cancelPendingRafs(){
+    if(pendingRaf1){cancelAnimationFrame(pendingRaf1);pendingRaf1=0;}
+    if(pendingRaf2){cancelAnimationFrame(pendingRaf2);pendingRaf2=0;}
+  }
+
+  function detachEndListener(){
+    if(activeEndTarget&&activeEndHandler){
+      activeEndTarget.removeEventListener("transitionend",activeEndHandler);
+    }
+    activeEndTarget=null;
+    activeEndHandler=null;
   }
 
   function cancelActiveTransition(){
     animToken++;
+    cancelPendingRafs();
+    detachEndListener();
     if(activeCleanupTimer){clearTimeout(activeCleanupTimer);activeCleanupTimer=0;}
     if(activeCleanupFn){
       var fn=activeCleanupFn;
       activeCleanupFn=null;
       fn();
     }
+  }
+
+  function scheduleFinish(targetEl,token,durationMs,onDone){
+    var finished=false;
+    function finish(){
+      if(finished||token!==animToken)return;
+      finished=true;
+      detachEndListener();
+      if(activeCleanupTimer){clearTimeout(activeCleanupTimer);activeCleanupTimer=0;}
+      onDone();
+    }
+    if(targetEl){
+      activeEndTarget=targetEl;
+      activeEndHandler=function(e){
+        if(e&&e.target===targetEl&&e.propertyName==="transform"){
+          finish();
+        }
+      };
+      targetEl.addEventListener("transitionend",activeEndHandler);
+    }
+    activeCleanupTimer=setTimeout(finish,durationMs+80);
   }
 
   function reducedMotion(){
@@ -2777,7 +2852,7 @@ html,body,.app-shell{overflow-x:clip}
     var shell=document.querySelector(".app-shell");
     if(shell){
       var r=shell.getBoundingClientRect();
-      return {left:r.left,width:r.width||window.innerWidth};
+      return {left:Math.round(r.left),width:Math.round(r.width||window.innerWidth)};
     }
     return {left:0,width:window.innerWidth};
   }
@@ -2786,7 +2861,7 @@ html,body,.app-shell{overflow-x:clip}
     var header=document.querySelector(".app-shell header, header");
     if(header){
       var r=header.getBoundingClientRect();
-      if(r&&r.height>0)return Math.max(0,r.bottom);
+      if(r&&r.height>0)return Math.max(0,Math.round(r.bottom));
     }
     return 0;
   }
@@ -2824,53 +2899,66 @@ html,body,.app-shell{overflow-x:clip}
     var box=getShellBox();
     var width=Math.max(280,box.width);
     var fromRect=fromView.getBoundingClientRect();
-    var fromTop=fromRect.top;
+    var fromTop=Math.round(fromRect.top);
+    var headerBottom=getHeaderBottom();
     var dist=width+GAP;
     var token=++animToken;
+    var needScrollTop=(window.scrollY||window.pageYOffset||0)>4;
 
     syncNavButtons(toName);
     showPill(toName,PILL_HIDE_MS);
 
-    // Put outgoing view in a fixed overlay at its current visual position
+    // Stage outgoing view as a fixed overlay at its EXACT current visual position (zero jump)
+    fromView.style.transition="none";
     fromView.classList.add("z-outgoing-overlay");
     fromView.style.left=box.left+"px";
     fromView.style.top=fromTop+"px";
     fromView.style.width=width+"px";
     fromView.style.transform="translate3d(0px,0px,0px)";
-    fromView.style.transition="none";
 
-    // Activate incoming view in flow and slide from side
-    fromView.classList.remove("active");
-    toView.classList.add("active","z-page-anim");
+    // Keep incoming view in a fixed overlay at header/top during the slide so BOTH layers
+    // share the exact same compositing coordinate space (no scroll jump, no flow flicker)
+    var toTop=needScrollTop?headerBottom:fromTop;
     toView.style.transition="none";
+    toView.classList.add("z-swipe-preview");
+    toView.style.left=box.left+"px";
+    toView.style.top=toTop+"px";
+    toView.style.width=width+"px";
     toView.style.transform="translate3d("+(dir*dist)+"px,0px,0px)";
 
-    // Force layout flush before starting transition
-    void toView.offsetWidth;
-
-    var tr="transform "+ANIM_MS+"ms "+EASING;
-    fromView.style.transition=tr;
-    toView.style.transition=tr;
-    fromView.style.transform="translate3d("+(-dir*dist)+"px,0px,0px)";
-    toView.style.transform="translate3d(0px,0px,0px)";
-
-    try{if(window.scrollY>4)window.scrollTo({top:0,behavior:"auto"});}catch(_){}
+    // Commit both initial transforms cleanly before animating (avoids WKWebView first-frame flash)
+    pendingRaf1=requestAnimationFrame(function(){
+      pendingRaf1=0;
+      if(token!==animToken)return;
+      pendingRaf2=requestAnimationFrame(function(){
+        pendingRaf2=0;
+        if(token!==animToken)return;
+        var tr="transform "+ANIM_MS+"ms "+EASING;
+        fromView.style.transition=tr;
+        toView.style.transition=tr;
+        fromView.style.transform="translate3d("+(-dir*dist)+"px,0px,0px)";
+        toView.style.transform="translate3d(0px,0px,0px)";
+      });
+    });
 
     activeCleanupFn=function(){
+      fromView.classList.remove("active");
+      toView.classList.add("active");
       resetViewStyle(fromView);
       resetViewStyle(toView);
+      if(needScrollTop){
+        try{window.scrollTo({top:0,behavior:"auto"});}catch(_){}
+      }
     };
 
-    activeCleanupTimer=setTimeout(function(){
-      if(token!==animToken)return;
-      activeCleanupTimer=0;
+    scheduleFinish(toView,token,ANIM_MS,function(){
       if(activeCleanupFn){
         var fn=activeCleanupFn;
         activeCleanupFn=null;
         fn();
       }
       runTabHooks(toName);
-    },ANIM_MS+30);
+    });
   }
 
   // Override global switchTab cleanly
@@ -2881,15 +2969,15 @@ html,body,.app-shell{overflow-x:clip}
     animateSwitch(cur,name);
   }
   window.switchTab=zSwitchTab;
-  // Also ensure unqualified references inside inline onclick keep working
   try{
     if(typeof switchTab!=="undefined"){
       switchTab=zSwitchTab;
     }
   }catch(_){}
 
-  // Interactive horizontal touch swipe between tabs
+  // Interactive horizontal touch swipe between tabs (rAF-coalesced for 60/120Hz smoothness)
   var touch=null;
+  var swipeRaf=0;
 
   function isExcludedTarget(el){
     if(!el||!el.closest)return true;
@@ -2897,7 +2985,6 @@ html,body,.app-shell{overflow-x:clip}
     if(el.closest("nav,header,.modal,.modal-box,#toast,#zPageDotsPill,input,textarea,select,.leaflet-container,#carMap,[data-no-swipe]"))return true;
     var cur=document.querySelector(".view.active");
     if(cur&&cur.querySelector(".is-editing,.is-dragging"))return true;
-    // Skip horizontal scrollers (e.g., Smart Scenarios carousel)
     var node=el;
     while(node&&node!==document.body&&node!==document.documentElement){
       if(node.scrollWidth&&node.clientWidth&&node.scrollWidth>node.clientWidth+6){
@@ -2911,11 +2998,58 @@ html,body,.app-shell{overflow-x:clip}
     return false;
   }
 
-  function finishSwipe(commit,dir,fromTab,toTab,fromView,toView,box){
+  function applySwipeFrame(){
+    swipeRaf=0;
+    if(!touch||touch.mode!=="swipe")return;
+    var width=Math.max(280,touch.box.width);
+    var dist=width+GAP;
+    var dx=touch.dx;
+    var wantDir=dx<0?1:-1;
+    var targetIdx=touch.curIdx+wantDir;
+    var hasTarget=targetIdx>=0&&targetIdx<touch.tabs.length;
+
+    if(wantDir!==touch.dir){
+      if(touch.nextView){
+        resetViewStyle(touch.nextView);
+        touch.nextView=null;
+        touch.nextTab=null;
+      }
+      touch.dir=wantDir;
+      if(hasTarget){
+        touch.nextTab=touch.tabs[targetIdx];
+        touch.nextView=document.getElementById("view-"+touch.nextTab);
+        if(touch.nextView){
+          touch.nextView.style.transition="none";
+          touch.nextView.classList.add("z-swipe-preview");
+          touch.nextView.style.left=touch.box.left+"px";
+          touch.nextView.style.top=touch.topOffset+"px";
+          touch.nextView.style.width=width+"px";
+        }
+      }
+    }
+
+    var dragX=hasTarget?dx:dx*0.24;
+    touch.curView.style.transform="translate3d("+dragX+"px,0px,0px)";
+    if(touch.nextView){
+      touch.nextView.style.transform="translate3d("+(dragX+touch.dir*dist)+"px,0px,0px)";
+    }
+
+    if(hasTarget&&Math.abs(dx)>width*0.46){
+      renderDots(touch.nextTab);
+    }else{
+      renderDots(touch.curTab);
+    }
+  }
+
+  function finishSwipe(commit,dir,fromTab,toTab,fromView,toView,box,vel){
     var width=Math.max(280,box.width);
     var dist=width+GAP;
     var token=++animToken;
-    var tr="transform "+SWIPE_ANIM_MS+"ms "+EASING;
+    // Velocity-scaled settle duration for authentic iOS flick feel
+    var dur=SWIPE_ANIM_MS;
+    if(vel>0.55)dur=Math.max(190,Math.round(SWIPE_ANIM_MS-(vel-0.55)*110));
+    var tr="transform "+dur+"ms "+EASING;
+    var needScrollTop=(window.scrollY||window.pageYOffset||0)>4;
 
     if(commit&&toView&&toTab){
       syncNavButtons(toTab);
@@ -2925,22 +3059,22 @@ html,body,.app-shell{overflow-x:clip}
       fromView.style.transform="translate3d("+(-dir*dist)+"px,0px,0px)";
       toView.style.transform="translate3d(0px,0px,0px)";
       activeCleanupFn=function(){
-        resetViewStyle(fromView);
-        resetViewStyle(toView);
         fromView.classList.remove("active");
         toView.classList.add("active");
+        resetViewStyle(fromView);
+        resetViewStyle(toView);
+        if(needScrollTop){
+          try{window.scrollTo({top:0,behavior:"auto"});}catch(_){}
+        }
       };
-      activeCleanupTimer=setTimeout(function(){
-        if(token!==animToken)return;
-        activeCleanupTimer=0;
+      scheduleFinish(toView,token,dur,function(){
         if(activeCleanupFn){
           var fn=activeCleanupFn;
           activeCleanupFn=null;
           fn();
         }
-        try{if(window.scrollY>4)window.scrollTo({top:0,behavior:"auto"});}catch(_){}
         runTabHooks(toTab);
-      },SWIPE_ANIM_MS+25);
+      });
     }else{
       showPill(fromTab,PILL_HIDE_MS);
       fromView.style.transition=tr;
@@ -2953,15 +3087,13 @@ html,body,.app-shell{overflow-x:clip}
         resetViewStyle(fromView);
         if(toView)resetViewStyle(toView);
       };
-      activeCleanupTimer=setTimeout(function(){
-        if(token!==animToken)return;
-        activeCleanupTimer=0;
+      scheduleFinish(fromView,token,dur,function(){
         if(activeCleanupFn){
           var fn=activeCleanupFn;
           activeCleanupFn=null;
           fn();
         }
-      },SWIPE_ANIM_MS+25);
+      });
     }
   }
 
@@ -3003,18 +3135,18 @@ html,body,.app-shell{overflow-x:clip}
     touch.dy=dy;
 
     if(touch.mode==="pending"){
-      if(Math.abs(dx)<10&&Math.abs(dy)<10)return;
-      if(Math.abs(dy)>=Math.abs(dx)*0.92){
+      if(Math.abs(dx)<9&&Math.abs(dy)<9)return;
+      if(Math.abs(dy)>=Math.abs(dx)*0.9){
         touch=null;
         return;
       }
-      if(Math.abs(dx)>Math.abs(dy)*1.12){
+      if(Math.abs(dx)>Math.abs(dy)*1.1){
         cancelActiveTransition();
         touch.mode="swipe";
-        touch.topOffset=touch.curView.getBoundingClientRect().top;
-        if(touch.topOffset<0)touch.topOffset=getHeaderBottom();
-        touch.curView.classList.add("z-page-anim");
+        var curTop=Math.round(touch.curView.getBoundingClientRect().top);
+        touch.topOffset=curTop<0?getHeaderBottom():curTop;
         touch.curView.style.transition="none";
+        touch.curView.classList.add("z-page-anim");
         showPill(touch.curTab,false);
       }else{
         return;
@@ -3023,58 +3155,41 @@ html,body,.app-shell{overflow-x:clip}
 
     if(touch.mode!=="swipe")return;
     e.preventDefault();
-
-    var width=Math.max(280,touch.box.width);
-    var dist=width+GAP;
-    var wantDir=dx<0?1:-1; // dx<0 means swipe left -> go to next tab (+1)
-    var targetIdx=touch.curIdx+wantDir;
-    var hasTarget=targetIdx>=0&&targetIdx<touch.tabs.length;
-
-    if(wantDir!==touch.dir){
-      if(touch.nextView){
-        resetViewStyle(touch.nextView);
-        touch.nextView=null;
-        touch.nextTab=null;
-      }
-      touch.dir=wantDir;
-      if(hasTarget){
-        touch.nextTab=touch.tabs[targetIdx];
-        touch.nextView=document.getElementById("view-"+touch.nextTab);
-        if(touch.nextView){
-          touch.nextView.classList.add("z-swipe-preview");
-          touch.nextView.style.left=touch.box.left+"px";
-          touch.nextView.style.top=touch.topOffset+"px";
-          touch.nextView.style.width=width+"px";
-          touch.nextView.style.transition="none";
-        }
-      }
-    }
-
-    var dragX=hasTarget?dx:dx*0.26;
-    touch.curView.style.transform="translate3d("+dragX+"px,0px,0px)";
-    if(touch.nextView){
-      touch.nextView.style.transform="translate3d("+(dragX+touch.dir*dist)+"px,0px,0px)";
-    }
-
-    // Live dot preview when dragged past half screen
-    if(hasTarget&&Math.abs(dx)>width*0.48){
-      renderDots(touch.nextTab);
-    }else{
-      renderDots(touch.curTab);
+    if(!swipeRaf){
+      swipeRaf=requestAnimationFrame(applySwipeFrame);
     }
   },{passive:false});
 
   function onTouchFinish(){
+    if(swipeRaf){cancelAnimationFrame(swipeRaf);swipeRaf=0;}
     if(!touch)return;
     var st=touch;
     touch=null;
     if(st.mode!=="swipe")return;
+    // Apply final touch offset before finishing
     var width=Math.max(280,st.box.width);
+    var dist=width+GAP;
+    var wantDir=st.dx<0?1:-1;
+    var targetIdx=st.curIdx+wantDir;
+    var hasTarget=targetIdx>=0&&targetIdx<st.tabs.length;
+    if(hasTarget&&!st.nextView){
+      st.dir=wantDir;
+      st.nextTab=st.tabs[targetIdx];
+      st.nextView=document.getElementById("view-"+st.nextTab);
+      if(st.nextView){
+        st.nextView.style.transition="none";
+        st.nextView.classList.add("z-swipe-preview");
+        st.nextView.style.left=st.box.left+"px";
+        st.nextView.style.top=st.topOffset+"px";
+        st.nextView.style.width=width+"px";
+        st.nextView.style.transform="translate3d("+(st.dx+st.dir*dist)+"px,0px,0px)";
+      }
+    }
     var dt=Math.max(16,Date.now()-st.t0);
     var vel=Math.abs(st.dx)/dt;
-    var hasTarget=Boolean(st.nextView&&st.nextTab);
-    var commit=hasTarget&&(Math.abs(st.dx)>width*0.22||(vel>0.42&&Math.abs(st.dx)>28));
-    finishSwipe(commit,st.dir,st.curTab,st.nextTab,st.curView,st.nextView,st.box);
+    var canCommit=Boolean(st.nextView&&st.nextTab);
+    var commit=canCommit&&(Math.abs(st.dx)>width*0.20||(vel>0.38&&Math.abs(st.dx)>24));
+    finishSwipe(commit,st.dir||wantDir,st.curTab,st.nextTab,st.curView,st.nextView,st.box,vel);
   }
 
   document.addEventListener("touchend",onTouchFinish,{passive:true});
@@ -3082,15 +3197,13 @@ html,body,.app-shell{overflow-x:clip}
 
   window.addEventListener("resize",positionPill,{passive:true});
 
-  // Expose helper for programmatic dots preview
   window.__showPageDotsPill=showPill;
 
-  // Brief initial reveal so user sees total screens & current screen
   function init(){
     ensurePill();
     var cur=getCurrentTab();
     renderDots(cur);
-    setTimeout(function(){showPill(getCurrentTab(),1600);},220);
+    setTimeout(function(){showPill(getCurrentTab(),1500);},220);
   }
   if(document.readyState==="loading"){
     document.addEventListener("DOMContentLoaded",init,{once:true});
